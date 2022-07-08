@@ -17,8 +17,6 @@ public class MinerMania {
         // TODO code application logic here
         
         
-        //IO SONO ERCOOO
-        //IO SONO DARIOO
     }
     
 }
