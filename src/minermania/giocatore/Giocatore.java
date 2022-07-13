@@ -20,4 +20,38 @@ public class Giocatore {
         this.potenza = potenza;
     }
     
+    public void setXY(int x, int y){
+       this.x = x;
+       this.y = y;
+    }
+    
+    public int getX(){
+        return x; 
+    }
+    
+    public int getY(){
+        return y; 
+    }
+    
+    public void setCarburante(int carb){
+        this.carburante = carb;
+    }
+    
+    /*
+    Metodo per detrarre carburante. 
+    Se il carburante da sottrarre è superiore a quello posseduto il metodo ritorna 0, altrimenti 1.
+    */
+    public int detractCarburante(int carburante){
+        if (carburante <= this.carburante){
+            this.carburante = this.carburante - carburante;
+            return 1;
+        }else{
+            return 0;
+        }
+    }
+    
+    public int getCarburante(){
+        return carburante;
+    }
+    
 }//Fine Classe
