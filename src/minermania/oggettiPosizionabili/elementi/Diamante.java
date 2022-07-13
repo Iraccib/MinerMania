@@ -2,10 +2,6 @@ package minermania.oggettiPosizionabili.elementi;
 
 import minermania.oggettiPosizionabili.OggettiPosizionabili;
 
-/**
- *
- * @author Dario Biccari
- */
 public class Diamante extends OggettiPosizionabili{
     
     public Diamante(int x, int y){

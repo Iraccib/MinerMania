@@ -1,9 +1,5 @@
 package minermania.oggettiPosizionabili;
 
-/**
- *
- * @author Dario Biccari
- */
 public class OggettiPosizionabili {
     private int x;
     private int y;
@@ -12,7 +8,7 @@ public class OggettiPosizionabili {
     //Espressa in percentuale
     protected int probabilita;
     
-    /*
+    /* ID
     0: Vuoto
     1: Terra
     2: Pietra
