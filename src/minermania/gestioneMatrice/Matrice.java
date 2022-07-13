@@ -10,6 +10,7 @@ public class Matrice {
     //----------------------------------------------
     private final static int ROWS = 100;
     private final static int COLUMNS = 100;
+    private final static int N_ELEMENTI = 6;
     //----------------------------------------------
 
     //Array da 0 a 19, che rappresenta la probabilità degli elementi
@@ -20,27 +21,6 @@ public class Matrice {
     public Matrice() {
         matrice = new OggettiPosizionabili[ROWS][COLUMNS]; //Inizializzazione Matrice
     }
-
-    //Ripristino salvataggio matrice
-    public void restoreMatrix(int matrice[][]) {
-        //todo
-    }// end method restoreMatrix()
-
-    //Creazione elementi nella matrice
-    public void createMatrix() {
-
-        for (int i = 0; i < ROWS; i++) {
-            for (int j = 0; j < COLUMNS; j++) {
-
-
-                /*
-                matrice[i][j].setXY(i,j);
-                matrice[i][j].setID(getRandomID()); //Assegno l'ID in coordinate [i][j]
-                 */
-            }
-        }
-
-    } //end method createMatrix()
 
     public int getRandomID() {
         //Estraggo l'indice random di PROBABILITA_ARRAY
@@ -72,5 +52,20 @@ public class Matrice {
         
         return new Vuoto(x, y);
     }
+
+    //Creazione elementi nella matrice
+    public void createMatrix() {
+
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLUMNS; j++) {
+                matrice[i][j] = setElemento(getRandomID(), i , j);
+            }
+        }
+    } //end method createMatrix()
+    
+    //Ripristino salvataggio matrice
+    public void restoreMatrix(int matrice[][]) {
+        //todo
+    }// end method restoreMatrix()
 
 }//end class

@@ -9,7 +9,7 @@ public class Terra extends OggettiPosizionabili {
     private static int DUREZZA = 100;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 70;
+    private static int PROBABILITA = 60;
     
     private static int ID = 1;
     //-----------------------------------
