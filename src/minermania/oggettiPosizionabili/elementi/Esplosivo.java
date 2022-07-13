@@ -6,9 +6,9 @@ public class Esplosivo extends OggettiPosizionabili{
     
     public Esplosivo(int x, int y){
         super(x, y);
-        super.durezza = 0;
-        super.probabilita = 5;
-        super.id = 6;
+        super.setDurezza(0);
+        super.setProbabilita(5);
+        super.setID(6);
     }
   
 

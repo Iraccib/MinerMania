@@ -48,8 +48,16 @@ public class OggettiPosizionabili {
         return durezza;
     }
     
+    public void setID(int id){
+        this.id = id;
+    }
+    
     public int getID(){
         return id;
+    }
+    
+    public void setProbabilita(int prob){
+        this.probabilita = prob;
     }
     
     public int getProbabilita(){

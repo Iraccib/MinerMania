@@ -6,11 +6,11 @@ public class Terra extends OggettiPosizionabili{
     
     public Terra(int x, int y){
         super(x, y);
-        super.durezza = 100;
+        super.setDurezza(100);
         
         //Espressa in percentuale
-        super.probabilita = 70;
-        super.id = 1;
+        super.setProbabilita(70);
+        super.setID(1);
     }
    
 

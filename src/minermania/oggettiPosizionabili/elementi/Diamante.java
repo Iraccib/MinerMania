@@ -6,11 +6,11 @@ public class Diamante extends OggettiPosizionabili{
     
     public Diamante(int x, int y){
         super(x, y);
-        super.durezza = 250;
+        super.setDurezza(250);
         
         //Espressa in percentuale
-        super.probabilita = 5;
-        super.id = 4;
+        super.setProbabilita(5);
+        super.setID(4);
     }
 
 

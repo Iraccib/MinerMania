@@ -6,9 +6,9 @@ public class Neve extends OggettiPosizionabili{
     
     public Neve(int x, int y){
         super(x, y);
-        super.durezza = 50;
-        super.probabilita = 0;
-        super.id = 5;
+        super.setDurezza(50);
+        super.setProbabilita(0); //In percentuale
+        super.setID(5);
     }
  
 

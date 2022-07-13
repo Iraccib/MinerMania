@@ -6,11 +6,11 @@ public class Oro extends OggettiPosizionabili{
     
     public Oro(int x, int y){
         super(x, y);
-        super.durezza = 200;
+        super.setDurezza(200);
         
         //Espressa in percentuale
-        super.probabilita = 10;
-        super.id = 3;
+        super.setProbabilita(10);
+        super.setID(3);
     }
     
 

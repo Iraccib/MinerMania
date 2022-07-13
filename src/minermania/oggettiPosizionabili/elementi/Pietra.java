@@ -6,11 +6,11 @@ public class Pietra extends OggettiPosizionabili{
     
     public Pietra(int x, int y){
         super(x, y);
-        super.durezza = 180;
+        super.setDurezza(180);
         
         //Espressa in percentuale
-        super.probabilita = 20;
-        super.id = 2;
+        super.setProbabilita(20);
+        super.setID(2);
     }
 
 
