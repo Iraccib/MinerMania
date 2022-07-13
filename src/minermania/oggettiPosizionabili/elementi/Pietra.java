@@ -2,16 +2,30 @@ package minermania.oggettiPosizionabili.elementi;
 
 import minermania.oggettiPosizionabili.OggettiPosizionabili;
 
-public class Pietra extends OggettiPosizionabili{
+public class Pietra extends OggettiPosizionabili {
+
+    //Parametri materiale:
+    //-----------------------------------
+    private static int DUREZZA = 120;
     
-    public Pietra(int x, int y){
-        super(x, y);
-        super.setDurezza(180);
-        
-        //Espressa in percentuale
-        super.setProbabilita(20);
-        super.setID(2);
+    //Espressa in percentuale
+    private static int PROBABILITA = 20;
+    
+    private static int ID = 2;
+    //-----------------------------------
+
+    //Metodi:
+    public Pietra() {
+        super.setDurezza(DUREZZA);
+        super.setProbabilita(PROBABILITA);
+        super.setID(ID);
     }
 
+    public Pietra(int x, int y) {
+        super.setXY(x, y);
+        super.setDurezza(DUREZZA);
+        super.setProbabilita(PROBABILITA);
+        super.setID(ID);
+    }
 
 }//end class
