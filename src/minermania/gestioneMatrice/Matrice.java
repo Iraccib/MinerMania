@@ -10,23 +10,45 @@ public class Matrice {
     //----------------------------------------------
     private final static int ROWS = 100;
     private final static int COLUMNS = 100;
-    private final static int N_ELEMENTI = 6;
+    private final static int N_ELEMENTI = 6; //NON è inclusa la neve
     //----------------------------------------------
 
     //Array da 0 a 19, che rappresenta la probabilità degli elementi
-    private int[] PROBABILITA_ARRAY = {0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4};
+    //private int[] PROBABILITA_ARRAY = {0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4};
 
     private OggettiPosizionabili matrice[][];
 
+    
+    private int[] CDF_Array;
+    
+    //Creazione array probabilità con METODO 2:
+    public void createCDF_Array(){
+        CDF_Array = new int[N_ELEMENTI];
+        for(int i=0; i<N_ELEMENTI; i++){
+            OggettiPosizionabili elemento = setElemento(i, 0, 0); //Forse questo metodo è da rivedere
+            if(i!=0){
+                CDF_Array[i] = CDF_Array[i-1] + elemento.getProbabilita();
+            }else{
+                CDF_Array[0] = elemento.getProbabilita();
+            }
+        }
+    }
+    
     public Matrice() {
         matrice = new OggettiPosizionabili[ROWS][COLUMNS]; //Inizializzazione Matrice
     }
-
+       
     public int getRandomID() {
-        //Estraggo l'indice random di PROBABILITA_ARRAY
-        int i = ((int) (Math.random() * PROBABILITA_ARRAY.length)) % PROBABILITA_ARRAY.length;
-
-        return PROBABILITA_ARRAY[i];
+        //Estraggo il numero di un elemento casualmente tra 0 e 100
+        int n_random = ((int) (Math.random() * 100)) % 100;
+        
+        for(int i=0; i < N_ELEMENTI; i++){
+            //Controllo in quale elemento (di probabilità) entra n_random
+            if(n_random <= CDF_Array[i]){ 
+                return i;
+            }
+        }
+        return -1; //Errore da gestire
     }// end method getRandomID()
 
     //Da sistemare
@@ -45,7 +67,7 @@ public class Matrice {
             case 4 -> {
                 return new Diamante(x, y);
             }
-            case 6 -> {         
+            case 5 -> {         
                 return new Esplosivo(x, y);
             }
         }
