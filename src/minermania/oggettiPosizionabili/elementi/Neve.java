@@ -11,7 +11,7 @@ public class Neve extends OggettiPosizionabili {
     //Espressa in percentuale
     private static int PROBABILITA = 0;
     
-    private static int ID = 5;
+    private static int ID = 6;
     //-----------------------------------
 
     //Metodi:

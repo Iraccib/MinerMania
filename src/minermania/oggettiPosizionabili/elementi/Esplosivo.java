@@ -11,7 +11,7 @@ public class Esplosivo extends OggettiPosizionabili {
     //Espressa in percentuale
     private static int PROBABILITA = 5;
     
-    private static int ID = 6;
+    private static int ID = 5;
     //-----------------------------------
 
     //Metodi:
