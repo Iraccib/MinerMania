@@ -6,10 +6,10 @@ public class OggettiPosizionabili {
     
     private int x;
     private int y;
-    protected int durezza;
+    private int durezza;
     
     //Espressa in percentuale
-    protected int probabilita;
+    private int probabilita;
     
     /* ID
     0: Vuoto
@@ -20,7 +20,7 @@ public class OggettiPosizionabili {
     5: Neve
     6: Esplosivi
     */
-    protected int id;
+    private int id;
     
     //Metodi:
     
@@ -43,6 +43,19 @@ public class OggettiPosizionabili {
     
     public int getDurezza(){
         return durezza;
+    }
+    
+    /*
+    Metodo per detrarre durezza dai materiali.
+    Ritorna la durezza rimanente
+    */
+    public int detractDurezza(int durezza){
+        if (durezza < this.durezza){
+            this.durezza = this.durezza - durezza;
+            return durezza;
+        }else{
+            return 0;
+        }
     }
     
     public void setID(int id){
