@@ -68,4 +68,4 @@ public class OggettiPosizionabili {
     
     
 
-}//Fine Classe
+}//end class

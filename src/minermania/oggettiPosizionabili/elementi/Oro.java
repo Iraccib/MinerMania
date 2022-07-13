@@ -14,4 +14,4 @@ public class Oro extends OggettiPosizionabili{
     }
     
 
-}//Fine Classe
+}//end class

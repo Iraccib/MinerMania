@@ -74,4 +74,16 @@ public class Inventario {
         }
     }
     
+    public int getPietre(){
+        return pietre;
+    }
+    
+    public int getMonete(){
+        return monete;
+    }
+    
+    public int getDiamanti(){
+        return diamanti;
+    }
+    
 }//Fine Classe

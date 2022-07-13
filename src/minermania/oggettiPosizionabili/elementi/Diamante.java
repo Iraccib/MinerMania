@@ -14,4 +14,4 @@ public class Diamante extends OggettiPosizionabili{
     }
 
 
-}//Fine Classe
+}//end class

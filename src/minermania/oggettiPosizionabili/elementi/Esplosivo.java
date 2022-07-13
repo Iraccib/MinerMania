@@ -12,4 +12,4 @@ public class Esplosivo extends OggettiPosizionabili{
     }
   
 
-}//Fine Classe
+}//end class

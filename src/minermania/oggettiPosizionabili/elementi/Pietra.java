@@ -14,4 +14,4 @@ public class Pietra extends OggettiPosizionabili{
     }
 
 
-}//Fine Classe
+}//end class
