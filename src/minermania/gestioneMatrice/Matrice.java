@@ -19,13 +19,27 @@ public class Matrice {
     }
     
     //Ripristino salvataggio matrice
-    public void restore(int matrice[][]){ 
+    public void restoreMatrix(int matrice[][]){ 
         //todo
-    }
+    }// end method restoreMatrix()
     
     //Creazione elementi nella matrice
-    public void create(){
+    public void createMatrix(){
         
-    }
+        for(int i=0; i<ROWS; i++){
+            for(int j=0; j<COLUMNS; j++){
+                matrice[i][j] = getRandomID(); //Assegno l'ID in coordinate [i][j]
+            }
+        }
+        
+        
+    } //end method createMatrix()
+    
+    public int getRandomID(){
+        //Estraggo l'indice random di PROBABILITA_ARRAY
+        int i = ((int)(Math.random()*PROBABILITA_ARRAY.length))% PROBABILITA_ARRAY.length;
+        
+        return PROBABILITA_ARRAY[i];
+    }// end method getRandomID()
     
 }//end class
