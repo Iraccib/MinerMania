@@ -8,15 +8,24 @@ public class OggettiPosizionabili {
     private int x;
     private int y;
     protected int durezza;
+    
+    //Espressa in percentuale
     protected int probabilita;
+    
+    /*
+    0: Vuoto
+    1: Terra
+    2: Pietra
+    3: Oro
+    4: Diamante
+    5: Neve
+    6: Esplosivi
+    */
     protected int id;
 
-    public OggettiPosizionabili(int x, int y, int durezza, int probabilita, int id) {
+    public OggettiPosizionabili(int x, int y) {
         this.x = x;
         this.y = y;
-        this.durezza = durezza;
-        this.probabilita = probabilita;
-        this.id = id;
     }
     
     public void setX(int x){
@@ -51,6 +60,6 @@ public class OggettiPosizionabili {
         return probabilita;
     }
     
-        
     
-}
+
+}//Fine Classe
