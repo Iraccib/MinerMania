@@ -1,5 +1,7 @@
 package minermania.gestioneMatrice;
 
+import minermania.oggettiPosizionabili.OggettiPosizionabili;
+
 
 public class Matrice {
     
@@ -8,14 +10,15 @@ public class Matrice {
     //----------------------------------------------
     private final static int ROWS = 100;
     private final static int COLUMNS = 100;
+    //----------------------------------------------
     
     //Array da 0 a 19, che rappresenta la probabilità degli elementi
-    private final static int[] PROBABILITA_ARRAY = {0, 1 , 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4};
+    private int[] PROBABILITA_ARRAY = {0, 1 , 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 3, 3, 4};
     
-    private int matrice[][];
+    private OggettiPosizionabili matrice[][];
     
     public Matrice(){
-        matrice = new int [ROWS][COLUMNS]; //Inizializzazione Matrice
+        matrice = new OggettiPosizionabili [ROWS][COLUMNS]; //Inizializzazione Matrice
     }
     
     //Ripristino salvataggio matrice
@@ -28,7 +31,8 @@ public class Matrice {
         
         for(int i=0; i<ROWS; i++){
             for(int j=0; j<COLUMNS; j++){
-                matrice[i][j] = getRandomID(); //Assegno l'ID in coordinate [i][j]
+                matrice[i][j].setXY(i,j);
+                matrice[i][j].setID(getRandomID()); //Assegno l'ID in coordinate [i][j]
             }
         }
         
