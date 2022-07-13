@@ -1,0 +1,77 @@
+package minermania.giocatore;
+
+public class Inventario {
+   
+    //Attributi:
+    
+    private int pietre;
+    private int monete;
+    private int diamanti;
+    
+    //Metodi:
+    
+    public Inventario(){
+        pietre = 0;
+        monete = 0;
+        diamanti = 0;
+    }
+    
+    public void addPietra(){
+        pietre ++;
+    }
+    
+    public void addMoneta(){
+        monete ++;
+    }
+    
+    public void addDiamante(){
+        diamanti ++;
+    }
+    
+    //Azzeramento inventario
+    public void reset(){
+        pietre = 0;
+        monete = 0;
+        diamanti = 0;
+    }
+    
+    /*
+    Metodo per sottrarre pietre dall'inventario. 
+    Se le pietre da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
+    */
+    public int detractPietre(int pietre){
+        if (pietre <= this.pietre){
+            this.pietre = this.pietre - pietre;
+            return 1;
+        }else{
+            return 0;
+        }
+    }
+    
+    /*
+    Metodo per sottrarre monete dall'inventario. 
+    Se le monete da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
+    */
+    public int detractMonete(int monete){
+        if (monete <= this.monete){
+            this.monete = this.monete - monete;
+            return 1;
+        }else{
+            return 0;
+        }
+    }
+    
+    /*
+    Metodo per sottrarre diamanti dall'inventario. 
+    Se i diamanti da sottrarre sono superiori a quelli posseduti il metodo ritorna 0, altrimenti 1.
+    */
+    public int detractDiamanti(int diamanti){
+        if (diamanti <= this.diamanti){
+            this.diamanti = this.diamanti - diamanti;
+            return 1;
+        }else{
+            return 0;
+        }
+    }
+    
+}//Fine Classe

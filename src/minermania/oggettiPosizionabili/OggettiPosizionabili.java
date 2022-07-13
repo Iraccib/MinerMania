@@ -1,6 +1,9 @@
 package minermania.oggettiPosizionabili;
 
 public class OggettiPosizionabili {
+    
+    //Attributi:
+    
     private int x;
     private int y;
     protected int durezza;
@@ -18,6 +21,8 @@ public class OggettiPosizionabili {
     6: Esplosivi
     */
     protected int id;
+    
+    //Metodi:
 
     public OggettiPosizionabili(int x, int y) {
         this.x = x;
