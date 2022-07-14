@@ -6,9 +6,7 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-import minermania.gestioneMatrice.Matrice;
 import minermania.oggettiPosizionabili.OggettiPosizionabili;
-import minermania.oggettiPosizionabili.elementi.*;
 
 public class WriteJSON {
     
