@@ -126,8 +126,8 @@ public class Matrice {
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
     public OggettoPosizionabile getElemento(int x, int y){
         
-        //Controllo se 0<=x<=ROWS e se 0<=y<=COLUMNS
-        if(((0<=x)&&(x<=ROWS))&&((0<=y)&&(y<=COLUMNS))){
+        //Controllo se 0<=x<ROWS e se 0<=y<COLUMNS
+        if(((0<=x)&&(x<ROWS))&&((0<=y)&&(y<COLUMNS))){
             //Le coordinate sono valide
             return matrice[x][y];
         }
