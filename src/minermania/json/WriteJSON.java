@@ -26,7 +26,7 @@ public class WriteJSON {
             rowsArray.add(columnsArray);
         }
         
-        jsonObject.put("Matrice", rowsArray);
+        jsonObject.put("matrice", rowsArray);
         
         try {
          FileWriter file = new FileWriter(fileName);
@@ -34,7 +34,7 @@ public class WriteJSON {
          file.close();
       } catch (IOException e) {
             // TODO Auto-generated catch block
-
+            
       }
     }
     
