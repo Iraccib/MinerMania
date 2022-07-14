@@ -1,6 +1,6 @@
 package minermania.oggettiPosizionabili;
 
-public class OggettiPosizionabili {
+public class OggettoPosizionabile {
     
     //Attributi:
     
@@ -14,6 +14,27 @@ public class OggettiPosizionabili {
     private int id;
     
     //Metodi:
+    
+    //Costruttore 1
+    public OggettoPosizionabile(int x, int y, int durezza, int probabilita, int id){
+        this.x = x;
+        this.y = y;
+        this.durezza = durezza;
+        this.probabilita = probabilita;
+        this.id = id;
+    }
+    
+    //Costruttore 2
+    public OggettoPosizionabile(int durezza, int probabilita, int id){
+        this.durezza = durezza;
+        this.probabilita = probabilita;
+        this.id = id;
+    }
+    
+    //Costruttore 3
+    public OggettoPosizionabile(int id){
+        this.id = id;
+    }
     
     public void setXY(int x, int y){
         this.x = x;
@@ -49,16 +70,8 @@ public class OggettiPosizionabili {
         }
     }
     
-    public void setID(int id){
-        this.id = id;
-    }
-    
     public int getID(){
         return id;
-    }
-    
-    public void setProbabilita(int prob){
-        this.probabilita = prob;
     }
     
     public int getProbabilita(){

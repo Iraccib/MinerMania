@@ -1,8 +1,8 @@
 package minermania.oggettiPosizionabili.elementi;
 
-import minermania.oggettiPosizionabili.OggettiPosizionabili;
+import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
-public class Vuoto extends OggettiPosizionabili {
+public class Vuoto extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
@@ -16,16 +16,11 @@ public class Vuoto extends OggettiPosizionabili {
 
     //Metodi:
     public Vuoto() {
-        super.setDurezza(DUREZZA);
-        super.setProbabilita(PROBABILITA);
-        super.setID(ID);
+        super(DUREZZA, PROBABILITA, ID);
     }
 
     public Vuoto(int x, int y) {
-        super.setXY(x, y);
-        super.setDurezza(DUREZZA);
-        super.setProbabilita(PROBABILITA);
-        super.setID(ID);
+        super(x, y, DUREZZA, PROBABILITA, ID);
     }
 
 }//end class
