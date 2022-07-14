@@ -8,7 +8,8 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class WriteJSON {
     
-    String fileName = "../salvataggio/salvataggio.json";
+    String fileName = "./src/minermania/salvataggi/salvataggio.json";
+    String charset = "UTF-8";
     
     //Bisogna gestire l'eccezione
     public void saveJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException{
@@ -32,8 +33,8 @@ public class WriteJSON {
          file.write(jsonObject.toJSONString());
          file.close();
       } catch (IOException e) {
-         // TODO Auto-generated catch block
-         e.printStackTrace();
+            // TODO Auto-generated catch block
+
       }
     }
     
@@ -53,7 +54,7 @@ public class WriteJSON {
         for(int i=0; i<ROWS; i++){
             printWriter.print("[");
             for(int j=0; j<COLUMNS; j++){
-                printWriter.print(matrice[i][j]);
+                printWriter.print(matrice[i][j].getID());
                 if((j+1) < COLUMNS){
                     printWriter.print(",");
                 }

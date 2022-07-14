@@ -18,6 +18,7 @@ public class Matrice {
     
     public Matrice() {
         matrice = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
+        createCDF_Array();
     }
     
     //Creazione array probabilità con METODO 2:
