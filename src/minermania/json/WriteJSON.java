@@ -43,42 +43,5 @@ public class WriteJSON {
             
       }
     }
-    
-    /*
-    public void saveJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException{
-        
-        PrintWriter printWriter = new PrintWriter(
-            new BufferedWriter(
-                new OutputStreamWriter(
-                    new FileOutputStream(fileName), charset)), true);
-        
-        //Inizio JSON
-        printWriter.print("{");
-        
-        //Salvataggio matrice
-        printWriter.print('"' + "matrice" + '"' + ":[\n");
-        for(int i=0; i<ROWS; i++){
-            printWriter.print("[");
-            for(int j=0; j<COLUMNS; j++){
-                printWriter.print(matrice[i][j].getID());
-                if((j+1) < COLUMNS){
-                    printWriter.print(",");
-                }
-            }
-            printWriter.print("]");
-            if((i+1) < ROWS){
-                printWriter.print(",");
-            }
-            printWriter.print("\n");
-        }
-        printWriter.print("]\n");
-        //Fine salvataggio matrice
-        
-        //Fine JSON
-        printWriter.print("}");
-        //Chiusura file
-        printWriter.close();
-    }
-    */
         
 }
