@@ -6,12 +6,12 @@ public class Vuoto extends OggettiPosizionabili {
 
     //Parametri materiale:
     //-----------------------------------
-    private static int DUREZZA = 0;
+    public static int DUREZZA = 0;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 5;
+    public static int PROBABILITA = 5;
     
-    private static int ID = 0;
+    public static int ID = 0;
     //-----------------------------------
 
     //Metodi:

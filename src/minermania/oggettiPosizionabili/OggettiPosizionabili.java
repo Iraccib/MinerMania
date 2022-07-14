@@ -1,6 +1,6 @@
 package minermania.oggettiPosizionabili;
 
-public abstract class OggettiPosizionabili {
+public class OggettiPosizionabili {
     
     //Attributi:
     

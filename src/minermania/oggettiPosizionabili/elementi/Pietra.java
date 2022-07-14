@@ -6,10 +6,10 @@ public class Pietra extends OggettiPosizionabili {
 
     //Parametri materiale:
     //-----------------------------------
-    private static int DUREZZA = 120;
+    public static int DUREZZA = 120;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 15;
+    public static int PROBABILITA = 15;
     
     public static final int ID = 2;
     //-----------------------------------
