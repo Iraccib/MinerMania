@@ -11,7 +11,7 @@ public class Pietra extends OggettiPosizionabili {
     //Espressa in percentuale
     private static int PROBABILITA = 15;
     
-    private static int ID = 2;
+    public static final int ID = 2;
     //-----------------------------------
 
     //Metodi:

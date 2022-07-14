@@ -46,23 +46,22 @@ public class Matrice {
         return -1; //Errore da gestire
     }// end method getRandomID()
 
-    //Da sistemare
     public OggettiPosizionabili setElemento(int id, int x, int y) {
 
         switch (id) {
-            case 1 -> {
+            case Terra.ID -> {
                 return new Terra(x, y);
             }
-            case 2 -> {
+            case Pietra.ID -> {
                 return new Pietra(x, y);
             }
-            case 3 -> {
+            case Oro.ID -> {
                 return new Oro(x, y);
             }
-            case 4 -> {
+            case Diamante.ID -> {
                 return new Diamante(x, y);
             }
-            case 5 -> {         
+            case Esplosivo.ID -> {         
                 return new Esplosivo(x, y);
             }
         }

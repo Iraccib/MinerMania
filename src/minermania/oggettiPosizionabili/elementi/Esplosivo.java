@@ -6,12 +6,12 @@ public class Esplosivo extends OggettiPosizionabili {
 
     //Parametri materiale:
     //-----------------------------------
-    private static int DUREZZA = 0;
+    public static final int DUREZZA = 0;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 5;
+    public static final int PROBABILITA = 5;
     
-    private static int ID = 5;
+    public static final int ID = 5;
     //-----------------------------------
 
     //Metodi:

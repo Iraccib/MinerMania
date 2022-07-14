@@ -54,7 +54,7 @@ public class Giocatore {
         return carburante;
     }
     
-    //Metodo per incrementare la potenza con gli upgrade (forse)
+    //Metodo per settare la potenza con gli upgrade (forse)
     public void setPotenza(int pot){
         this.potenza = pot;
     }

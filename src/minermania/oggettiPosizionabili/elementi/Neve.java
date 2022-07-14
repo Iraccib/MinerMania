@@ -6,12 +6,12 @@ public class Neve extends OggettiPosizionabili {
 
     //Parametri materiale:
     //-----------------------------------
-    private static int DUREZZA = 50;
+    public static final int DUREZZA = 50;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 0;
+    public static final int PROBABILITA = 0;
     
-    private static int ID = 6;
+    public static final int ID = 6;
     //-----------------------------------
 
     //Metodi:

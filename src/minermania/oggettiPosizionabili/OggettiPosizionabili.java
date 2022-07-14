@@ -1,6 +1,6 @@
 package minermania.oggettiPosizionabili;
 
-public class OggettiPosizionabili {
+public abstract class OggettiPosizionabili {
     
     //Attributi:
     
@@ -11,15 +11,6 @@ public class OggettiPosizionabili {
     //Espressa in percentuale
     private int probabilita;
     
-    /* ID
-    0: Vuoto
-    1: Terra
-    2: Pietra
-    3: Oro
-    4: Diamante
-    5: Neve
-    6: Esplosivi
-    */
     private int id;
     
     //Metodi:
@@ -73,7 +64,5 @@ public class OggettiPosizionabili {
     public int getProbabilita(){
         return probabilita;
     }
-    
-    
 
 }//end class

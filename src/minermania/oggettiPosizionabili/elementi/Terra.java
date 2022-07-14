@@ -6,12 +6,12 @@ public class Terra extends OggettiPosizionabili {
 
     //Parametri materiale:
     //-----------------------------------
-    private static int DUREZZA = 100;
+    private static final int DUREZZA = 100;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 60;
+    private static final int PROBABILITA = 60;
     
-    private static int ID = 1;
+    public static final int ID = 1;
     //-----------------------------------
 
     //Metodi:

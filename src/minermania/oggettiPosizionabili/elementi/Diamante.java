@@ -6,12 +6,12 @@ public class Diamante extends OggettiPosizionabili {
 
     //Parametri materiale:
     //-----------------------------------
-    private static int DUREZZA = 250;
+    public static final int DUREZZA = 250;
     
     //Espressa in percentuale
-    private static int PROBABILITA = 5;
+    public static final int PROBABILITA = 5;
     
-    private static int ID = 4;
+    public static final int ID = 4;
     //-----------------------------------
 
     //Metodi:

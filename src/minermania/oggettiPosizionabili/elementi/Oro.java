@@ -11,7 +11,7 @@ public class Oro extends OggettiPosizionabili {
     //Espressa in percentuale
     private static int PROBABILITA = 10;
     
-    private static int ID = 3;
+    public static final int ID = 3;
     //-----------------------------------
 
     //Metodi:
