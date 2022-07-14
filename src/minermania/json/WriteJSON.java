@@ -21,7 +21,13 @@ public class WriteJSON {
         for(int i=0; i<ROWS; i++){
             JSONArray columnsArray = new JSONArray();
             for(int j=0; j<COLUMNS; j++){
-                columnsArray.add(matrice[i][j].getID());
+                
+                JSONObject materiale = new JSONObject();
+                
+                materiale.put("id", matrice[i][j].getID());
+                materiale.put("dur", matrice[i][j].getDurezza());
+                
+                columnsArray.add(materiale);
             }
             rowsArray.add(columnsArray);
         }
