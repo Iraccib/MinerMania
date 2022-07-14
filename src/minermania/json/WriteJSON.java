@@ -6,7 +6,7 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 
-import minermania.oggettiPosizionabili.OggettiPosizionabili;
+import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class WriteJSON {
     
@@ -14,7 +14,7 @@ public class WriteJSON {
     String charset = "UTF-8";
     
     //Bisogna gestire l'eccezione
-    public void saveJSON(OggettiPosizionabili matrice[][], int ROWS, int COLUMNS) throws IOException{
+    public void saveJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException{
         
         PrintWriter printWriter = new PrintWriter(
             new BufferedWriter(
