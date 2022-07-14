@@ -142,4 +142,8 @@ public class Matrice {
         //todo
     }// end method restoreMatrix()
     
+    public OggettoPosizionabile[][] getMatrix(){
+        return matrice;
+    }
+    
 }//end class

@@ -14,16 +14,8 @@ public class MinerMania {
         Matrice matrice = new Matrice();
         matrice.createMatrix();
         
-        OggettoPosizionabile matriceElementi[][] = new OggettoPosizionabile[100][100];
-        
-        for(int i=0; i<100; i++){
-            for (int j=0; j<100; j++){
-                matriceElementi[i][j]=matrice.getElemento(i,j);
-            }
-        }
-        
         WriteJSON json = new WriteJSON();
-        json.saveJSON(matriceElementi, 50, 100);
+        json.saveJSON(matrice.getMatrix(), 50, 100);
         
         
     }
