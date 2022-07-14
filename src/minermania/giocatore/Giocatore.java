@@ -54,4 +54,13 @@ public class Giocatore {
         return carburante;
     }
     
+    //Metodo per incrementare la potenza con gli upgrade (forse)
+    public void setPotenza(int pot){
+        this.potenza = pot;
+    }
+    
+    public int getPotenza(){
+        return potenza;
+    }
+    
 }//end class
