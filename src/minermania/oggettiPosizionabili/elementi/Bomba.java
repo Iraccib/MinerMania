@@ -1,0 +1,26 @@
+package minermania.oggettiPosizionabili.elementi;
+
+import minermania.oggettiPosizionabili.OggettoPosizionabile;
+
+public class Bomba extends OggettoPosizionabile {
+
+    //Parametri materiale:
+    //-----------------------------------
+    public static final int DUREZZA = 0;
+    
+    //Espressa in percentuale
+    public static final int PROBABILITA = 5;
+    
+    public static final int ID = 5;
+    //-----------------------------------
+
+    //Metodi:
+    public Bomba() {
+        super(DUREZZA, PROBABILITA, ID);
+    }
+
+    public Bomba(int x, int y) {
+        super(x, y, DUREZZA, PROBABILITA, ID);
+    }
+
+}//end class

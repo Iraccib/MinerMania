@@ -1,8 +1,8 @@
 package minermania.oggettiPosizionabili.elementi;
 
-import minermania.oggettiPosizionabili.OggettiPosizionabili;
+import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
-public class Terra extends OggettiPosizionabili {
+public class Terra extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
@@ -16,16 +16,11 @@ public class Terra extends OggettiPosizionabili {
 
     //Metodi:
     public Terra() {
-        super.setDurezza(DUREZZA);
-        super.setProbabilita(PROBABILITA);
-        super.setID(ID);
+        super(DUREZZA, PROBABILITA, ID);
     }
 
     public Terra(int x, int y) {
-        super.setXY(x, y);
-        super.setDurezza(DUREZZA);
-        super.setProbabilita(PROBABILITA);
-        super.setID(ID);
+        super(x, y, DUREZZA, PROBABILITA, ID);
     }
 
 }//end class
