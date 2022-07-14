@@ -1,19 +1,43 @@
 package minermania.json;
 
-import java.io.BufferedWriter;
-import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
+import org.json.simple.*;
 
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class WriteJSON {
     
     String fileName = "../salvataggio/salvataggio.json";
-    String charset = "UTF-8";
     
     //Bisogna gestire l'eccezione
+    public void saveJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException{
+        
+        JSONObject jsonObject = new JSONObject();
+        
+        JSONArray rowsArray = new JSONArray();
+        
+        for(int i=0; i<ROWS; i++){
+            JSONArray columnsArray = new JSONArray();
+            for(int j=0; j<COLUMNS; j++){
+                columnsArray.add(matrice[i][j].getID());
+            }
+            rowsArray.add(columnsArray);
+        }
+        
+        jsonObject.put("Matrice", rowsArray);
+        
+        try {
+         FileWriter file = new FileWriter(fileName);
+         file.write(jsonObject.toJSONString());
+         file.close();
+      } catch (IOException e) {
+         // TODO Auto-generated catch block
+         e.printStackTrace();
+      }
+    }
+    
+    /*
     public void saveJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException{
         
         PrintWriter printWriter = new PrintWriter(
@@ -48,6 +72,6 @@ public class WriteJSON {
         //Chiusura file
         printWriter.close();
     }
-    
+    */
         
 }
