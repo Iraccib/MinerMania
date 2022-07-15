@@ -19,8 +19,8 @@ public class Bomba extends OggettoPosizionabile {
         super(DUREZZA, PROBABILITA, ID);
     }
 
-    public Bomba(int x, int y) {
-        super(x, y, DUREZZA, PROBABILITA, ID);
+    public Bomba(int row, int column) {
+        super(row, column, DUREZZA, PROBABILITA, ID);
     }
 
 }//end class
