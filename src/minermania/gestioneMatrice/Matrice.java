@@ -47,33 +47,35 @@ public class Matrice {
         return -1; //Errore da gestire
     }// end method getRandomID()
 
-    public OggettoPosizionabile createElemento(int id, int x, int y) {
+    public OggettoPosizionabile createElemento(int id, int row, int column) {
 
         //Scelgo un elemento in base al suo ID
         switch (id) {
             case Terra.ID -> {
-                return new Terra(x, y);
+                return new Terra(row, column);
             }
             case Pietra.ID -> {
-                return new Pietra(x, y);
+                return new Pietra(row, column);
             }
             case Oro.ID -> {
-                return new Oro(x, y);
+                return new Oro(row, column);
             }
             case Diamante.ID -> {
-                return new Diamante(x, y);
+                return new Diamante(row, column);
             }
             case Bomba.ID -> {         
-                return new Bomba(x, y);
+                return new Bomba(row, column);
             }
+
+
         }
         
-        return new Vuoto(x, y);
+        return new Vuoto(row, column);
     }
     
     //Inserisce un elemento all'interno della matrice
     public void setElemento(OggettoPosizionabile elemento){
-        matriceOggettiPosizionabili[elemento.getX()][elemento.getY()] = elemento;
+        matriceOggettiPosizionabili[elemento.getRow()][elemento.getColumn()] = elemento;
     }
 
     //Creazione elementi nella matrice
@@ -108,12 +110,12 @@ public class Matrice {
     //Metodo per gestire le esplosioni.
     //Da sistemare (Non considera il caso in cui si hanno 2 o più bombe vicine)
     public void esplosione(Bomba bomba){
-        int x = bomba.getX();
-        int y = bomba.getY();
+        int row = bomba.getRow();
+        int column = bomba.getColumn();
         
         //Scandisce la matrice intorno alla bomba
-        for(int i = x-1; i<=x+1; i++){
-            for(int j = y-1; j<=y+1; j++){
+        for(int i = row-1; i<=row+1; i++){
+            for(int j = column-1; j<=column+1; j++){
                 
                 //Salvo l'elemento che si trova nella posizione (i, j).
                 OggettoPosizionabile temp = getElemento(i, j);
@@ -128,14 +130,14 @@ public class Matrice {
         }
     }
     
-    //Se le coordinate sono valide ritorna l'elemento situato nella posizione (x, y).
+    //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
-    public OggettoPosizionabile getElemento(int x, int y){
+    public OggettoPosizionabile getElemento(int row, int column){
         
-        //Controllo se 0<=x<ROWS e se 0<=y<COLUMNS
-        if(((0<=x)&&(x<ROWS))&&((0<=y)&&(y<COLUMNS))){
+        //Controllo se 0<=row<ROWS e se 0<=column<COLUMNS
+        if(((0<=row)&&(row<ROWS))&&((0<=column)&&(column<COLUMNS))){
             //Le coordinate sono valide
-            return matriceOggettiPosizionabili[x][y];
+            return matriceOggettiPosizionabili[row][column];
         }
         
         //Le coordinate non sono valide

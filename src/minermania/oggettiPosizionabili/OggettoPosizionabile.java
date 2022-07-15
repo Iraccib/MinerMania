@@ -4,8 +4,8 @@ public class OggettoPosizionabile {
     
     //Attributi:
     
-    private int x;
-    private int y;
+    private int row;
+    private int column;
     private int durezza;
     
     //Espressa in percentuale
@@ -16,9 +16,9 @@ public class OggettoPosizionabile {
     //Metodi:
     
     //Costruttore 1
-    public OggettoPosizionabile(int x, int y, int durezza, int probabilita, int id){
-        this.x = x;
-        this.y = y;
+    public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id){
+        this.row = row;
+        this.column = column;
         this.durezza = durezza;
         this.probabilita = probabilita;
         this.id = id;
@@ -36,21 +36,21 @@ public class OggettoPosizionabile {
         this.id = id;
     }
     
-    public void setXY(int x, int y){
-        this.x = x;
-        this.y = y;
+    public void setRowColumn(int row, int column){
+        this.row = row;
+        this.column = column;
     }
     
-    public int getX(){
-        return x;
+    public int getRow(){
+        return row;
     }
     
-    public int getY(){
-        return y;
+    public int getColumn(){
+        return column;
     }
     
-    public void setDurezza(int dur){
-        this.durezza = dur;
+    public void setDurezza(int durezza){
+        this.durezza = durezza;
     }
     
     public int getDurezza(){
