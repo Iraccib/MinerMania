@@ -10,36 +10,46 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class WriteJSON {
 
-    private final static String fileName = "./src/minermania/salvataggi/salvataggio.json";
-    private final static String charset = "UTF-8";
+    private final static String FILENAME = "./src/minermania/salvataggi/salvataggio.json";
 
     private JSONObject jsonObject;
 
     //Bisogna gestire l'eccezione
     public void writeFile(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException {
 
-        //Creo il JSON della matrice
-        jsonObject = createJSONMatrice(matrice, ROWS, COLUMNS);
+        //Creo il JSON
+        jsonObject = createJSON(matrice, ROWS, COLUMNS);
         
         //Converto il JSON in String
-        String jsonStringMatrice = JSONtoString(jsonObject);
+        String jsonString = JSONtoString(jsonObject);
         
         //Scrivo il file
         try {
-            Path path = Paths.get(fileName);
-            Files.writeString(path, jsonStringMatrice);
+            Path path = Paths.get(FILENAME);
+            Files.writeString(path, jsonString);
         } catch (IOException e) {
             //To do
         }
         
     }
     
-    //Restituisce l'oggetto JSON della matrice
-    private JSONObject createJSONMatrice(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) {
+    //Restituisce il JSON contenente gli attributi matrice/inventario
+    private JSONObject createJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
-
-        //Creo l'array "matrice" basandomi sulle righe della matrice
+        
+        //Aggiungo l'attributo array matrice
+        jsonObject.put("matrice", createJSONMatrice(matrice, ROWS, COLUMNS)); 
+        //Aggiungo l'attributo array inventario
+        jsonObject.put("inventario", createJSONInventario(/*DA MODIFICARE*/));
+        
+        return jsonObject;
+    }
+    
+    //Restituisce sotto formato JSONArray la matrice
+    private JSONArray createJSONMatrice(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) {
+        
+        //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
 
         for (int i = 0; i < ROWS; i++) {
@@ -61,10 +71,14 @@ public class WriteJSON {
             //Allora aggiungo tutto l'array delle colonne sulla riga di indice i
             rowsArray.add(columnsArray);
         }
-
-        //Inserisco tutti i dati sotto "array" matrice
-        jsonObject.put("matrice", rowsArray);
-        return jsonObject;
+        
+        return rowsArray;
+    }
+    
+    //Restituisce sotto formato JSONArray l'inventario
+    private JSONArray createJSONInventario(/*DA MODIFICARE*/){
+        //TODO
+        return null;
     }
     
     //Converto l'oggetto JSON in String
