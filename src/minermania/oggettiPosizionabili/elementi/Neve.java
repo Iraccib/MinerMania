@@ -15,10 +15,6 @@ public class Neve extends OggettoPosizionabile {
     //-----------------------------------
 
     //Metodi:
-    public Neve() {
-        super(DUREZZA, PROBABILITA, ID);
-    }
-
     public Neve(int row, int column) {
         super(row, column, DUREZZA, PROBABILITA, ID);
     }

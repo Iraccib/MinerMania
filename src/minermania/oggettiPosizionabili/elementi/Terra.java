@@ -15,10 +15,6 @@ public class Terra extends OggettoPosizionabile {
     //-----------------------------------
 
     //Metodi:
-    public Terra() {
-        super(DUREZZA, PROBABILITA, ID);
-    }
-
     public Terra(int row, int column) {
         super(row, column, DUREZZA, PROBABILITA, ID);
     }

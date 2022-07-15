@@ -15,10 +15,6 @@ public class Diamante extends OggettoPosizionabile {
     //-----------------------------------
 
     //Metodi:
-    public Diamante() {
-        super(DUREZZA, PROBABILITA, ID);
-    }
-
     public Diamante(int row, int column) {
         super(row, column, DUREZZA, PROBABILITA, ID);
     }

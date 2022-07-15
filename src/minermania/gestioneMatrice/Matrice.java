@@ -10,26 +10,31 @@ public class Matrice {
     //----------------------------------------------
     private final static int ROWS = 50;
     private final static int COLUMNS = 100;
-    private final static int N_ELEMENTI = 6; //NON è inclusa la neve
+    private static final int[] PDFarray = {Bomba.PROBABILITA, 
+                                                    Diamante.PROBABILITA, 
+                                                    Oro.PROBABILITA,
+                                                    Pietra.PROBABILITA,
+                                                    Terra.PROBABILITA,
+                                                    Vuoto.PROBABILITA};
     //----------------------------------------------
 
     private OggettoPosizionabile[][] matriceOggettiPosizionabili;
-    private int[] CDF_Array;
+    private int[] CDFarray;
     
     public Matrice() {
         matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
-        createCDF_Array();
+        createCDFarray();
     }
     
-    //Creazione array probabilità con METODO 2:
-    public void createCDF_Array(){
-        CDF_Array = new int[N_ELEMENTI];
-        for(int i=0; i<N_ELEMENTI; i++){
-            OggettoPosizionabile elemento = createElemento(i, 0, 0); //Forse questo metodo è da rivedere
-            if(i!=0){
-                CDF_Array[i] = CDF_Array[i-1] + elemento.getProbabilita();
+    //Creazione array di probabilita comulativa
+    public void createCDFarray(){
+        CDFarray = new int[PDFarray.length];
+        for(int i=0; i<PDFarray.length; i++){
+            
+            if(PDFarray[i]!=0){
+                CDFarray[i] = CDFarray[i-1] + PDFarray[i];
             }else{
-                CDF_Array[0] = elemento.getProbabilita();
+                CDFarray[0] = PDFarray[i];
             }
         }
     }
@@ -38,39 +43,41 @@ public class Matrice {
         //Estraggo il numero di un elemento casualmente tra 0 e 100
         int n_random = ((int) (Math.random() * 100)) % 100;
         
-        for(int i=0; i < N_ELEMENTI; i++){
+        for(int i=0; i < PDFarray.length; i++){
             //Controllo in quale elemento (di probabilità) entra n_random
-            if(n_random <= CDF_Array[i]){ 
+            if(n_random <= CDFarray[i]){ 
                 return i;
             }
         }
         return -1; //Errore da gestire
     }// end method getRandomID()
 
-    public OggettoPosizionabile createElemento(int id, int row, int column) {
+
+    //Crea un elemento specificato da id in una precisa posizione all'interno della matriceOggettiPosizionabili
+    public void createElemento(int id, int row, int column) {
 
         //Scelgo un elemento in base al suo ID
         switch (id) {
-            case Terra.ID -> {
-                return new Terra(row, column);
-            }
-            case Pietra.ID -> {
-                return new Pietra(row, column);
-            }
-            case Oro.ID -> {
-                return new Oro(row, column);
-            }
-            case Diamante.ID -> {
-                return new Diamante(row, column);
-            }
-            case Bomba.ID -> {         
-                return new Bomba(row, column);
-            }
-
-
+            case Terra.ID:
+                setElemento(new Terra(row, column));
+            break;
+            case Pietra.ID:
+                setElemento(new Pietra(row, column));
+            break;
+            case Oro.ID:
+                setElemento(new Oro(row, column));
+            break;
+            case Diamante.ID:
+                setElemento(new Diamante(row, column));
+            break;
+            case Bomba.ID:        
+                setElemento(new Bomba(row, column));
+            break;
+            
+            default:
+                setElemento(new Vuoto(row, column));
+            break;
         }
-        
-        return new Vuoto(row, column);
     }
     
     //Inserisce un elemento all'interno della matrice
@@ -82,7 +89,7 @@ public class Matrice {
     public void createMatrix() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
-                setElemento(createElemento(getRandomID(), i , j));
+                createElemento(getRandomID(), i , j);
             }
         }
     } //end method createMatrix()
@@ -123,7 +130,7 @@ public class Matrice {
                 //Controllo se l'elemento ha un'ID valido
                 if(temp.getID()>0){
                     //ID valido
-                    //L'esplosione trasforma 
+                    //L'esplosione trasforma ogni elemento in vuoto
                     matriceOggettiPosizionabili[i][j] = new Vuoto(i, j);
                 }
             }
@@ -140,8 +147,8 @@ public class Matrice {
             return matriceOggettiPosizionabili[row][column];
         }
         
-        //Le coordinate non sono valide
-        return new OggettoPosizionabile(-1);
+        //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
+        return new OggettoPosizionabile(row, column, 0, 0, -1);
     }
     
     //Ripristino salvataggio matrice

@@ -15,24 +15,12 @@ public class OggettoPosizionabile {
     
     //Metodi:
     
-    //Costruttore 1
+    //Costruttore
     public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id){
         this.row = row;
         this.column = column;
         this.durezza = durezza;
         this.probabilita = probabilita;
-        this.id = id;
-    }
-    
-    //Costruttore 2
-    public OggettoPosizionabile(int durezza, int probabilita, int id){
-        this.durezza = durezza;
-        this.probabilita = probabilita;
-        this.id = id;
-    }
-    
-    //Costruttore 3
-    public OggettoPosizionabile(int id){
         this.id = id;
     }
     
