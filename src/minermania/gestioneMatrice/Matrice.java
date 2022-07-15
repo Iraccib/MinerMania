@@ -8,14 +8,14 @@ public class Matrice {
     //----------------------------------------------
     // STATIC FIELDS
     //----------------------------------------------
-    private final static int ROWS = 50;
-    private final static int COLUMNS = 100;
-    private static final int[] PDFarray = {Bomba.PROBABILITA, 
-                                                    Diamante.PROBABILITA, 
-                                                    Oro.PROBABILITA,
+    public final static int ROWS = 50;
+    public final static int COLUMNS = 100;
+    public static final int[] PDFarray = {Vuoto.PROBABILITA, 
+                                                    Terra.PROBABILITA, 
                                                     Pietra.PROBABILITA,
-                                                    Terra.PROBABILITA,
-                                                    Vuoto.PROBABILITA};
+                                                    Oro.PROBABILITA,
+                                                    Diamante.PROBABILITA,
+                                                    Bomba.PROBABILITA};
     //----------------------------------------------
 
     private OggettoPosizionabile[][] matriceOggettiPosizionabili;
@@ -26,12 +26,12 @@ public class Matrice {
         createCDFarray();
     }
     
-    //Creazione array di probabilita comulativa
+    //Creazione array di probabilita comulativa (Metodo 2)
     public void createCDFarray(){
         CDFarray = new int[PDFarray.length];
         for(int i=0; i<PDFarray.length; i++){
             
-            if(PDFarray[i]!=0){
+            if(i!=0){
                 CDFarray[i] = CDFarray[i-1] + PDFarray[i];
             }else{
                 CDFarray[0] = PDFarray[i];
@@ -151,12 +151,7 @@ public class Matrice {
         return new OggettoPosizionabile(row, column, 0, 0, -1);
     }
     
-    //Ripristino salvataggio matrice
-    public void restoreMatrix(int matrice[][]) {
-        //todo
-    }// end method restoreMatrix()
-    
-    public OggettoPosizionabile[][] getMatrix(){
+    public OggettoPosizionabile[][] getMatriceOggettiPosizionabili(){
         return matriceOggettiPosizionabili;
     }
     

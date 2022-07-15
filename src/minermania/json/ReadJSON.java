@@ -8,34 +8,65 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import org.json.simple.*;
+import org.json.simple.parser.JSONParser;
 
 import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Inventario;
+import minermania.oggettiPosizionabili.OggettoPosizionabile;
+import org.json.simple.parser.ParseException;
 
 public class ReadJSON {
-    String fileName = "./src/minermania/salvataggi/salvataggio.json";
+    private final static String FILENAME = "./src/minermania/salvataggi/salvataggio.json";
+    
+    private Matrice matrice = new Matrice();
+    private Inventario inventario;
+    
+    private JSONParser parser = new JSONParser();
+    private JSONObject jsonObject;
     
     //Metodo che restituisce il contenuto di un file
-    public String readFile(){
+    public void readFile(){
 
-        String content = "{}";
+        String content;
         try {
-            Path filePath = Path.of(fileName);
+            Path filePath = Path.of(FILENAME);
             content = Files.readString(filePath, StandardCharsets.UTF_8);
-            
-        } catch (IOException ex) {
+            jsonObject = (JSONObject) parser.parse(content);
+        } catch (IOException | ParseException ex) {
             //To do
         }
-        return content;
+        
+        
+        //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
+        JSONArray rowsArray = new JSONArray();
+        rowsArray = (JSONArray) jsonObject.get("matrice");
+        
+        for(int i=0; i<Matrice.ROWS; i++){
+            JSONArray columnsArray = (JSONArray) rowsArray.get(i);
+            for(int j=0; j<Matrice.COLUMNS; j++){
+                
+                JSONObject elemento = (JSONObject) columnsArray.get(i);
+                int id = ((Long)elemento.get("id")).intValue();
+                //int durezza = (int) elemento.get("id");
+                
+                matrice.createElemento(id, i, j);
+                //matrice.getElemento(i, j).setDurezza(durezza);
+            }
+        }
+        
+        //Leggo  lo stato dell'inventario salvato nel file e ci costruisco un nuovo inventario
+        //Da sistemare
+        inventario = new Inventario();
     }
     
-    /* TO DO
-    //Restituisce una matrice di OggettiPosizionabili contenuta in una string json
-    public Matrice getMatriceFromJSONString(String json){
-
+    //Restituisce un oggetto Matrice
+    public Matrice getMatrice(){
+        return matrice;
     }
     
-    public Matrice readJSONFile(){
-        return getMatriceFromJSONString(readFile());
-    }*/
+    //Restituisce un oggetto Inventario
+    public Inventario getInventario(){
+        return inventario;
+    }
     
 }

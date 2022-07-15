@@ -1,11 +1,9 @@
 package minermania.json;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import minermania.gestioneMatrice.Matrice;
 import org.json.simple.*;
-
-import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class WriteJSON {
 
@@ -13,11 +11,12 @@ public class WriteJSON {
 
     private JSONObject jsonObject;
 
+    //Metodo per creare un file contenente stato del gioco (per ora solo la matrice)
     //Bisogna gestire l'eccezione
-    public void writeFile(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) throws IOException {
+    public void writeFile(Matrice matrice) throws IOException {
 
         //Creo il JSON
-        jsonObject = createJSON(matrice, ROWS, COLUMNS);
+        jsonObject = createJSON(matrice);
         
         //Converto il JSON in String
         String jsonString = JSONtoString(jsonObject);
@@ -33,12 +32,12 @@ public class WriteJSON {
     }
     
     //Restituisce il JSON contenente gli attributi matrice/inventario
-    private JSONObject createJSON(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) {
+    private JSONObject createJSON(Matrice matrice) {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
         
         //Aggiungo l'attributo array matrice
-        jsonObject.put("matrice", createJSONMatrice(matrice, ROWS, COLUMNS)); 
+        jsonObject.put("matrice", createJSONMatrice(matrice)); 
         //Aggiungo l'attributo array inventario
         jsonObject.put("inventario", createJSONInventario(/*DA MODIFICARE*/));
         
@@ -46,22 +45,22 @@ public class WriteJSON {
     }
     
     //Restituisce sotto formato JSONArray la matrice
-    private JSONArray createJSONMatrice(OggettoPosizionabile matrice[][], int ROWS, int COLUMNS) {
+    private JSONArray createJSONMatrice(Matrice matrice) {
         
         //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
 
-        for (int i = 0; i < ROWS; i++) {
+        for (int i = 0; i < Matrice.ROWS; i++) {
             //Creo un secondo array basato sulle colonne della matrice
             JSONArray columnsArray = new JSONArray();
-            for (int j = 0; j < COLUMNS; j++) {
+            for (int j = 0; j < Matrice.COLUMNS; j++) {
 
                 //Creo un oggetto materale per distinguere gli attributi id e dur (durezza)
                 JSONObject materiale = new JSONObject();
 
                 //Inserisco nell'oggetto i due attributi
-                materiale.put("id", matrice[i][j].getID());
-                materiale.put("dur", matrice[i][j].getDurezza());
+                materiale.put("id", matrice.getElemento(i, j).getID());
+                materiale.put("dur", matrice.getElemento(i, j).getDurezza());
 
                 //Aggiungo l'oggetto "materiale" nell'array colonna j
                 columnsArray.add(materiale);

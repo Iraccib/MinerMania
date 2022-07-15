@@ -10,12 +10,22 @@ public class Inventario {
     
     //Metodi:
     
+    //Costruttore 1 per inizializzare un inventario vuoto
     public Inventario(){
         pietre = 0;
         monete = 0;
         diamanti = 0;
     }
     
+    //Costruttore 2 per ripristinare lo stato di un inventario
+    public Inventario(int pietre, int monete, int diamanti){
+        this.pietre = pietre;
+        this.monete = monete;
+        this.diamanti = diamanti;
+    }
+    
+    //_____________________________________________
+    //Metodi per incrementare i singoli valori:
     public void addPietra(){
         pietre ++;
     }
@@ -27,6 +37,7 @@ public class Inventario {
     public void addDiamante(){
         diamanti ++;
     }
+    //_____________________________________________
     
     //Azzeramento inventario
     public void reset(){
