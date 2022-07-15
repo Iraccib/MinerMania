@@ -13,14 +13,33 @@ public class MinerMania {
         //Test salvataggio matrice con metodo saveJSON
         Matrice matrice = new Matrice();
         matrice.createMatrix();
+        OggettoPosizionabile [][]matriceGenerata = matrice.getMatriceOggettiPosizionabili();
+        System.out.println("Matrice GENERATA:");
+        for(int i = 0; i<matrice.ROWS; i++){
+            for(int j=0; j<matrice.COLUMNS; j++){
+                System.out.print(matriceGenerata[i][j].getID());
+            }
+            System.out.println("");
+        }
+        
+        System.out.println("");
         
         WriteJSON writeJson = new WriteJSON();
-        //writeJson.writeFile(matrice);
+        writeJson.writeFile(matrice);
          
         ReadJSON readJson = new ReadJSON();
         readJson.readFile();
-        writeJson.writeFile(readJson.getMatrice());
+        //writeJson.writeFile(readJson.getMatrice());
         
+        matrice = readJson.getMatrice();
+        OggettoPosizionabile matriceLetta[][]=matrice.getMatriceOggettiPosizionabili();
+        System.out.println("Matrice LETTA:");
+        for(int i = 0; i<matrice.ROWS; i++){
+            for(int j=0; j<matrice.COLUMNS; j++){
+                System.out.print(matriceLetta[i][j].getID());
+            }
+            System.out.println("");
+        }
     }
 
 }

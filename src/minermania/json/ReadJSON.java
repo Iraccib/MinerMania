@@ -45,7 +45,7 @@ public class ReadJSON {
             JSONArray columnsArray = (JSONArray) rowsArray.get(i);
             for(int j=0; j<Matrice.COLUMNS; j++){
                 
-                JSONObject elemento = (JSONObject) columnsArray.get(i);
+                JSONObject elemento = (JSONObject) columnsArray.get(j);
                 int id = ((Long)elemento.get("id")).intValue();
                 //int durezza = (int) elemento.get("id");
                 
