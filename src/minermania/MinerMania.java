@@ -2,6 +2,7 @@ package minermania;
 
 import java.io.IOException;
 import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Inventario;
 import minermania.json.ReadJSON;
 import minermania.json.WriteJSON;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
@@ -12,7 +13,9 @@ public class MinerMania {
 
         //Test salvataggio matrice con metodo saveJSON
         Matrice matrice = new Matrice();
+        Inventario inventario = new Inventario(1,2,3);
         matrice.createMatrix();
+        
         OggettoPosizionabile [][]matriceGenerata = matrice.getMatriceOggettiPosizionabili();
         System.out.println("Matrice GENERATA:");
         for(int i = 0; i<matrice.ROWS; i++){
@@ -25,7 +28,7 @@ public class MinerMania {
         System.out.println("");
         
         WriteJSON writeJson = new WriteJSON();
-        writeJson.writeFile(matrice);
+        writeJson.writeFile(matrice, inventario);
          
         ReadJSON readJson = new ReadJSON();
         readJson.readFile();
@@ -40,6 +43,9 @@ public class MinerMania {
             }
             System.out.println("");
         }
+        
+        inventario = readJson.getInventario();
+        System.out.println("Inventario: Pietre = " + inventario.getPietre() + "; Moenete = " + inventario.getMonete() + "; Diamanti = " + inventario.getDiamanti());
     }
 
 }

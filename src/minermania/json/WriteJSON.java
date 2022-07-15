@@ -3,6 +3,7 @@ package minermania.json;
 import java.io.IOException;
 import java.nio.file.*;
 import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Inventario;
 import org.json.simple.*;
 
 public class WriteJSON {
@@ -13,14 +14,14 @@ public class WriteJSON {
 
     //Metodo per creare un file contenente stato del gioco (per ora solo la matrice)
     //Bisogna gestire l'eccezione
-    public void writeFile(Matrice matrice) throws IOException {
+    public void writeFile(Matrice matrice, Inventario inventario) throws IOException {
 
         //Creo il JSON
-        jsonObject = createJSON(matrice);
-        
+        jsonObject = createJSON(matrice, inventario);
+
         //Converto il JSON in String
         String jsonString = JSONtoString(jsonObject);
-        
+
         //Scrivo il file
         try {
             Path path = Paths.get(FILENAME);
@@ -28,25 +29,25 @@ public class WriteJSON {
         } catch (IOException e) {
             //To do
         }
-        
+
     }
-    
+
     //Restituisce il JSON contenente gli attributi matrice/inventario
-    private JSONObject createJSON(Matrice matrice) {
+    private JSONObject createJSON(Matrice matrice, Inventario inventario) {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
-        
+
         //Aggiungo l'attributo array matrice
-        jsonObject.put("matrice", createJSONMatrice(matrice)); 
+        jsonObject.put("matrice", createJSONMatrice(matrice));
         //Aggiungo l'attributo array inventario
-        jsonObject.put("inventario", createJSONInventario(/*DA MODIFICARE*/));
-        
+        jsonObject.put("inventario", createJSONInventario(inventario));
+
         return jsonObject;
     }
-    
+
     //Restituisce sotto formato JSONArray la matrice
     private JSONArray createJSONMatrice(Matrice matrice) {
-        
+
         //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
 
@@ -69,16 +70,27 @@ public class WriteJSON {
             //Allora aggiungo tutto l'array delle colonne sulla riga di indice i
             rowsArray.add(columnsArray);
         }
-        
+
         return rowsArray;
     }
-    
+
     //Restituisce sotto formato JSONArray l'inventario
-    private JSONArray createJSONInventario(/*DA MODIFICARE*/){
-        //TODO
-        return null;
+    private JSONArray createJSONInventario(Inventario inventario) {
+
+        JSONArray inventarioArray = new JSONArray();
+        //Oggetto per identificare i materiali
+        JSONObject materiale = new JSONObject();
+        /*DA SISTEMARE, troppo manuale*/
+        materiale.put("pietre", inventario.getPietre());
+        materiale.put("monete", inventario.getMonete());
+        materiale.put("diamanti", inventario.getDiamanti());
+
+        //Aggiungo l'oggetto all'array dell'inventario
+        inventarioArray.add(materiale);
+
+        return inventarioArray;
     }
-    
+
     //Converto l'oggetto JSON in String
     private String JSONtoString(JSONObject jsonObject) {
         return jsonObject.toJSONString();
