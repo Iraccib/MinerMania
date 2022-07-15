@@ -13,11 +13,11 @@ public class Matrice {
     private final static int N_ELEMENTI = 6; //NON è inclusa la neve
     //----------------------------------------------
 
-    private OggettoPosizionabile matrice[][];
+    private OggettoPosizionabile[][] matriceOggettiPosizionabili;
     private int[] CDF_Array;
     
     public Matrice() {
-        matrice = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
+        matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDF_Array();
     }
     
@@ -25,7 +25,7 @@ public class Matrice {
     public void createCDF_Array(){
         CDF_Array = new int[N_ELEMENTI];
         for(int i=0; i<N_ELEMENTI; i++){
-            OggettoPosizionabile elemento = setElemento(i, 0, 0); //Forse questo metodo è da rivedere
+            OggettoPosizionabile elemento = createElemento(i, 0, 0); //Forse questo metodo è da rivedere
             if(i!=0){
                 CDF_Array[i] = CDF_Array[i-1] + elemento.getProbabilita();
             }else{
@@ -47,7 +47,7 @@ public class Matrice {
         return -1; //Errore da gestire
     }// end method getRandomID()
 
-    public OggettoPosizionabile setElemento(int id, int x, int y) {
+    public OggettoPosizionabile createElemento(int id, int x, int y) {
 
         //Scelgo un elemento in base al suo ID
         switch (id) {
@@ -70,12 +70,17 @@ public class Matrice {
         
         return new Vuoto(x, y);
     }
+    
+    //Inserisce un elemento all'interno della matrice
+    public void setElemento(OggettoPosizionabile elemento){
+        matriceOggettiPosizionabili[elemento.getX()][elemento.getY()] = elemento;
+    }
 
     //Creazione elementi nella matrice
     public void createMatrix() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
-                matrice[i][j] = setElemento(getRandomID(), i , j);
+                setElemento(createElemento(getRandomID(), i , j));
             }
         }
     } //end method createMatrix()
@@ -91,9 +96,9 @@ public class Matrice {
                     //Ho individuato un esplosivo che si trova sopra un blocco vuoto
                     //Li sostituisco utilizzando un oggetto di appoggio
                     OggettoPosizionabile temp;
-                    temp = matrice[i][j];
-                    matrice[i][j] = matrice[i+1][j];
-                    matrice[i+1][j] = temp;
+                    temp = matriceOggettiPosizionabili[i][j];
+                    matriceOggettiPosizionabili[i][j] = matriceOggettiPosizionabili[i+1][j];
+                    matriceOggettiPosizionabili[i+1][j] = temp;
                 }
             }
         }
@@ -117,7 +122,7 @@ public class Matrice {
                 if(temp.getID()>0){
                     //ID valido
                     //L'esplosione trasforma 
-                    matrice[i][j] = new Vuoto(i, j);
+                    matriceOggettiPosizionabili[i][j] = new Vuoto(i, j);
                 }
             }
         }
@@ -130,7 +135,7 @@ public class Matrice {
         //Controllo se 0<=x<ROWS e se 0<=y<COLUMNS
         if(((0<=x)&&(x<ROWS))&&((0<=y)&&(y<COLUMNS))){
             //Le coordinate sono valide
-            return matrice[x][y];
+            return matriceOggettiPosizionabili[x][y];
         }
         
         //Le coordinate non sono valide
@@ -143,7 +148,7 @@ public class Matrice {
     }// end method restoreMatrix()
     
     public OggettoPosizionabile[][] getMatrix(){
-        return matrice;
+        return matriceOggettiPosizionabili;
     }
     
 }//end class
