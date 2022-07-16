@@ -1,5 +1,7 @@
 package minermania;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.IOException;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Inventario;
@@ -7,6 +9,7 @@ import minermania.json.ReadJSON;
 import minermania.json.WriteJSON;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.grafica.MainGUI;
+import javax.swing.Timer;
 
 public class MinerMania {
 
@@ -14,24 +17,35 @@ public class MinerMania {
 
         //Test salvataggio matrice con metodo saveJSON
         Matrice matrice = new Matrice();
-        Inventario inventario = new Inventario(1,2,3);
+        Inventario inventario = new Inventario(1, 2, 3);
         matrice.createMatrix();
-        
-        OggettoPosizionabile [][]matriceGenerata = matrice.getMatriceOggettiPosizionabili();
+
+        OggettoPosizionabile[][] matriceGenerata = matrice.getMatriceOggettiPosizionabili();
         System.out.println("Matrice GENERATA:");
-        for(int i = 0; i<Matrice.ROWS; i++){
-            for(int j=0; j<Matrice.COLUMNS; j++){
+        for (int i = 0; i < Matrice.ROWS; i++) {
+            for (int j = 0; j < Matrice.COLUMNS; j++) {
                 System.out.print(matriceGenerata[i][j].getID());
             }
             System.out.println("");
         }
-        
+
         System.out.println("");
-        
+
         MainGUI gui = new MainGUI();
-        matrice.setXY(2, 0);
         gui.updateGUI(matrice);
-            
+        
+        Timer timer = new Timer(100, new ActionListener() {
+            int i = 0;
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                matrice.setXY(i, 0);
+                gui.updateGUI(matrice);
+                i++;
+            }
+        });
+        timer.start();
+        //timer.stop()
+
     }
 
 }
