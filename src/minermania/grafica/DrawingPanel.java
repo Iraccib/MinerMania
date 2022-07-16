@@ -30,13 +30,15 @@ public class DrawingPanel extends JPanel {
         
         //Scorro ogni elemento della matrice per prelevare le texture
         
-        //Indice i 
+        //Indice i (righe/asseY), scorre solo le righe che entrano nel DrawingPanel
         for (int i=matrice.getY(); i<matrice.getY()+HEIGHT/OggettoPosizionabile.TEXTUREHEIGHTWIDHT; i++){
+            
+            //Indice j (colonne/asseX), scorre solo le colonne che entrano nel DrawingPanel
             for (int j=matrice.getX(); j<matrice.getX()+WIDTH/OggettoPosizionabile.TEXTUREHEIGHTWIDHT; j++){
                 
                 BufferedImage img = matrice.getOggettoPosizionabile(i, j).getTexture();
                 
-                g.drawImage(img, j*OggettoPosizionabile.TEXTUREHEIGHTWIDHT, i*OggettoPosizionabile.TEXTUREHEIGHTWIDHT, null);
+                g.drawImage(img, (j-matrice.getX())*OggettoPosizionabile.TEXTUREHEIGHTWIDHT, (i-matrice.getY())*OggettoPosizionabile.TEXTUREHEIGHTWIDHT, null);
             }
             
         }

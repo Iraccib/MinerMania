@@ -29,11 +29,8 @@ public class MinerMania {
         System.out.println("");
         
         MainGUI gui = new MainGUI();
-        
+        matrice.setXY(2, 0);
         gui.updateGUI(matrice);
-        
-        WriteJSON writeJSON = new WriteJSON();
-        writeJSON.writeFile(matrice, inventario);
             
     }
 
