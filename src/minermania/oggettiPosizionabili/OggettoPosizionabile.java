@@ -21,7 +21,7 @@ public class OggettoPosizionabile {
     
     private String texturePath;
     
-    private static final int TEXTUREHEIGHTWIDHT = 32;
+    public static final int TEXTUREHEIGHTWIDHT = 32;
     //Metodi:
     
     //Costruttore
