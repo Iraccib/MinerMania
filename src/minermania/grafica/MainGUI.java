@@ -1,6 +1,7 @@
 package minermania.grafica;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
 import javax.swing.JFrame;
@@ -10,6 +11,7 @@ public class MainGUI extends JFrame {
     
     private DrawingPanel drawingPanel = new DrawingPanel(); 
     
+    //Costruttore inizializza la GUI
     public MainGUI(){
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -19,6 +21,8 @@ public class MainGUI extends JFrame {
         Container contPane = getContentPane();
         contPane.setLayout(new BorderLayout()); //Bisogna decidere il layout
         
+        drawingPanel.setBackground(Color.DARK_GRAY);
+        
         contPane.add(drawingPanel);
         
         pack();
@@ -26,17 +30,7 @@ public class MainGUI extends JFrame {
         setVisible(true);
     }// end constructor
     
-    /*
-    public void startGUI(){
-       javax.swing.SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run () {
-                new MainGUI().
-            }
-        }); 
-    }//end method startGUI()
-    */
-    
+    //Metodo per aggiornare la GUI
     public void updateGUI(Matrice matrice){
         drawingPanel.setMatrice(matrice);
         drawingPanel.repaint();

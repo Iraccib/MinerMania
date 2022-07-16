@@ -2,6 +2,7 @@ package minermania.grafica;
 
 import javax.swing.JPanel;
 import java.awt.Graphics;
+import java.awt.image.BufferedImage;
 import minermania.gestioneMatrice.Matrice;
 
 public class DrawingPanel extends JPanel {
@@ -18,18 +19,20 @@ public class DrawingPanel extends JPanel {
         
         renderMatrice(g);
         
-    }
+    }//end paint
     
     private void renderMatrice(Graphics g){
         
         for (int i=0; i<Matrice.ROWS; i++){
             for (int j=0; j<Matrice.COLUMNS; j++){
                 
-                g.drawImage(matrice.getOggettoPosizionabile(i, j).getTexture(), j*32, i*32, null);
+                BufferedImage img = matrice.getOggettoPosizionabile(i, j).getTexture();
+                
+                g.drawImage(img, j*img.getWidth(this), i*img.getHeight(this), this);
             }
             
         }
         
-    }
+    }//end renderMatrice
     
 }

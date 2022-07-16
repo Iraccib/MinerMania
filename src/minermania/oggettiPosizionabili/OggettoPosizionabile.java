@@ -20,6 +20,8 @@ public class OggettoPosizionabile {
     private int id;
     
     private String texturePath;
+    
+    private static final int TEXTUREHEIGHTWIDHT = 32;
     //Metodi:
     
     //Costruttore
@@ -80,7 +82,7 @@ public class OggettoPosizionabile {
             BufferedImage texture = ImageIO.read(new File(texturePath));
             return texture;
         }catch(IOException e){
-            return null;
+            return new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
         }
     }
 

@@ -19,8 +19,8 @@ public class MinerMania {
         
         OggettoPosizionabile [][]matriceGenerata = matrice.getMatriceOggettiPosizionabili();
         System.out.println("Matrice GENERATA:");
-        for(int i = 0; i<matrice.ROWS; i++){
-            for(int j=0; j<matrice.COLUMNS; j++){
+        for(int i = 0; i<Matrice.ROWS; i++){
+            for(int j=0; j<Matrice.COLUMNS; j++){
                 System.out.print(matriceGenerata[i][j].getID());
             }
             System.out.println("");
@@ -30,7 +30,6 @@ public class MinerMania {
         
         MainGUI gui = new MainGUI();
         gui.updateGUI(matrice);
-        
     }
 
 }
