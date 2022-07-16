@@ -15,13 +15,14 @@ public class MainGUI extends JFrame {
     public MainGUI(){
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setPreferredSize(new Dimension(1000, 800));
+        //setPreferredSize(new Dimension(1000, 810));
         setResizable(false);
         
         Container contPane = getContentPane();
         contPane.setLayout(new BorderLayout()); //Bisogna decidere il layout
         
         drawingPanel.setBackground(Color.DARK_GRAY);
+        drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
         
         contPane.add(drawingPanel);
         

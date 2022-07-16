@@ -7,6 +7,9 @@ import minermania.gestioneMatrice.Matrice;
 
 public class DrawingPanel extends JPanel {
     
+    public static final int WIDTH = 1024;
+    public static final int HEIGHT = 768;
+    
     Matrice matrice;
     
     public void setMatrice(Matrice matrice){
@@ -23,8 +26,8 @@ public class DrawingPanel extends JPanel {
     
     private void renderMatrice(Graphics g){
         
-        for (int i=0; i<Matrice.ROWS; i++){
-            for (int j=0; j<Matrice.COLUMNS; j++){
+        for (int i=matrice.getY(); i<matrice.getY()+24; i++){
+            for (int j=matrice.getX(); j<matrice.getX()+32; j++){
                 
                 BufferedImage img = matrice.getOggettoPosizionabile(i, j).getTexture();
                 

@@ -29,7 +29,9 @@ public class MinerMania {
         System.out.println("");
         
         MainGUI gui = new MainGUI();
+        
         gui.updateGUI(matrice);
+            
     }
 
 }

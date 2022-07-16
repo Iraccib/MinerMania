@@ -21,9 +21,14 @@ public class Matrice {
     private OggettoPosizionabile[][] matriceOggettiPosizionabili;
     private int[] CDFarray;
     
+    private int x;
+    private int y;
+    
     public Matrice() {
         matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDFarray();
+        x = 0;
+        y = 0;
     }
     
     //Creazione array di probabilita comulativa (Metodo 2)
@@ -153,6 +158,19 @@ public class Matrice {
     
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili(){
         return matriceOggettiPosizionabili;
+    }
+    
+    public void setXY(int x, int y){
+        this.x = x;
+        this.y = y;
+    }
+    
+    public int getX(){
+        return x;
+    }
+    
+    public int getY(){
+        return y;
     }
     
 }//end class
