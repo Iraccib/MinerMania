@@ -16,7 +16,7 @@ public class Vuoto extends OggettoPosizionabile {
 
     //Metodi:
     public Vuoto(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID);
+        super(row, column, DUREZZA, PROBABILITA, ID, "");
     }
 
 }//end class

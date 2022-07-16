@@ -25,7 +25,7 @@ public class ReadJSON {
     private JSONParser parser = new JSONParser();
     private JSONObject jsonObject;
 
-    //Metodo che restituisce il contenuto di un file
+    //Metodo che legge il contenuto di un salvataggio
     public void readFile() {
 
         String content;

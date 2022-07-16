@@ -6,6 +6,7 @@ import minermania.giocatore.Inventario;
 import minermania.json.ReadJSON;
 import minermania.json.WriteJSON;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
+import minermania.grafica.MainGUI;
 
 public class MinerMania {
 
@@ -27,25 +28,9 @@ public class MinerMania {
         
         System.out.println("");
         
-        WriteJSON writeJson = new WriteJSON();
-        writeJson.writeFile(matrice, inventario);
-         
-        ReadJSON readJson = new ReadJSON();
-        readJson.readFile();
-        //writeJson.writeFile(readJson.getMatrice());
+        MainGUI gui = new MainGUI();
+        gui.updateGUI(matrice);
         
-        matrice = readJson.getMatrice();
-        OggettoPosizionabile matriceLetta[][]=matrice.getMatriceOggettiPosizionabili();
-        System.out.println("Matrice LETTA:");
-        for(int i = 0; i<matrice.ROWS; i++){
-            for(int j=0; j<matrice.COLUMNS; j++){
-                System.out.print(matriceLetta[i][j].getID());
-            }
-            System.out.println("");
-        }
-        
-        inventario = readJson.getInventario();
-        System.out.println("Inventario: Pietre = " + inventario.getPietre() + "; Moenete = " + inventario.getMonete() + "; Diamanti = " + inventario.getDiamanti());
     }
 
 }

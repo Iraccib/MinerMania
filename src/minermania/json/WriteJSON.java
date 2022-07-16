@@ -60,8 +60,8 @@ public class WriteJSON {
                 JSONObject materiale = new JSONObject();
 
                 //Inserisco nell'oggetto i due attributi
-                materiale.put("id", matrice.getElemento(i, j).getID());
-                materiale.put("dur", matrice.getElemento(i, j).getDurezza());
+                materiale.put("id", matrice.getOggettoPosizionabile(i, j).getID());
+                materiale.put("dur", matrice.getOggettoPosizionabile(i, j).getDurezza());
 
                 //Aggiungo l'oggetto "materiale" nell'array colonna j
                 columnsArray.add(materiale);

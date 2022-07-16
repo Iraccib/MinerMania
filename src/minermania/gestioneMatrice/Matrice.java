@@ -101,7 +101,7 @@ public class Matrice {
             for (int j = 0; j < COLUMNS; j++) {
                 
                 //Cerco le bombe che si trovano sopra un blocco vuoto
-                if ((getElemento(i, j).getID() == 5) && (getElemento(i+1, j).getID() == 0)){
+                if ((getOggettoPosizionabile(i, j).getID() == 5) && (getOggettoPosizionabile(i+1, j).getID() == 0)){
                     //Ho individuato un esplosivo che si trova sopra un blocco vuoto
                     //Li sostituisco utilizzando un oggetto di appoggio
                     OggettoPosizionabile temp;
@@ -125,7 +125,7 @@ public class Matrice {
             for(int j = column-1; j<=column+1; j++){
                 
                 //Salvo l'elemento che si trova nella posizione (i, j).
-                OggettoPosizionabile temp = getElemento(i, j);
+                OggettoPosizionabile temp = getOggettoPosizionabile(i, j);
                 
                 //Controllo se l'elemento ha un'ID valido
                 if(temp.getID()>0){
@@ -139,7 +139,7 @@ public class Matrice {
     
     //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
-    public OggettoPosizionabile getElemento(int row, int column){
+    public OggettoPosizionabile getOggettoPosizionabile(int row, int column){
         
         //Controllo se 0<=row<ROWS e se 0<=column<COLUMNS
         if(((0<=row)&&(row<ROWS))&&((0<=column)&&(column<COLUMNS))){
@@ -148,7 +148,7 @@ public class Matrice {
         }
         
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
-        return new OggettoPosizionabile(row, column, 0, 0, -1);
+        return new OggettoPosizionabile(row, column, 0, 0, -1, "");
     }
     
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili(){

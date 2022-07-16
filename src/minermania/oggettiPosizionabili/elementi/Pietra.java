@@ -12,11 +12,13 @@ public class Pietra extends OggettoPosizionabile {
     public static int PROBABILITA = 15;
     
     public static final int ID = 2;
+    
+    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/pietra.png";
     //-----------------------------------
 
     //Metodi:
     public Pietra(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID);
+        super(row, column, DUREZZA, PROBABILITA, ID, TEXTUREPATH);
     }
 
 }//end class

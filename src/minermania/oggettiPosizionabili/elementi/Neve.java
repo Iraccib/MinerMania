@@ -12,11 +12,13 @@ public class Neve extends OggettoPosizionabile {
     public static final int PROBABILITA = 0;
     
     public static final int ID = 6;
+    
+    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/neve.png";
     //-----------------------------------
 
     //Metodi:
     public Neve(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID);
+        super(row, column, DUREZZA, PROBABILITA, ID, TEXTUREPATH);
     }
 
 }//end class

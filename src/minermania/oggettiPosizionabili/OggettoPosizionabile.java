@@ -1,5 +1,11 @@
 package minermania.oggettiPosizionabili;
 
+import java.awt.TexturePaint;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
 public class OggettoPosizionabile {
     
     //Attributi:
@@ -13,15 +19,17 @@ public class OggettoPosizionabile {
     
     private int id;
     
+    private String texturePath;
     //Metodi:
     
     //Costruttore
-    public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id){
+    public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id, String texturePath){
         this.row = row;
         this.column = column;
         this.durezza = durezza;
         this.probabilita = probabilita;
         this.id = id;
+        this.texturePath = texturePath;
     }
     
     public void setRowColumn(int row, int column){
@@ -64,6 +72,16 @@ public class OggettoPosizionabile {
     
     public int getProbabilita(){
         return probabilita;
+    }
+    
+    public BufferedImage getTexture(){
+        
+        try{
+            BufferedImage texture = ImageIO.read(new File(texturePath));
+            return texture;
+        }catch(IOException e){
+            return null;
+        }
     }
 
 }//end class
