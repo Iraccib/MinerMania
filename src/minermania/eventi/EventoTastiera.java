@@ -20,6 +20,9 @@ public class EventoTastiera implements KeyListener {
 
     public void keyPressed(KeyEvent e) {
         
+    }
+
+    public void keyReleased(KeyEvent e) {
         int matriceX = matrice.getX();
         int matriceY = matrice.getY();
         
@@ -45,17 +48,10 @@ public class EventoTastiera implements KeyListener {
                 break;
         }
         gui.updateGUI(matrice);
-        try {
-            Thread.sleep(500);
-        } catch (InterruptedException ex) {
-            Logger.getLogger(EventoTastiera.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
-
-    public void keyReleased(KeyEvent e) {
     }
 
     public void keyTyped(KeyEvent e) {
+        
     }
 
 }

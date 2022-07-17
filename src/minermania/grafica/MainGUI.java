@@ -8,6 +8,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import minermania.eventi.EventoTastiera;
 import minermania.gestioneMatrice.Matrice;
+import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class MainGUI extends JFrame {
     
@@ -18,19 +19,22 @@ public class MainGUI extends JFrame {
     public MainGUI(Matrice matrice){
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        //setPreferredSize(new Dimension(1000, 810));
         setResizable(false);
         
         Container contPane = getContentPane();
         contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
         
-        drawingPanel.setBackground(Color.DARK_GRAY);
+        drawingPanel.setBackground(Color.DARK_GRAY); //In background ci mettiamo l'immagine dello sfondo?
         drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
         
         contPane.add(drawingPanel);
         
         EventoTastiera tasto = new EventoTastiera(matrice,this);
         addKeyListener(tasto);
+        
+        //MODIFICA ALESSIO PER CENTRATURA (Sul mio netbeans non era centrato)
+        //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
+        matrice.setXY((matrice.COLUMNS - OggettoPosizionabile.TEXTUREHEIGHTWIDHT) /2, 0); 
         
         pack();
         

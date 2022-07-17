@@ -12,11 +12,13 @@ public class Vuoto extends OggettoPosizionabile {
     public static int PROBABILITA = 5;
     
     public static int ID = 0;
+    
+    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/vuoto.png";
     //-----------------------------------
 
     //Metodi:
     public Vuoto(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID, "");
+        super(row, column, DUREZZA, PROBABILITA, ID, TEXTUREPATH);
     }
 
 }//end class
