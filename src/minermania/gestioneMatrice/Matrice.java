@@ -27,7 +27,7 @@ public class Matrice {
     public Matrice() {
         matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDFarray();
-        x = 0;
+        x = 0; 
         y = 0;
     }
     

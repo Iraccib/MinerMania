@@ -3,6 +3,7 @@ package minermania;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import java.util.Set;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Inventario;
 import minermania.json.ReadJSON;
@@ -31,9 +32,10 @@ public class MinerMania {
 
         System.out.println("");
 
-        MainGUI gui = new MainGUI();
+        MainGUI gui = new MainGUI(matrice);
         gui.updateGUI(matrice);
         
+        /*
         Timer timer = new Timer(100, new ActionListener() {
             int i = 0;
             @Override
@@ -43,7 +45,7 @@ public class MinerMania {
                 i++;
             }
         });
-        timer.start();
+        timer.start();*/
         //timer.stop()
 
     }
