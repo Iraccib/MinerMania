@@ -18,7 +18,7 @@ public class Oro extends OggettoPosizionabile {
 
     //Metodi:
     public Oro(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID);
+        super(row, column, DUREZZA, ID);
     }
 
 }//end class

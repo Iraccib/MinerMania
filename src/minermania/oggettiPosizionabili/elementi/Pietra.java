@@ -18,7 +18,7 @@ public class Pietra extends OggettoPosizionabile {
 
     //Metodi:
     public Pietra(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID);
+        super(row, column, DUREZZA, ID);
     }
 
 }//end class

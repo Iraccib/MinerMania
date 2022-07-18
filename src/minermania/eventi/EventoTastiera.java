@@ -56,7 +56,6 @@ public class EventoTastiera implements KeyListener {
                 //breakeBlock(); Restituisce true o false
                 //Se restituisce true eseguo il metodo moveMatrix();
                 moveMatrix(e);
-
                 return null;
             }
 

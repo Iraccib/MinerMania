@@ -5,6 +5,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
+import minermania.oggettiPosizionabili.elementi.*;
 
 public class OggettoPosizionabile {
     
@@ -23,11 +24,10 @@ public class OggettoPosizionabile {
     //Metodi:
     
     //Costruttore
-    public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id){
+    public OggettoPosizionabile(int row, int column, int durezza, int id){
         this.row = row;
         this.column = column;
         this.durezza = durezza;
-        this.probabilita = probabilita;
         this.id = id;
     }
     
@@ -67,10 +67,6 @@ public class OggettoPosizionabile {
     
     public int getID(){
         return id;
-    }
-    
-    public int getProbabilita(){
-        return probabilita;
     }
 
 }//end class
