@@ -15,7 +15,8 @@ public class MainGUI extends JFrame {
 
     //Contiene la tela in cui andrà disegnata la matrice
     private DrawingPanel drawingPanel = new DrawingPanel();
-
+    private TopPanel topPanel = new TopPanel();
+    
     //Costruttore inizializza la GUI
     public MainGUI(Matrice matrice, Giocatore giocatore) {
         super("MinerMania");
@@ -27,7 +28,8 @@ public class MainGUI extends JFrame {
 
         drawingPanel.setBackground(Color.DARK_GRAY); //In background ci mettiamo l'immagine dello sfondo?
         drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
-
+        
+        contPane.add(topPanel);
         contPane.add(drawingPanel);
 
         EventoTastiera tasto = new EventoTastiera(matrice, this, giocatore);

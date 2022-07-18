@@ -112,33 +112,4 @@ public class EventoTastiera implements KeyListener {
         worker.execute();
     }//End method executeMethodInBackground()
 
-    private void moveMatrix(KeyEvent e) {
-        int matriceX = matrice.getX();
-        int matriceY = matrice.getY();
-
-        //Da sistemare l'estremo superiore
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_D:
-                //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (matriceX < matrice.COLUMNS - (OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
-                    matrice.setXY(matriceX + STEP, matriceY);
-                }
-                break;
-            case KeyEvent.VK_A:
-                if (matriceX > (-OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
-                    matrice.setXY(matriceX - STEP, matriceY);
-                }
-                break;
-            case KeyEvent.VK_W: //Da sistemare
-                matrice.setXY(matriceX, matriceY - STEP);
-                break;
-            case KeyEvent.VK_S:
-                if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2) {
-                    matrice.setXY(matriceX, matriceY + STEP);
-                }
-                break;
-        }
-
-    }//End method moveMatrix()
-
-}
+}//End class

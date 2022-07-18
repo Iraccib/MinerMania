@@ -141,13 +141,6 @@ public class Matrice {
             //Setto la nuova durezza dell'elemento
             elemento.setDurezza(durezzaResidua);
         }
-        System.out.println("SPOSTAMENTO");
-        for (int i = 0; i < Matrice.ROWS; i++) {
-            for (int j = 0; j < Matrice.COLUMNS; j++) {
-                System.out.print(matriceOggettiPosizionabili[i][j].getID());
-            }
-            System.out.println("");
-        }
         
         return false; 
     }
@@ -163,7 +156,7 @@ public class Matrice {
         }
         
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
-        return new OggettoPosizionabile(row, column, 0, 0, -1);
+        return new OggettoPosizionabile(row, column, 0, -1);
     }
     
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili(){
