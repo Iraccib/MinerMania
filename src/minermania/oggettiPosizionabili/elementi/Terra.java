@@ -18,7 +18,7 @@ public class Terra extends OggettoPosizionabile {
 
     //Metodi:
     public Terra(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID, TEXTUREPATH);
+        super(row, column, DUREZZA, PROBABILITA, ID);
     }
     
     

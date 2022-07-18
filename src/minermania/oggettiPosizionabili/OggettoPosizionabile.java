@@ -19,19 +19,16 @@ public class OggettoPosizionabile {
     
     private int id;
     
-    private String texturePath;
-    
     public static final int TEXTUREHEIGHTWIDHT = 32;
     //Metodi:
     
     //Costruttore
-    public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id, String texturePath){
+    public OggettoPosizionabile(int row, int column, int durezza, int probabilita, int id){
         this.row = row;
         this.column = column;
         this.durezza = durezza;
         this.probabilita = probabilita;
         this.id = id;
-        this.texturePath = texturePath;
     }
     
     public void setRowColumn(int row, int column){
@@ -74,10 +71,6 @@ public class OggettoPosizionabile {
     
     public int getProbabilita(){
         return probabilita;
-    }
-    
-    public String getTexturePath(){
-        return texturePath;
     }
 
 }//end class

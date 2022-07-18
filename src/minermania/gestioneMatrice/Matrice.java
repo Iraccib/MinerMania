@@ -99,26 +99,6 @@ public class Matrice {
         }
     } //end method createMatrix()
     
-    //Quando un esplosivo si trova sopra un blocco vuoto questi si scambiano di posto
-    //Da sistemare (non considera il caso in cui si hanno 2 o più bombe sovrapposte)
-    public void correctBombeSospese(){
-        for (int i = 0; i < ROWS-1; i++) {
-            for (int j = 0; j < COLUMNS; j++) {
-                
-                //Cerco le bombe che si trovano sopra un blocco vuoto
-                if ((getOggettoPosizionabile(i, j).getID() == 5) && (getOggettoPosizionabile(i+1, j).getID() == 0)){
-                    //Ho individuato un esplosivo che si trova sopra un blocco vuoto
-                    //Li sostituisco utilizzando un oggetto di appoggio
-                    OggettoPosizionabile temp;
-                    temp = matriceOggettiPosizionabili[i][j];
-                    matriceOggettiPosizionabili[i][j] = matriceOggettiPosizionabili[i+1][j];
-                    matriceOggettiPosizionabili[i+1][j] = temp;
-                }
-            }
-        }
-        
-    }
-    
     //Metodo per gestire le esplosioni.
     //Da sistemare (Non considera il caso in cui si hanno 2 o più bombe vicine)
     public void esplosione(Bomba bomba){
@@ -153,7 +133,7 @@ public class Matrice {
         }
         
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
-        return new OggettoPosizionabile(row, column, 0, 0, -1, "");
+        return new OggettoPosizionabile(row, column, 0, 0, -1);
     }
     
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili(){

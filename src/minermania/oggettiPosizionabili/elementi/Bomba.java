@@ -18,7 +18,7 @@ public class Bomba extends OggettoPosizionabile {
 
     //Metodi:
     public Bomba(int row, int column) {
-        super(row, column, DUREZZA, PROBABILITA, ID, TEXTUREPATH);
+        super(row, column, DUREZZA, PROBABILITA, ID);
     }
 
 }//end class
