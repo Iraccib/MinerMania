@@ -13,9 +13,9 @@ public class Giocatore {
     
     //Metodi:
     
-    public Giocatore(int x, int y, int carburante, int potenza){
-        this.x = x;
-        this.y = y;
+    public Giocatore(int carburante, int potenza){
+        this.x = 0;
+        this.y = 0;
         this.carburante = carburante;
         this.potenza = potenza;
     }

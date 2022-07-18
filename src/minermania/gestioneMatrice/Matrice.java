@@ -1,5 +1,6 @@
 package minermania.gestioneMatrice;
 
+import minermania.giocatore.Giocatore;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.oggettiPosizionabili.elementi.*;
 
@@ -120,6 +121,35 @@ public class Matrice {
                 }
             }
         }
+    }
+    
+    //Il metodo colpisce a livello logico il blocco
+    //Restituisce true se il giocatore sta colpendo un blocco vuoto, se si viene spostaata la matrice
+    public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore){
+        
+        //Controllo se sto colpendo un blocco vuoto
+        if(elemento.getDurezza() == 0){
+            return true;
+        }
+        //Calcolo la durezza residua dell'elemento
+        int durezzaResidua = elemento.getDurezza() - giocatore.getPotenza();
+        
+        if(durezzaResidua <= 0){
+            //Sostituisco il blocco con l'elemento vuoto
+            createElemento(0, elemento.getRow(), elemento.getColumn());
+        }else{
+            //Setto la nuova durezza dell'elemento
+            elemento.setDurezza(durezzaResidua);
+        }
+        System.out.println("SPOSTAMENTO");
+        for (int i = 0; i < Matrice.ROWS; i++) {
+            for (int j = 0; j < Matrice.COLUMNS; j++) {
+                System.out.print(matriceOggettiPosizionabili[i][j].getID());
+            }
+            System.out.println("");
+        }
+        
+        return false; 
     }
     
     //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).

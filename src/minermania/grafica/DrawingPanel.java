@@ -26,7 +26,7 @@ public class DrawingPanel extends JPanel {
     Matrice matrice;
     
     public DrawingPanel(){
-        try {
+        try { //Gestione delle texture
             textureTerra = ImageIO.read(new File(Terra.TEXTUREPATH));
             texturePietra = ImageIO.read(new File(Pietra.TEXTUREPATH));
             textureOro = ImageIO.read(new File(Oro.TEXTUREPATH));

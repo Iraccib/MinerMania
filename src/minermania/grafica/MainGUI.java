@@ -8,43 +8,47 @@ import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import minermania.eventi.EventoTastiera;
 import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Giocatore;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class MainGUI extends JFrame {
-    
+
     //Contiene la tela in cui andrà disegnata la matrice
-    private DrawingPanel drawingPanel = new DrawingPanel(); 
-    
+    private DrawingPanel drawingPanel = new DrawingPanel();
+
     //Costruttore inizializza la GUI
-    public MainGUI(Matrice matrice){
+    public MainGUI(Matrice matrice, Giocatore giocatore) {
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
-        
+
         Container contPane = getContentPane();
         contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
-        
+
         drawingPanel.setBackground(Color.DARK_GRAY); //In background ci mettiamo l'immagine dello sfondo?
         drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
-        
+
         contPane.add(drawingPanel);
-        
-        EventoTastiera tasto = new EventoTastiera(matrice,this);
+
+        EventoTastiera tasto = new EventoTastiera(matrice, this, giocatore);
         addKeyListener(tasto);
-        
+
         //MODIFICA ALESSIO PER CENTRATURA (Sul mio netbeans non era centrato)
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
-        matrice.setXY((matrice.COLUMNS - OggettoPosizionabile.TEXTUREHEIGHTWIDHT) /2, 0); 
+        matrice.setXY((matrice.COLUMNS - OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2, 0);
         
+        //BISOGNA CENTRARE IL GIOCATORE
+        giocatore.setXY(matrice.COLUMNS / 2 , 0);
+
         pack();
-        
+
         setVisible(true);
     }// end constructor
-    
+
     //Metodo per aggiornare la GUI
-    public void updateGUI(Matrice matrice){
+    public void updateGUI(Matrice matrice) {
         drawingPanel.setMatrice(matrice);
         drawingPanel.repaint();
     }
-    
+
 }//end class
