@@ -9,6 +9,7 @@ import javax.swing.JFrame;
 import minermania.eventi.EventoTastiera;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
+import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class MainGUI extends JFrame {
@@ -18,7 +19,7 @@ public class MainGUI extends JFrame {
     private TopPanel topPanel = new TopPanel();
     
     //Costruttore inizializza la GUI
-    public MainGUI(Matrice matrice, Giocatore giocatore) {
+    public MainGUI(Matrice matrice, Giocatore giocatore, Inventario inventario) {
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
@@ -32,7 +33,7 @@ public class MainGUI extends JFrame {
         contPane.add(topPanel);
         contPane.add(drawingPanel);
 
-        EventoTastiera tasto = new EventoTastiera(matrice, this, giocatore);
+        EventoTastiera tasto = new EventoTastiera(matrice, this, giocatore, inventario);
         addKeyListener(tasto);
 
         //MODIFICA ALESSIO PER CENTRATURA (Sul mio netbeans non era centrato)

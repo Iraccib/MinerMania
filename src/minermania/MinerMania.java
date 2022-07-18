@@ -10,7 +10,7 @@ import minermania.json.WriteJSON;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.grafica.MainGUI;
 import javax.swing.Timer;
-import minermania.giocatore.Giocatore;
+import minermania.giocatore.*;
 
 public class MinerMania {
 
@@ -18,7 +18,7 @@ public class MinerMania {
 
         //Test salvataggio matrice con metodo saveJSON
         Matrice matrice = new Matrice();
-        Inventario inventario = new Inventario(1, 2, 3);
+        
         matrice.createMatrix();
 
         OggettoPosizionabile[][] matriceGenerata = matrice.getMatriceOggettiPosizionabili();
@@ -35,8 +35,12 @@ public class MinerMania {
         int carburante = 10; //Il valore lo prendiamo dal JSON
         int potenza = 2000; //Il valore lo prendiamo dal JSON
         Giocatore giocatore = new Giocatore(carburante, potenza);
-
-        MainGUI gui = new MainGUI(matrice, giocatore);
+        int pietre = 0;//Il valore lo prendiamo dal JSON
+        int monete = 0;//Il valore lo prendiamo dal JSON
+        int diamanti = 0;//Il valore lo prendiamo dal JSON
+        Inventario inventario = new Inventario(pietre, monete, diamanti);
+        
+        MainGUI gui = new MainGUI(matrice, giocatore, inventario);
         gui.updateGUI(matrice);
         
         /*

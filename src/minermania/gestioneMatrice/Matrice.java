@@ -1,6 +1,7 @@
 package minermania.gestioneMatrice;
 
 import minermania.giocatore.Giocatore;
+import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.oggettiPosizionabili.elementi.*;
 
@@ -11,53 +12,52 @@ public class Matrice {
     //----------------------------------------------
     public final static int ROWS = 50;
     public final static int COLUMNS = 100;
-    public static final int[] PDFarray = {Vuoto.PROBABILITA, 
-                                                    Terra.PROBABILITA, 
-                                                    Pietra.PROBABILITA,
-                                                    Oro.PROBABILITA,
-                                                    Diamante.PROBABILITA,
-                                                    Bomba.PROBABILITA};
+    public static final int[] PDFarray = {Vuoto.PROBABILITA,
+        Terra.PROBABILITA,
+        Pietra.PROBABILITA,
+        Oro.PROBABILITA,
+        Diamante.PROBABILITA,
+        Bomba.PROBABILITA};
     //----------------------------------------------
 
     private OggettoPosizionabile[][] matriceOggettiPosizionabili;
     private int[] CDFarray;
-    
+
     private int x;
     private int y;
-    
+
     public Matrice() {
         matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDFarray();
-        x = 0; 
+        x = 0;
         y = 0;
     }
-    
+
     //Creazione array di probabilita comulativa (Metodo 2)
-    public void createCDFarray(){
+    public void createCDFarray() {
         CDFarray = new int[PDFarray.length];
-        for(int i=0; i<PDFarray.length; i++){
-            
-            if(i!=0){
-                CDFarray[i] = CDFarray[i-1] + PDFarray[i];
-            }else{
+        for (int i = 0; i < PDFarray.length; i++) {
+
+            if (i != 0) {
+                CDFarray[i] = CDFarray[i - 1] + PDFarray[i];
+            } else {
                 CDFarray[0] = PDFarray[i];
             }
         }
     }
-    
+
     public int getRandomID() {
         //Estraggo il numero di un elemento casualmente tra 0 e 100
         int n_random = ((int) (Math.random() * 100)) % 100;
-        
-        for(int i=0; i < PDFarray.length; i++){
+
+        for (int i = 0; i < PDFarray.length; i++) {
             //Controllo in quale elemento (di probabilità) entra n_random
-            if(n_random <= CDFarray[i]){ 
+            if (n_random <= CDFarray[i]) {
                 return i;
             }
         }
         return -1; //Errore da gestire
     }// end method getRandomID()
-
 
     //Crea un elemento specificato da id in una precisa posizione all'interno della matriceOggettiPosizionabili
     public void createElemento(int id, int row, int column) {
@@ -66,28 +66,28 @@ public class Matrice {
         switch (id) {
             case Terra.ID:
                 setElemento(new Terra(row, column));
-            break;
+                break;
             case Pietra.ID:
                 setElemento(new Pietra(row, column));
-            break;
+                break;
             case Oro.ID:
                 setElemento(new Oro(row, column));
-            break;
+                break;
             case Diamante.ID:
                 setElemento(new Diamante(row, column));
-            break;
-            case Bomba.ID:        
+                break;
+            case Bomba.ID:
                 setElemento(new Bomba(row, column));
-            break;
-            
+                break;
+
             default:
                 setElemento(new Vuoto(row, column));
-            break;
+                break;
         }
     }
-    
+
     //Inserisce un elemento all'interno della matrice
-    public void setElemento(OggettoPosizionabile elemento){
+    public void setElemento(OggettoPosizionabile elemento) {
         matriceOggettiPosizionabili[elemento.getRow()][elemento.getColumn()] = elemento;
     }
 
@@ -95,26 +95,26 @@ public class Matrice {
     public void createMatrix() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
-                createElemento(getRandomID(), i , j);
+                createElemento(getRandomID(), i, j);
             }
         }
     } //end method createMatrix()
-    
+
     //Metodo per gestire le esplosioni.
     //Da sistemare (Non considera il caso in cui si hanno 2 o più bombe vicine)
-    public void esplosione(Bomba bomba){
+    public void esplosione(Bomba bomba) {
         int row = bomba.getRow();
         int column = bomba.getColumn();
-        
+
         //Scandisce la matrice intorno alla bomba
-        for(int i = row-1; i<=row+1; i++){
-            for(int j = column-1; j<=column+1; j++){
-                
+        for (int i = row - 1; i <= row + 1; i++) {
+            for (int j = column - 1; j <= column + 1; j++) {
+
                 //Salvo l'elemento che si trova nella posizione (i, j).
                 OggettoPosizionabile temp = getOggettoPosizionabile(i, j);
-                
+
                 //Controllo se l'elemento ha un'ID valido
-                if(temp.getID()>0){
+                if (temp.getID() > 0) {
                     //ID valido
                     //L'esplosione trasforma ogni elemento in vuoto
                     matriceOggettiPosizionabili[i][j] = new Vuoto(i, j);
@@ -122,58 +122,78 @@ public class Matrice {
             }
         }
     }
-    
+
     //Il metodo colpisce a livello logico il blocco
     //Restituisce true se il giocatore sta colpendo un blocco vuoto, se si viene spostaata la matrice
-    public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore){
-        
+    public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
+
         //Controllo se sto colpendo un blocco vuoto
-        if(elemento.getDurezza() == 0){
+        if (elemento.getDurezza() == 0) {
             return true;
         }
+
+        /* DA FARE
+        if(elemento.getID() == Bomba.ID){
+            //TODO Esplosivo
+            //Implementazione Timer -> poi metodo: esplosione()
+            return false; //Ritorna false così il giocatore non va a finire sopra la bomba
+        } */
+        
         //Calcolo la durezza residua dell'elemento
         int durezzaResidua = elemento.getDurezza() - giocatore.getPotenza();
-        
-        if(durezzaResidua <= 0){
+
+        if (durezzaResidua <= 0) {
+            //Aggiungo l'elemento scavato nell'inventario
+            switch (elemento.getID()) {
+                case Pietra.ID:
+                    inventario.addPietra();
+                    break;
+                case Oro.ID:
+                    inventario.addMoneta();
+                    break;
+                case Diamante.ID:
+                    inventario.addDiamante();
+                    break;
+            }
             //Sostituisco il blocco con l'elemento vuoto
             createElemento(0, elemento.getRow(), elemento.getColumn());
-        }else{
+        } else {
             //Setto la nuova durezza dell'elemento
             elemento.setDurezza(durezzaResidua);
         }
-        
-        return false; 
-    }
-    
+
+        return false;
+    }//End method hitElemento
+
     //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
-    public OggettoPosizionabile getOggettoPosizionabile(int row, int column){
-        
+    public OggettoPosizionabile getOggettoPosizionabile(int row, int column) {
+
         //Controllo se 0<=row<ROWS e se 0<=column<COLUMNS
-        if(((0<=row)&&(row<ROWS))&&((0<=column)&&(column<COLUMNS))){
+        if (((0 <= row) && (row < ROWS)) && ((0 <= column) && (column < COLUMNS))) {
             //Le coordinate sono valide
             return matriceOggettiPosizionabili[row][column];
         }
-        
+
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
         return new OggettoPosizionabile(row, column, 0, -1);
     }
-    
-    public OggettoPosizionabile[][] getMatriceOggettiPosizionabili(){
+
+    public OggettoPosizionabile[][] getMatriceOggettiPosizionabili() {
         return matriceOggettiPosizionabili;
     }
-    
-    public void setXY(int x, int y){
+
+    public void setXY(int x, int y) {
         this.x = x;
         this.y = y;
     }
-    
-    public int getX(){
+
+    public int getX() {
         return x;
     }
-    
-    public int getY(){
+
+    public int getY() {
         return y;
     }
-    
+
 }//end class

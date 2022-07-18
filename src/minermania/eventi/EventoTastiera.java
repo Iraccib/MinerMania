@@ -5,6 +5,7 @@ import java.awt.event.KeyListener;
 import javax.swing.SwingWorker;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
+import minermania.giocatore.Inventario;
 import minermania.grafica.DrawingPanel;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
@@ -13,13 +14,19 @@ public class EventoTastiera implements KeyListener {
 
     private Matrice matrice;
     private MainGUI gui;
-    public static final int STEP = 1;
     private Giocatore giocatore;
+    private Inventario inventario;
+    public static final int STEP = 1;
+    private int elementoRiga;
+    private int elementoColonna;
+    private int matriceX;
+    private int matriceY;
 
-    public EventoTastiera(Matrice matrice, MainGUI gui, Giocatore giocatore) {
+    public EventoTastiera(Matrice matrice, MainGUI gui, Giocatore giocatore, Inventario inventario) {
         this.matrice = matrice;
         this.gui = gui;
         this.giocatore = giocatore;
+        this.inventario = inventario;
 
     }//End constructor
 
@@ -55,46 +62,17 @@ public class EventoTastiera implements KeyListener {
             @Override
             public Void doInBackground() {
 
-                int elementoRiga = giocatore.getY(); //Numero della riga dell'elemento sulla matrice
-                int elementoColonna = giocatore.getX(); //Numero della colonna dell'elemento sulla matrice
+                elementoRiga = giocatore.getY(); //Numero della riga dell'elemento sulla matrice
+                elementoColonna = giocatore.getX(); //Numero della colonna dell'elemento sulla matrice
+                matriceX = matrice.getX();
+                matriceY = matrice.getY();
 
-                int matriceX = matrice.getX();
-                int matriceY = matrice.getY();
-                
-                switch (e.getKeyCode()) {
-                    case KeyEvent.VK_D:
-                        //Controllo necessario per gestire gli estremi
-                        //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                        if (matriceX < matrice.COLUMNS - (OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
-                            matriceX = matriceX + STEP;
-                            elementoColonna = elementoColonna + STEP;
-                        }
-                        break;
-                        
-                    case KeyEvent.VK_A:
-                        if (matriceX > (-OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
-                            matriceX = matriceX - STEP;
-                            elementoColonna = elementoColonna - STEP;
-                        }
-                        break;
-                        
-                    case KeyEvent.VK_W: //Da sistemare
-                        elementoRiga = elementoRiga - STEP;
-                        matriceY = matriceY - STEP;
-                        break;
-                        
-                    case KeyEvent.VK_S:
-                        if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2) {
-                            matriceY = matriceY + STEP;
-                            elementoRiga = elementoRiga + STEP;
-                        }
-                        break;
-                }
+                controlloKeyTastiera(e);
 
                 //Ricavo l'elemento che sto colpendo
                 OggettoPosizionabile elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
                 //Colpisco e controllo se è un blocco vuoto
-                if (matrice.hitElemento(elemento, giocatore)) {
+                if (matrice.hitElemento(elemento, giocatore, inventario)) {
                     //Sposto la matrice
                     matrice.setXY(matriceX, matriceY);
                     //Sposto il giocatore in modo tale che rimane sempre al centro
@@ -111,5 +89,37 @@ public class EventoTastiera implements KeyListener {
         };
         worker.execute();
     }//End method executeMethodInBackground()
+
+    private void controlloKeyTastiera(KeyEvent e) {
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_D:
+                //Controllo necessario per gestire gli estremi
+                //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
+                if (matriceX < matrice.COLUMNS - (OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
+                    matriceX = matriceX + STEP;
+                    elementoColonna = elementoColonna + STEP;
+                }
+                break;
+
+            case KeyEvent.VK_A:
+                if (matriceX > (-OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
+                    matriceX = matriceX - STEP;
+                    elementoColonna = elementoColonna - STEP;
+                }
+                break;
+
+            case KeyEvent.VK_W: //Da sistemare
+                elementoRiga = elementoRiga - STEP;
+                matriceY = matriceY - STEP;
+                break;
+
+            case KeyEvent.VK_S:
+                if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2) {
+                    matriceY = matriceY + STEP;
+                    elementoRiga = elementoRiga + STEP;
+                }
+                break;
+        }
+    }//End method controlloKeyTastiera()
 
 }//End class
