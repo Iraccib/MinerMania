@@ -94,6 +94,7 @@ public class EventoTastiera implements KeyListener {
 
             @Override
             public void done() {
+                
             }
         };
         worker.execute();

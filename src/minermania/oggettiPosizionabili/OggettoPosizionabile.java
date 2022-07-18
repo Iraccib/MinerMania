@@ -76,14 +76,8 @@ public class OggettoPosizionabile {
         return probabilita;
     }
     
-    public BufferedImage getTexture(){
-        
-        try{
-            BufferedImage texture = ImageIO.read(new File(texturePath));
-            return texture;
-        }catch(IOException e){
-            return new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
-        }
+    public String getTexturePath(){
+        return texturePath;
     }
 
 }//end class

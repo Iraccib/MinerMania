@@ -35,7 +35,7 @@ public class MinerMania {
         gui.updateGUI(matrice);
         
         /*
-        Timer timer = new Timer(100, new ActionListener() {
+        Timer timer = new Timer(10, new ActionListener() {
             int i = 0;
             @Override
             public void actionPerformed(ActionEvent e) {
