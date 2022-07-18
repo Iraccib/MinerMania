@@ -13,7 +13,7 @@ public class Vuoto extends OggettoPosizionabile {
     
     public static int ID = 0;
     
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/vuoto.png";
+    public static final String TEXTUREPATH = "";
     //-----------------------------------
 
     //Metodi:
