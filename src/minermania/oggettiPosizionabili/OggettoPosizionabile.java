@@ -14,6 +14,7 @@ public class OggettoPosizionabile {
     private int row;
     private int column;
     private int durezza;
+    private int durezzaMax;
     
     //Espressa in percentuale
     private int probabilita;
@@ -28,6 +29,7 @@ public class OggettoPosizionabile {
         this.row = row;
         this.column = column;
         this.durezza = durezza;
+        this.durezzaMax = durezza;
         this.id = id;
     }
     
@@ -50,6 +52,10 @@ public class OggettoPosizionabile {
     
     public int getDurezza(){
         return durezza;
+    }
+
+    public int getDurezzaMax(){
+        return durezzaMax;
     }
     
     /*

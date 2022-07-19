@@ -77,7 +77,9 @@ public class EventoTastiera implements KeyListener {
                     matrice.setXY(matriceX, matriceY);
                     //Sposto il giocatore in modo tale che rimane sempre al centro
                     giocatore.setXY(elementoColonna, elementoRiga);
+                    elemento.setDurezza(0);
                 }
+                gui.updateTopPanel(100, giocatore.getCarburante(), elemento.getDurezza(), elemento.getDurezzaMax(), inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
                 return null;
             }
 

@@ -9,45 +9,32 @@ public class TopPanel extends JPanel{
     private JProgressBar durezza = new JProgressBar(0, 100);
     private JProgressBar carburante = new JProgressBar(0, 100);
     
-    private final String PIETRA = "Pietra: ";
-    private final String ORO = "Oro: ";
-    private final String DIAMANTE = "Diamante: ";
+    private final String PIETRE = "Pietre: ";
+    private final String MONETE = "Monete: ";
+    private final String DIAMANTI = "Diamanti: ";
     
-    private JLabel pietra = new JLabel(PIETRA + "0");
-    private JLabel oro = new JLabel(ORO + "0");
-    private JLabel diamante = new JLabel(DIAMANTE + "0");
+    private JLabel pietre = new JLabel(PIETRE + "0");
+    private JLabel monete = new JLabel(MONETE + "0");
+    private JLabel diamanti = new JLabel(DIAMANTI + "0");
     
     public TopPanel(){
         add(durezza);
         add(carburante);
-        add(pietra);
-        add(oro);
-        add(diamante);
+        add(pietre);
+        add(monete);
+        add(diamanti);
     }
     
-    public void setCarburanteMax(int carburanteMax){
-        carburante.setMaximum(carburanteMax);
-    }
-    
-    public void updateCarburante(int carburante){
+    public void update(int carburanteMax, int carburante, int durezza, int durezzaMax, int pietre, int monete, int diamanti){
+        this.carburante.setMaximum(carburanteMax);
         this.carburante.setValue(carburante);
-    }
-    
-    public void setDurezza(int durezza, int durezzaMax){
         this.durezza.setMaximum(durezzaMax);
         this.durezza.setValue(durezza);
+        this.pietre.setText(PIETRE + pietre);
+        this.monete.setText(MONETE + monete);
+        this.diamanti.setText(DIAMANTI + diamanti);
     }
     
-    public void setPietra(int pietra){
-        this.pietra.setText(PIETRA + pietra);
-    }
     
-    public void setOro(int oro){
-        this.oro.setText(ORO + oro);
-    }
-    
-    public void setDiamante(int diamante){
-        this.diamante.setText(DIAMANTE + diamante);
-    }
     
 }

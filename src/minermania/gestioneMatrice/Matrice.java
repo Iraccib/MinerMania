@@ -124,7 +124,7 @@ public class Matrice {
     }
 
     //Il metodo colpisce a livello logico il blocco
-    //Restituisce true se il giocatore sta colpendo un blocco vuoto, se si viene spostaata la matrice
+    //Restituisce true se il giocatore sta colpendo un blocco vuoto, se si viene spostata la matrice
     public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
 
         //Controllo se sto colpendo un blocco vuoto
