@@ -102,9 +102,9 @@ public class Matrice {
 
     //Metodo per gestire le esplosioni.
     //Da sistemare (Non considera il caso in cui si hanno 2 o più bombe vicine)
-    public void esplosione(Bomba bomba) {
-        int row = bomba.getRow();
-        int column = bomba.getColumn();
+    public void esplosione(OggettoPosizionabile elemento) {
+        int row = elemento.getRow();
+        int column = elemento.getColumn();
 
         //Scandisce la matrice intorno alla bomba
         for (int i = row - 1; i <= row + 1; i++) {
@@ -115,13 +115,16 @@ public class Matrice {
 
                 //Controllo se l'elemento ha un'ID valido
                 if (temp.getID() > 0) {
-                    //ID valido
+                    if (temp.getID() == Bomba.ID) {
+                        //Gestione più bombe vicino
+                        esplosione(temp);
+                    }
                     //L'esplosione trasforma ogni elemento in vuoto
-                    matriceOggettiPosizionabili[i][j] = new Vuoto(i, j);
+                    setElemento(new Vuoto(i, j));
                 }
             }
         }
-    }
+    } //End method esplosione()
 
     //Il metodo colpisce a livello logico il blocco
     //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
@@ -138,7 +141,6 @@ public class Matrice {
             //Implementazione Timer -> poi metodo: esplosione()
             return false; //Ritorna false così il giocatore non va a finire sopra la bomba
         } */
-        
         //Calcolo la durezza residua dell'elemento
         if (elemento.detractDurezza(giocatore.getPotenza()) == 0) {
             //Aggiungo l'elemento scavato nell'inventario

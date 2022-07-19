@@ -102,8 +102,10 @@ public class EventoTastiera implements KeyListener {
                 break;
 
             case KeyEvent.VK_W: //Da sistemare
-                elementoRiga = elementoRiga - STEP;
-                matriceY = matriceY - STEP;
+                if (matriceY > -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
+                    elementoRiga = elementoRiga - STEP;
+                    matriceY = matriceY - STEP;
+                }
                 break;
 
             case KeyEvent.VK_S:
