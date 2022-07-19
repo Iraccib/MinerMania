@@ -17,7 +17,7 @@ public class MainGUI extends JFrame {
     //Contiene la tela in cui andrà disegnata la matrice
     private DrawingPanel drawingPanel = new DrawingPanel();
     private TopPanel topPanel = new TopPanel();
-    
+
     //Costruttore inizializza la GUI
     public MainGUI(Matrice matrice, Giocatore giocatore, Inventario inventario) {
         super("MinerMania");
@@ -29,20 +29,18 @@ public class MainGUI extends JFrame {
 
         drawingPanel.setBackground(Color.DARK_GRAY); //In background ci mettiamo l'immagine dello sfondo?
         drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
-        
+
         contPane.add(topPanel);
         contPane.add(drawingPanel);
 
         EventoTastiera tasto = new EventoTastiera(matrice, this, giocatore, inventario);
         addKeyListener(tasto);
 
-        //MODIFICA ALESSIO PER CENTRATURA (Sul mio netbeans non era centrato)
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
-        matrice.setXY((matrice.COLUMNS - OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2, 0);
-        
-        //BISOGNA CENTRARE IL GIOCATORE
-        giocatore.setXY(matrice.COLUMNS / 2 , 0);
+        matrice.setXY((matrice.COLUMNS - OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2, -(DrawingPanel.HEIGHT / OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2);
 
+        //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
+        giocatore.setXY(matrice.COLUMNS / 2, -1);
         pack();
 
         setVisible(true);

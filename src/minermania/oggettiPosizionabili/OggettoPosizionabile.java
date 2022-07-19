@@ -8,9 +8,8 @@ import javax.imageio.ImageIO;
 import minermania.oggettiPosizionabili.elementi.*;
 
 public class OggettoPosizionabile {
-    
+
     //Attributi:
-    
     private int row;
     private int column;
     private int durezza;
@@ -18,39 +17,39 @@ public class OggettoPosizionabile {
     
     //Espressa in percentuale
     private int probabilita;
-    
+
     private int id;
-    
+
     public static final int TEXTUREHEIGHTWIDHT = 32;
     //Metodi:
-    
+
     //Costruttore
-    public OggettoPosizionabile(int row, int column, int durezza, int id){
+    public OggettoPosizionabile(int row, int column, int durezza, int id) {
         this.row = row;
         this.column = column;
         this.durezza = durezza;
         this.durezzaMax = durezza;
         this.id = id;
     }
-    
-    public void setRowColumn(int row, int column){
+
+    public void setRowColumn(int row, int column) {
         this.row = row;
         this.column = column;
     }
-    
-    public int getRow(){
+
+    public int getRow() {
         return row;
     }
-    
-    public int getColumn(){
+
+    public int getColumn() {
         return column;
     }
-    
-    public void setDurezza(int durezza){
+
+    public void setDurezza(int durezza) {
         this.durezza = durezza;
     }
-    
-    public int getDurezza(){
+
+    public int getDurezza() {
         return durezza;
     }
 
@@ -61,17 +60,17 @@ public class OggettoPosizionabile {
     /*
     Metodo per detrarre durezza dai materiali.
     Ritorna la durezza rimanente
-    */
-    public int detractDurezza(int durezza){
-        if (durezza < this.durezza){
-            this.durezza = this.durezza - durezza;
+     */
+    public int detractDurezza(int potenza) {
+        if (potenza < durezza) {
+            durezza = durezza - potenza;
             return durezza;
-        }else{
+        } else {
             return 0;
         }
     }
-    
-    public int getID(){
+
+    public int getID() {
         return id;
     }
 
