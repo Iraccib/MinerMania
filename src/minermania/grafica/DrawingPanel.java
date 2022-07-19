@@ -14,10 +14,11 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class DrawingPanel extends JPanel {
 
-    public static final int WIDTH = 1024;
+    public static final int WIDTH = 1056; //x32 1024 //x48 1008
     public static final int HEIGHT = 768;
     
-    public static final int TEXTUREHEIGHTWIDHT = 32;
+    public static final int TEXTUREHEIGHTWIDHT = 48;
+    public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
 
     private static Image textureVuoto =  new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
     private static Image textureTerra;

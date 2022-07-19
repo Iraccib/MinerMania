@@ -7,6 +7,7 @@ import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.grafica.DrawingPanel;
+import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
@@ -28,7 +29,6 @@ public class EventoTastiera implements KeyListener {
         this.gui = gui;
         this.giocatore = giocatore;
         this.inventario = inventario;
-
     }//End constructor
 
     @Override
@@ -100,14 +100,14 @@ public class EventoTastiera implements KeyListener {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
                 //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (matriceX < matrice.COLUMNS - (TEXTUREHEIGHTWIDHT / 2)) {
+                if (matriceX < (matrice.COLUMNS -1) - (ELEMENTSONSCREEN / 2)) {
                     matriceX = matriceX + STEP;
                     elementoColonna = elementoColonna + STEP;
                 }
                 break;
 
             case KeyEvent.VK_A:
-                if (matriceX > (-TEXTUREHEIGHTWIDHT / 2)) {
+                if (matriceX > (-ELEMENTSONSCREEN / 2)) {
                     matriceX = matriceX - STEP;
                     elementoColonna = elementoColonna - STEP;
                 }

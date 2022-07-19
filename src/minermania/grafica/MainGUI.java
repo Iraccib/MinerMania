@@ -11,6 +11,7 @@ import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
+import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
 
 public class MainGUI extends JFrame {
 
@@ -32,15 +33,14 @@ public class MainGUI extends JFrame {
 
         contPane.add(topPanel);
         contPane.add(drawingPanel);
-
+        
         EventoTastiera tasto = new EventoTastiera(matrice, this, giocatore, inventario);
         addKeyListener(tasto);
 
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
-        matrice.setXY((matrice.COLUMNS - TEXTUREHEIGHTWIDHT) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-
+        matrice.setXY( (int)(matrice.COLUMNS - ELEMENTSONSCREEN) / 2,-(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
-        giocatore.setXY(matrice.COLUMNS / 2, -1);
+        giocatore.setXY(matrice.COLUMNS / 2,-1);
         pack();
 
         setVisible(true);

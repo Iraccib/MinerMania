@@ -10,7 +10,11 @@ import minermania.json.WriteJSON;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.grafica.MainGUI;
 import javax.swing.Timer;
+import minermania.eventi.EventoTastiera;
 import minermania.giocatore.*;
+import minermania.grafica.DrawingPanel;
+import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
+import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 
 public class MinerMania {
 
@@ -33,7 +37,7 @@ public class MinerMania {
         System.out.println("");
         
         int carburante = 10; //Il valore lo prendiamo dal JSON
-        int potenza = 10; //Il valore lo prendiamo dal JSON
+        int potenza = 1000; //Il valore lo prendiamo dal JSON
         Giocatore giocatore = new Giocatore(carburante, potenza);
         int pietre = 0;//Il valore lo prendiamo dal JSON
         int monete = 0;//Il valore lo prendiamo dal JSON
@@ -43,27 +47,6 @@ public class MinerMania {
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
         gui.updateGUI(matrice, giocatore);
         
-        //Test scrittura/lettura JSON di Giocatore
-        WriteJSON writeJSON = new WriteJSON();
-        writeJSON.writeFile(matrice, inventario, giocatore);
-        
-        ReadJSON readJSON = new ReadJSON();
-        readJSON.readFile();
-        Giocatore giocatore2 = readJSON.getGiocatore();
-        System.out.println("\n GIOCATORE LETTO: CARBURANTE = " + giocatore2.getCarburante() + "; POTENZA = " + giocatore2.getPotenza());
-        
-        /*
-        Timer timer = new Timer(10, new ActionListener() {
-            int i = 0;
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                matrice.setXY(i, 0);
-                gui.updateGUI(matrice);
-                i++;
-            }
-        });
-        timer.start();*/
-        //timer.stop()
 
     }
 
