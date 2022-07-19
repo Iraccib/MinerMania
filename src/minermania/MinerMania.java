@@ -36,7 +36,7 @@ public class MinerMania {
 
         System.out.println("");
 
-        int carburante = 10; //Il valore lo prendiamo dal JSON
+        int carburante = 10000; //Il valore lo prendiamo dal JSON
         int potenza = 10; //Il valore lo prendiamo dal JSON
         Giocatore giocatore = new Giocatore(carburante, potenza);
         int pietre = 0;//Il valore lo prendiamo dal JSON
