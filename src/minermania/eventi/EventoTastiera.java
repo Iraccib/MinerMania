@@ -15,7 +15,7 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 
-public class EventoTastiera implements KeyListener, ActionListener{
+public class EventoTastiera implements KeyListener, ActionListener {
 
     private Matrice matrice;
     private MainGUI gui;
@@ -114,8 +114,10 @@ public class EventoTastiera implements KeyListener, ActionListener{
                 break;
 
             case KeyEvent.VK_W: //Da sistemare
-                elementoRiga = elementoRiga - STEP;
-                matriceY = matriceY - STEP;
+                if (matriceY > -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
+                    elementoRiga = elementoRiga - STEP;
+                    matriceY = matriceY - STEP;
+                }
                 break;
 
             case KeyEvent.VK_S:
