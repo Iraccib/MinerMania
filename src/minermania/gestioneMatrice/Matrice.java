@@ -115,7 +115,7 @@ public class Matrice {
 
                 //Controllo se l'elemento ha un'ID valido
                 if (temp.getID() > 0) {
-                    if (temp.getID() == Bomba.ID) {
+                    if (temp.getID() == Bomba.ID && (temp.getRow() != row || temp.getColumn() != column)) {
                         //Gestione più bombe vicino
                         esplosione(temp);
                     }
@@ -124,6 +124,7 @@ public class Matrice {
                 }
             }
         }
+        createElemento(0, elemento.getRow(), elemento.getColumn());
     } //End method esplosione()
 
     //Il metodo colpisce a livello logico il blocco
@@ -135,12 +136,13 @@ public class Matrice {
             return true;
         }
 
-        /* DA FARE
-        if(elemento.getID() == Bomba.ID){
+        if (elemento.getID() == Bomba.ID) {
             //TODO Esplosivo
             //Implementazione Timer -> poi metodo: esplosione()
+            esplosione(elemento);
             return false; //Ritorna false così il giocatore non va a finire sopra la bomba
-        } */
+        }
+
         //Calcolo la durezza residua dell'elemento
         if (elemento.detractDurezza(giocatore.getPotenza()) == 0) {
             //Aggiungo l'elemento scavato nell'inventario
