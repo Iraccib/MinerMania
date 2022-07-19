@@ -140,9 +140,7 @@ public class Matrice {
         } */
         
         //Calcolo la durezza residua dell'elemento
-        int durezzaResidua = elemento.getDurezza() - giocatore.getPotenza();
-
-        if (durezzaResidua <= 0) {
+        if (elemento.detractDurezza(giocatore.getPotenza()) == 0) {
             //Aggiungo l'elemento scavato nell'inventario
             switch (elemento.getID()) {
                 case Pietra.ID:
@@ -157,9 +155,6 @@ public class Matrice {
             }
             //Sostituisco il blocco con l'elemento vuoto
             createElemento(0, elemento.getRow(), elemento.getColumn());
-        } else {
-            //Setto la nuova durezza dell'elemento
-            elemento.setDurezza(durezzaResidua);
         }
 
         return false;
