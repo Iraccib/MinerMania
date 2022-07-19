@@ -116,5 +116,9 @@ public class DrawingPanel extends JPanel {
         g.drawImage(textureGiocatore, x, y, null);
         //System.out.println(x + ", " + y);
     }
+    
+    //To do
+    private void renderEsplosione(Graphics g){
+    }
 
 }
