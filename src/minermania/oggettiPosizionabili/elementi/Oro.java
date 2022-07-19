@@ -6,7 +6,7 @@ public class Oro extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
-    public static int DUREZZA = 200;
+    public static int DUREZZA = 100;
     
     //Espressa in percentuale
     public static int PROBABILITA = 10;

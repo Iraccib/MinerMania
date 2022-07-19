@@ -41,7 +41,7 @@ public class EventoTastiera implements KeyListener {
 
         //Se eseguo tasti diversi da E ed ESC allora ho un interazione con la matrice
         if ((e.getKeyCode() != KeyEvent.VK_E) && (e.getKeyCode() != KeyEvent.VK_ESCAPE)) {
-            executeMethodInBackground(e);
+            actionMatrixPlayer(e);
         } else {
             //Debugging
             switch (e.getKeyCode()) {
@@ -60,47 +60,35 @@ public class EventoTastiera implements KeyListener {
 
     }//End method keyTyped()
 
-    private void executeMethodInBackground(KeyEvent e) {
-        SwingWorker worker = new SwingWorker<Void, Void>() {
+    private void actionMatrixPlayer(KeyEvent e) {
 
-            @Override
-            public Void doInBackground() {
+        elementoRiga = giocatore.getY(); //Numero della riga dell'elemento sulla matrice
+        elementoColonna = giocatore.getX(); //Numero della colonna dell'elemento sulla matrice
+        matriceX = matrice.getX();
+        matriceY = matrice.getY();
 
-                elementoRiga = giocatore.getY(); //Numero della riga dell'elemento sulla matrice
-                elementoColonna = giocatore.getX(); //Numero della colonna dell'elemento sulla matrice
-                matriceX = matrice.getX();
-                matriceY = matrice.getY();
+        controlloKeyTastiera(e);
 
-                controlloKeyTastiera(e);
+        //Ricavo l'elemento che sto colpendo
+        OggettoPosizionabile elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
+        //Colpisco e controllo se è un blocco vuoto
+        if (matrice.hitElemento(elemento, giocatore, inventario)) {
+            //Sposto la matrice
+            matrice.setXY(matriceX, matriceY);
+            //Sposto il giocatore in modo tale che rimane sempre al centro
+            giocatore.setXY(elementoColonna, elementoRiga);
+        }
+        gui.updateTopPanel(100, giocatore.getCarburante(), elemento.getDurezza(), elemento.getDurezzaMax(), inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
+        gui.updateGUI(matrice, giocatore);
 
-                //Ricavo l'elemento che sto colpendo
-                OggettoPosizionabile elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
-                //Colpisco e controllo se è un blocco vuoto
-                if (matrice.hitElemento(elemento, giocatore, inventario)) {
-                    //Sposto la matrice
-                    matrice.setXY(matriceX, matriceY);
-                    //Sposto il giocatore in modo tale che rimane sempre al centro
-                    giocatore.setXY(elementoColonna, elementoRiga);
-                }
-                gui.updateTopPanel(100, giocatore.getCarburante(), elemento.getDurezza(), elemento.getDurezzaMax(), inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
-                return null;
-            }
-
-            @Override
-            public void done() {
-                gui.updateGUI(matrice, giocatore);
-            }
-
-        };
-        worker.execute();
-    }//End method executeMethodInBackground()
+    }//End method actionMatrixPlayer()
 
     private void controlloKeyTastiera(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
                 //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (matriceX < (matrice.COLUMNS -1) - (ELEMENTSONSCREEN / 2)) {
+                if (matriceX < (matrice.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
                     matriceX = matriceX + STEP;
                     elementoColonna = elementoColonna + STEP;
                 }

@@ -6,7 +6,7 @@ public class Diamante extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
-    public static final int DUREZZA = 250;
+    public static final int DUREZZA = 200;
     
     //Espressa in percentuale
     public static final int PROBABILITA = 5;
