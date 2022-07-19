@@ -3,6 +3,7 @@ package minermania.json;
 import java.io.IOException;
 import java.nio.file.*;
 import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import org.json.simple.*;
 
@@ -14,10 +15,10 @@ public class WriteJSON {
 
     //Metodo per creare un file contenente stato del gioco (per ora solo la matrice)
     //Bisogna gestire l'eccezione
-    public void writeFile(Matrice matrice, Inventario inventario) throws IOException {
+    public void writeFile(Matrice matrice, Inventario inventario, Giocatore giocatore) throws IOException {
 
         //Creo il JSON
-        jsonObject = createJSON(matrice, inventario);
+        jsonObject = createJSON(matrice, inventario, giocatore);
 
         //Converto il JSON in String
         String jsonString = JSONtoString(jsonObject);
@@ -33,7 +34,7 @@ public class WriteJSON {
     }
 
     //Restituisce il JSON contenente gli attributi matrice/inventario
-    private JSONObject createJSON(Matrice matrice, Inventario inventario) {
+    private JSONObject createJSON(Matrice matrice, Inventario inventario, Giocatore giocatore) {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
 
@@ -41,6 +42,8 @@ public class WriteJSON {
         jsonObject.put("matrice", createJSONMatrice(matrice));
         //Aggiungo l'attributo array inventario
         jsonObject.put("inventario", createJSONInventario(inventario));
+        //Aggiungo l'attributo array giocatore
+        jsonObject.put("giocatore", createJSONGiocatore(giocatore));
 
         return jsonObject;
     }
@@ -89,6 +92,21 @@ public class WriteJSON {
         inventarioArray.add(materiale);
 
         return inventarioArray;
+    }
+
+    private JSONArray createJSONGiocatore(Giocatore giocatore) {
+
+        JSONArray giocatoreArray = new JSONArray();
+        //Oggetto per identificare le statistiche
+        JSONObject statistiche = new JSONObject();
+
+        statistiche.put("carburante", giocatore.getCarburante());
+        statistiche.put("potenza", giocatore.getPotenza());
+
+        //Aggiungo l'oggetto all'array giocatore
+        giocatoreArray.add(statistiche);
+
+        return giocatoreArray;
     }
 
     //Converto l'oggetto JSON in String

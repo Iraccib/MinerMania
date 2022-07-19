@@ -11,6 +11,7 @@ import org.json.simple.*;
 import org.json.simple.parser.JSONParser;
 
 import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import org.json.simple.parser.ParseException;
@@ -21,6 +22,7 @@ public class ReadJSON {
 
     private Matrice matrice = new Matrice();
     private Inventario inventario;
+    private Giocatore giocatore;
 
     private JSONParser parser = new JSONParser();
     private JSONObject jsonObject;
@@ -36,14 +38,17 @@ public class ReadJSON {
         } catch (IOException | ParseException ex) {
             //To do
         }
-        
+
         //Leggo lo stato della matrice salvata
         readJSONMatrice();
-        
+
         //Leggo lo stato dell'inventario salvato
         readJSONInventario();
 
-    }
+        //Leggo lo stato del giocatore salvato
+        readJSONGiocatore();
+
+    }//End method readFile()
 
     //Restituisce un oggetto Matrice
     public Matrice getMatrice() {
@@ -55,8 +60,12 @@ public class ReadJSON {
         return inventario;
     }
 
+    public Giocatore getGiocatore() {
+        return giocatore;
+    }
+
     //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
-    private void readJSONMatrice() {        
+    private void readJSONMatrice() {
         JSONArray rowsArray = new JSONArray();
         rowsArray = (JSONArray) jsonObject.get("matrice");
 
@@ -72,20 +81,31 @@ public class ReadJSON {
                 //matrice.getElemento(i, j).setDurezza(durezza);
             }
         }
-    }
-    
+    }//End method readJSONMatrice()
+
     //Leggo  lo stato dell'inventario salvato nel file e ci costruisco un nuovo inventario
     private void readJSONInventario() {
         JSONArray inventarioArray = new JSONArray();
         inventarioArray = (JSONArray) jsonObject.get("inventario");
         /*DA SISTEMARE, troppo manuale*/
-        JSONObject elemento= (JSONObject) inventarioArray.get(0);
+        JSONObject elemento = (JSONObject) inventarioArray.get(0);
         int pietre = ((Long) elemento.get("pietre")).intValue();
         int monete = ((Long) elemento.get("monete")).intValue();
         int diamanti = ((Long) elemento.get("diamanti")).intValue();
-        
+
         inventario = new Inventario(pietre, monete, diamanti);
-        
-    }
+
+    }//End method readJSONInventario()
+
+    private void readJSONGiocatore() {
+        JSONArray giocatoreArray = new JSONArray();
+        giocatoreArray = (JSONArray) jsonObject.get("giocatore");
+
+        JSONObject statistiche = (JSONObject) giocatoreArray.get(0);
+        int carburante = ((Long) statistiche.get("carburante")).intValue();
+        int potenza = ((Long) statistiche.get("potenza")).intValue();
+
+        giocatore = new Giocatore(carburante, potenza);
+    }//End method readJSONGiocatore()
 
 }

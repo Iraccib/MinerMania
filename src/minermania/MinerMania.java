@@ -33,7 +33,7 @@ public class MinerMania {
         System.out.println("");
         
         int carburante = 10; //Il valore lo prendiamo dal JSON
-        int potenza = 20; //Il valore lo prendiamo dal JSON
+        int potenza = 10; //Il valore lo prendiamo dal JSON
         Giocatore giocatore = new Giocatore(carburante, potenza);
         int pietre = 0;//Il valore lo prendiamo dal JSON
         int monete = 0;//Il valore lo prendiamo dal JSON
@@ -42,6 +42,15 @@ public class MinerMania {
         
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
         gui.updateGUI(matrice);
+        
+        //Test scrittura/lettura JSON di Giocatore
+        WriteJSON writeJSON = new WriteJSON();
+        writeJSON.writeFile(matrice, inventario, giocatore);
+        
+        ReadJSON readJSON = new ReadJSON();
+        readJSON.readFile();
+        Giocatore giocatore2 = readJSON.getGiocatore();
+        System.out.println("\n GIOCATORE LETTO: CARBURANTE = " + giocatore2.getCarburante() + "; POTENZA = " + giocatore2.getPotenza());
         
         /*
         Timer timer = new Timer(10, new ActionListener() {
