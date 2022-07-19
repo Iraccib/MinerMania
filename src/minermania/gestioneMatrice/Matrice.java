@@ -124,7 +124,7 @@ public class Matrice {
     }
 
     //Il metodo colpisce a livello logico il blocco
-    //Restituisce true se il giocatore sta colpendo un blocco vuoto, se si viene spostata la matrice
+    //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
     public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
 
         //Controllo se sto colpendo un blocco vuoto
@@ -155,6 +155,7 @@ public class Matrice {
             }
             //Sostituisco il blocco con l'elemento vuoto
             createElemento(0, elemento.getRow(), elemento.getColumn());
+            return true; //blocco rotto
         }
 
         return false;
