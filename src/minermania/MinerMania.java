@@ -22,7 +22,7 @@ public class MinerMania {
 
         //Test salvataggio matrice con metodo saveJSON
         Matrice matrice = new Matrice();
-        
+
         matrice.createMatrix();
 
         OggettoPosizionabile[][] matriceGenerata = matrice.getMatriceOggettiPosizionabili();
@@ -35,7 +35,7 @@ public class MinerMania {
         }
 
         System.out.println("");
-        
+
         int carburante = 10; //Il valore lo prendiamo dal JSON
         int potenza = 1000; //Il valore lo prendiamo dal JSON
         Giocatore giocatore = new Giocatore(carburante, potenza);
@@ -43,11 +43,14 @@ public class MinerMania {
         int monete = 0;//Il valore lo prendiamo dal JSON
         int diamanti = 0;//Il valore lo prendiamo dal JSON
         Inventario inventario = new Inventario(pietre, monete, diamanti);
-        
+
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
         gui.updateGUI(matrice, giocatore);
-        
 
+        //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
+        matrice.setXY((int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
+        giocatore.setXY(matrice.COLUMNS / 2, -1);
     }
 
 }
