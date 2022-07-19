@@ -46,8 +46,16 @@ public class MainGUI extends JFrame {
         drawingPanel.repaint();
     }
 
-    public void updateTopPanel(int carburanteMax, int carburante, int durezza, int durezzaMax, int pietre, int monete, int diamanti) {
-        this.topPanel.update(carburanteMax, carburante, durezza, durezzaMax, pietre, monete, diamanti);
+    public void updateTopPanelCarburante(int carburante, int carburanteMax) {
+        this.topPanel.updateCarburante(carburante, carburanteMax);
+    }
+    
+    public void updateTopPanelDurezza(int durezza, int durezzaMax){
+        this.topPanel.updateDurezza(durezza, durezzaMax);
+    }
+    
+    public void updateTopPanelInventario( int pietre, int monete, int diamanti){
+        this.topPanel.updateInventario(pietre, monete, diamanti);
     }
 
 }//end class

@@ -25,16 +25,20 @@ public class TopPanel extends JPanel{
         add(diamanti);
     }
     
-    public void update(int carburanteMax, int carburante, int durezza, int durezzaMax, int pietre, int monete, int diamanti){
+    public void updateCarburante(int carburante, int carburanteMax){
         this.carburante.setMaximum(carburanteMax);
         this.carburante.setValue(carburante);
+    }
+    
+    public void updateDurezza(int durezza, int durezzaMax){
         this.durezza.setMaximum(durezzaMax);
         this.durezza.setValue(durezza);
+    }
+    
+    public void updateInventario(int pietre, int monete, int diamanti){
         this.pietre.setText(PIETRE + pietre);
         this.monete.setText(MONETE + monete);
         this.diamanti.setText(DIAMANTI + diamanti);
     }
-    
-    
     
 }

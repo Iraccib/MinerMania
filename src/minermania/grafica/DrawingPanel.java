@@ -10,12 +10,11 @@ import javax.imageio.ImageIO;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.oggettiPosizionabili.elementi.*;
-import minermania.oggettiPosizionabili.OggettoPosizionabile;
 
 public class DrawingPanel extends JPanel {
 
     public static final int WIDTH = 1056; //x32 1024 //x48 1008
-    public static final int HEIGHT = 768;
+    public static final int HEIGHT = 960;
     
     public static final int TEXTUREHEIGHTWIDHT = 48;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
@@ -115,7 +114,7 @@ public class DrawingPanel extends JPanel {
         int x = (giocatore.getX() - matriceX) * TEXTUREHEIGHTWIDHT;
         int y = (giocatore.getY() - matriceY) * TEXTUREHEIGHTWIDHT;
         g.drawImage(textureGiocatore, x, y, null);
-        System.out.println(x + ", " + y);
+        //System.out.println(x + ", " + y);
     }
 
 }
