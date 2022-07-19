@@ -1,5 +1,7 @@
 package minermania.eventi;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import javax.swing.SwingWorker;
@@ -11,8 +13,9 @@ import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
+import javax.swing.Timer;
 
-public class EventoTastiera implements KeyListener {
+public class EventoTastiera implements KeyListener, ActionListener{
 
     private Matrice matrice;
     private MainGUI gui;
@@ -24,11 +27,19 @@ public class EventoTastiera implements KeyListener {
     private int matriceX;
     private int matriceY;
 
+    private Timer timer = new Timer(5, this);
+
+    public void actionPerformed(ActionEvent e) {
+        giocatore.detractCarburante(1);
+        gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+    }
+
     public EventoTastiera(Matrice matrice, MainGUI gui, Giocatore giocatore, Inventario inventario) {
         this.matrice = matrice;
         this.gui = gui;
         this.giocatore = giocatore;
         this.inventario = inventario;
+        timer.start();
     }//End constructor
 
     @Override
@@ -78,7 +89,8 @@ public class EventoTastiera implements KeyListener {
             //Sposto il giocatore in modo tale che rimane sempre al centro
             giocatore.setXY(elementoColonna, elementoRiga);
         }
-        gui.updateTopPanel(100, giocatore.getCarburante(), elemento.getDurezza(), elemento.getDurezzaMax(), inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
+        gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
+        gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gui.updateGUI(matrice, giocatore);
 
     }//End method actionMatrixPlayer()
@@ -102,10 +114,8 @@ public class EventoTastiera implements KeyListener {
                 break;
 
             case KeyEvent.VK_W: //Da sistemare
-                if (matriceY > -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
-                    elementoRiga = elementoRiga - STEP;
-                    matriceY = matriceY - STEP;
-                }
+                elementoRiga = elementoRiga - STEP;
+                matriceY = matriceY - STEP;
                 break;
 
             case KeyEvent.VK_S:

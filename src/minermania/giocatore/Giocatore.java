@@ -7,6 +7,7 @@ public class Giocatore {
     private int x;
     private int y;
     private int carburante;
+    private int carburanteMax;
     
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
     private int potenza;
@@ -19,6 +20,7 @@ public class Giocatore {
         this.y = 0;
         this.carburante = carburante;
         this.potenza = potenza;
+        this.carburanteMax = carburante;
     }
     
     public void setXY(int x, int y){
@@ -34,8 +36,16 @@ public class Giocatore {
         return y; 
     }
     
-    public void setCarburante(int carb){
-        this.carburante = carb;
+    public void setCarburante(int carburante){
+        this.carburante = carburante;
+    }
+    
+    public void setCarburanteMax(int carburante){
+        this.carburanteMax = carburante;
+    }
+    
+    public int getCarburanteMax(){
+        return carburanteMax;
     }
     
     /*

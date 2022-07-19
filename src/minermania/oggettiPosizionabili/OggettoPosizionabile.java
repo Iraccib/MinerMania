@@ -62,10 +62,11 @@ public class OggettoPosizionabile {
     public int detractDurezza(int potenza) {
         if (potenza < durezza) {
             durezza = durezza - potenza;
-            return durezza;
         } else {
-            return 0;
+            durezza = 0;
         }
+        
+        return durezza;
     }
 
     public int getID() {
