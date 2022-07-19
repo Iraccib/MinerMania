@@ -6,7 +6,7 @@ public class Terra extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
-    public static final int DUREZZA = 100;
+    public static final int DUREZZA = 10;
     
     //Espressa in percentuale
     public static final int PROBABILITA = 60;
@@ -20,7 +20,5 @@ public class Terra extends OggettoPosizionabile {
     public Terra(int row, int column) {
         super(row, column, DUREZZA, ID);
     }
-    
-    
     
 }//end class

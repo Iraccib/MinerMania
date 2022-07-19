@@ -19,8 +19,6 @@ public class OggettoPosizionabile {
     private int probabilita;
 
     private int id;
-
-    public static final int TEXTUREHEIGHTWIDHT = 32;
     //Metodi:
 
     //Costruttore

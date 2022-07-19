@@ -11,6 +11,7 @@ public class Giocatore {
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
     private int potenza;
     
+    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/giocatore.gif";
     //Metodi:
     
     public Giocatore(int carburante, int potenza){

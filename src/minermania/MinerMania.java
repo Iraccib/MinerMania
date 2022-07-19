@@ -41,7 +41,7 @@ public class MinerMania {
         Inventario inventario = new Inventario(pietre, monete, diamanti);
         
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
-        gui.updateGUI(matrice);
+        gui.updateGUI(matrice, giocatore);
         
         /*
         Timer timer = new Timer(10, new ActionListener() {

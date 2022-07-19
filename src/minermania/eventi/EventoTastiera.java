@@ -9,6 +9,7 @@ import minermania.giocatore.Inventario;
 import minermania.grafica.DrawingPanel;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
+import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 
 public class EventoTastiera implements KeyListener {
 
@@ -30,10 +31,12 @@ public class EventoTastiera implements KeyListener {
 
     }//End constructor
 
+    @Override
     public void keyPressed(KeyEvent e) {
 
     }//End method keyPressed()
 
+    @Override
     public void keyReleased(KeyEvent e) {
 
         //Se eseguo tasti diversi da E ed ESC allora ho un interazione con la matrice
@@ -52,6 +55,7 @@ public class EventoTastiera implements KeyListener {
         }
     }//End method keyReleased()
 
+    @Override
     public void keyTyped(KeyEvent e) {
 
     }//End method keyTyped()
@@ -77,7 +81,6 @@ public class EventoTastiera implements KeyListener {
                     matrice.setXY(matriceX, matriceY);
                     //Sposto il giocatore in modo tale che rimane sempre al centro
                     giocatore.setXY(elementoColonna, elementoRiga);
-                    elemento.setDurezza(0);
                 }
                 gui.updateTopPanel(100, giocatore.getCarburante(), elemento.getDurezza(), elemento.getDurezzaMax(), inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
                 return null;
@@ -85,7 +88,7 @@ public class EventoTastiera implements KeyListener {
 
             @Override
             public void done() {
-                gui.updateGUI(matrice);
+                gui.updateGUI(matrice, giocatore);
             }
 
         };
@@ -97,14 +100,14 @@ public class EventoTastiera implements KeyListener {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
                 //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (matriceX < matrice.COLUMNS - (OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
+                if (matriceX < matrice.COLUMNS - (TEXTUREHEIGHTWIDHT / 2)) {
                     matriceX = matriceX + STEP;
                     elementoColonna = elementoColonna + STEP;
                 }
                 break;
 
             case KeyEvent.VK_A:
-                if (matriceX > (-OggettoPosizionabile.TEXTUREHEIGHTWIDHT / 2)) {
+                if (matriceX > (-TEXTUREHEIGHTWIDHT / 2)) {
                     matriceX = matriceX - STEP;
                     elementoColonna = elementoColonna - STEP;
                 }
@@ -116,7 +119,7 @@ public class EventoTastiera implements KeyListener {
                 break;
 
             case KeyEvent.VK_S:
-                if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / OggettoPosizionabile.TEXTUREHEIGHTWIDHT) / 2) {
+                if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
                     matriceY = matriceY + STEP;
                     elementoRiga = elementoRiga + STEP;
                 }
