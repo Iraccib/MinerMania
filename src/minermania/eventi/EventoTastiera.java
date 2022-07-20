@@ -110,6 +110,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method actionMatrixPlayer()
 
     private void controlloKeyTastiera(KeyEvent e) {
+        int statusGiocatore = 0;
         switch (e.getKeyCode()) {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
@@ -117,6 +118,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 if (matriceX < (matrice.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
                     matriceX = matriceX + STEP;
                     elementoColonna = elementoColonna + STEP;
+                    statusGiocatore = 1;
                 }
                 break;
 
@@ -124,6 +126,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 if (matriceX > (-ELEMENTSONSCREEN / 2)) {
                     matriceX = matriceX - STEP;
                     elementoColonna = elementoColonna - STEP;
+                    statusGiocatore = 2;
                 }
                 break;
 
@@ -131,6 +134,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 if (matriceY > -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
                     elementoRiga = elementoRiga - STEP;
                     matriceY = matriceY - STEP;
+                    statusGiocatore = 3;
                 }
                 break;
 
@@ -138,9 +142,11 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
                     matriceY = matriceY + STEP;
                     elementoRiga = elementoRiga + STEP;
+                    statusGiocatore = 4;
                 }
                 break;
         }
+        giocatore.setDirectionGiocatore(statusGiocatore);
     }//End method controlloKeyTastiera()
 
 }//End class

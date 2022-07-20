@@ -8,6 +8,8 @@ import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
@@ -20,6 +22,7 @@ public class DrawingPanel extends JPanel {
 
     public static final int TEXTUREHEIGHTWIDHT = 48;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
+    public static final int DEFAULTTEXTURE = 1;
 
     private static final String TEXTUREFOLDERPATH = "./src/minermania/grafica/texture/texturePack";
 
@@ -34,6 +37,8 @@ public class DrawingPanel extends JPanel {
 
     private Matrice matrice;
     private Giocatore giocatore;
+    
+     private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
 
     public DrawingPanel() {
         setTexturePack(5);
@@ -108,10 +113,20 @@ public class DrawingPanel extends JPanel {
         int matriceY = matrice.getY();
         int x = (giocatore.getX() - matriceX) * TEXTUREHEIGHTWIDHT;
         int y = (giocatore.getY() - matriceY) * TEXTUREHEIGHTWIDHT;
-        g.drawImage(textureGiocatore, x, y, null);
-        //System.out.println(x + ", " + y);
-    }
-
+        g.drawImage(updateImage(), x, y, null);
+    }//End method renderGiocatore()
+    
+    //Metodo per aggiornare l'immagine del giocatore
+    private Image updateImage(){
+        try {
+            giocatore_texturePath = Giocatore.TEXTUREPATH + giocatore.getTextureSelected() + Giocatore.STATUSGIOCATORE[Giocatore.getDirectionGiocatore()];
+            textureGiocatore = resizeImage(ImageIO.read(new File(giocatore_texturePath)));
+        } catch (IOException ex) {
+            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return textureGiocatore;
+    }//End method updateImage()
+    
     //To do
     private void renderEsplosione(Graphics2D g) {
     }
@@ -132,7 +147,6 @@ public class DrawingPanel extends JPanel {
             textureDiamante = resizeImage(ImageIO.read(new File(diamante_texturePath)));
             textureBomba = resizeImage(ImageIO.read(new File(bomba_texturePath)));
             textureNeve = resizeImage(ImageIO.read(new File(neve_texturePath)));
-            textureGiocatore = resizeImage(ImageIO.read(new File(Giocatore.TEXTUREPATH)));
         } catch (IOException e) {
         }
     }
