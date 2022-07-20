@@ -1,0 +1,42 @@
+package minermania.eventi;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.Timer;
+import minermania.gestioneMatrice.Matrice;
+import minermania.giocatore.Giocatore;
+import minermania.giocatore.Inventario;
+import minermania.grafica.MainGUI;
+import minermania.oggettiPosizionabili.elementi.Bomba;
+
+public class ThreadEsplosione extends Thread implements ActionListener {
+
+    private Timer timerEsplosione = new Timer(3000, this);
+    
+    private Bomba bomba;
+    private Matrice matrice;
+    private MainGUI gui;
+    private Inventario inventario;
+    private Giocatore giocatore;
+
+    public ThreadEsplosione(Bomba bomba, Matrice matrice, MainGUI gui, Inventario inventario, Giocatore giocatore) {
+        this.bomba = bomba;
+        this.matrice = matrice;
+        this.gui = gui;
+        this.inventario = inventario;
+        this.giocatore = giocatore;
+    }
+    
+    public void run() { //Metodo richiamato con il .start()
+        timerEsplosione.start();
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        matrice.esplosione(bomba, inventario);
+        gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
+        gui.updateGUI(matrice, giocatore);
+        timerEsplosione.stop();
+        
+    }
+
+}
