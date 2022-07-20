@@ -9,7 +9,7 @@ public class Vuoto extends OggettoPosizionabile {
     public static int DUREZZA = 0;
     
     //Espressa in percentuale
-    public static int PROBABILITA = 5;
+    public static int PROBABILITA = 2;
     
     public static int ID = 0;
     //-----------------------------------

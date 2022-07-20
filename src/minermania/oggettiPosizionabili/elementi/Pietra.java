@@ -9,7 +9,7 @@ public class Pietra extends OggettoPosizionabile {
     public static int DUREZZA = 40;
     
     //Espressa in percentuale
-    public static int PROBABILITA = 18;
+    public static int PROBABILITA = 21;
     
     public static final int ID = 2;
     //-----------------------------------

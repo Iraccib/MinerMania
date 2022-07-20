@@ -1,8 +1,10 @@
 package minermania.grafica;
 
-import javax.swing.JPanel;
 import java.awt.Graphics;
+import javax.swing.JPanel;
+import java.awt.Graphics2D;
 import java.awt.Image;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -15,63 +17,47 @@ public class DrawingPanel extends JPanel {
 
     public static final int WIDTH = 1056; //x32 1024 //x48 1008
     public static final int HEIGHT = 960;
-    
+
     public static final int TEXTUREHEIGHTWIDHT = 48;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
-    
-    private static int texturePack = 2;
-    
-    private static String bomba_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/bomba.png";
-    private static String diamante_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/diamante.png";
-    private static String neve_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/neve.png";
-    private static String oro_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/oro.png";
-    private static String pietra_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/pietra.png";
-    private static String terra_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/terra.png";
 
-    private static Image textureVuoto =  new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
-    private static Image textureTerra;
-    private static Image texturePietra;
-    private static Image textureOro;
-    private static Image textureDiamante;
-    private static Image textureBomba;
-    private static Image textureNeve;
-    private static Image textureGiocatore;
+    private static final String TEXTUREFOLDERPATH = "./src/minermania/grafica/texture/texturePack";
+
+    private static BufferedImage textureVuoto = new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
+    private static BufferedImage textureTerra;
+    private static BufferedImage texturePietra;
+    private static BufferedImage textureOro;
+    private static BufferedImage textureDiamante;
+    private static BufferedImage textureBomba;
+    private static BufferedImage textureNeve;
+    private static BufferedImage textureGiocatore;
 
     private Matrice matrice;
     private Giocatore giocatore;
-    
-    public DrawingPanel(){
-        try { //Gestione delle texture
-            textureTerra = ImageIO.read(new File(terra_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            texturePietra = ImageIO.read(new File(pietra_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureOro = ImageIO.read(new File(oro_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureDiamante = ImageIO.read(new File(diamante_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureBomba = ImageIO.read(new File(bomba_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureNeve = ImageIO.read(new File(neve_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureGiocatore = ImageIO.read(new File(Giocatore.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-        } catch (IOException e) {
-        }
+
+    public DrawingPanel() {
+        setTexturePack(5);
     }
 
     public void setMatrice(Matrice matrice) {
         this.matrice = matrice;
     }
-    
+
     public void setGiocatore(Giocatore giocatore) {
         this.giocatore = giocatore;
     }
 
-    @Override
     public void paint(Graphics g) {
         super.paint(g);
 
-        renderMatrice(g);
-        renderGiocatore(g);
+        Graphics2D g2d = (Graphics2D) g;
+        renderMatrice(g2d);
+        renderGiocatore(g2d);
 
     }//end paint
 
     //Metodo per renderizzare Matrice, è necessario prima invocare il metodo setMatrice
-    private void renderMatrice(Graphics g) {
+    private void renderMatrice(Graphics2D g) {
 
         //Scorro ogni elemento della matrice per prelevare le texture
         int matriceX = matrice.getX();
@@ -84,40 +70,40 @@ public class DrawingPanel extends JPanel {
             for (int j = matriceX; j < matriceX + WIDTH / TEXTUREHEIGHTWIDHT; j++) {
 
                 int id = matrice.getOggettoPosizionabile(i, j).getID();
-                
+
                 int x = (j - matriceX) * TEXTUREHEIGHTWIDHT;
                 int y = (i - matriceY) * TEXTUREHEIGHTWIDHT;
 
+                Image texture = textureVuoto;
+
                 switch (id) {
                     case Terra.ID:
-                        g.drawImage(textureTerra, x, y, null);
+                        texture = textureTerra;
                         break;
                     case Pietra.ID:
-                        g.drawImage(texturePietra, x, y, null);
+                        texture = texturePietra;
                         break;
                     case Oro.ID:
-                        g.drawImage(textureOro, x, y, null);
+                        texture = textureOro;
                         break;
                     case Diamante.ID:
-                        g.drawImage(textureDiamante, x, y, null);
+                        texture = textureDiamante;
                         break;
                     case Bomba.ID:
-                        g.drawImage(textureBomba, x, y, null);
+                        texture = textureBomba;
                         break;
                     case Neve.ID:
-                        g.drawImage(textureNeve, x, y, null);
+                        texture = textureNeve;
                         break;
-                    default:
-                        g.drawImage(textureVuoto, x, y, null);
                 }
-
+                g.drawImage(texture, x, y, null);
             }
 
         }
 
     }//end renderMatrice
-    
-    private void renderGiocatore(Graphics g){
+
+    private void renderGiocatore(Graphics2D g) {
         int matriceX = matrice.getX();
         int matriceY = matrice.getY();
         int x = (giocatore.getX() - matriceX) * TEXTUREHEIGHTWIDHT;
@@ -125,9 +111,40 @@ public class DrawingPanel extends JPanel {
         g.drawImage(textureGiocatore, x, y, null);
         //System.out.println(x + ", " + y);
     }
-    
+
     //To do
-    private void renderEsplosione(Graphics g){
+    private void renderEsplosione(Graphics2D g) {
+    }
+
+    public void setTexturePack(int texturePackID) {
+
+        String bomba_texturePath = TEXTUREFOLDERPATH + texturePackID + "/bomba.png";
+        String diamante_texturePath = TEXTUREFOLDERPATH + texturePackID + "/diamante.png";
+        String neve_texturePath = TEXTUREFOLDERPATH + texturePackID + "/neve.png";
+        String oro_texturePath = TEXTUREFOLDERPATH + texturePackID + "/oro.png";
+        String pietra_texturePath = TEXTUREFOLDERPATH + texturePackID + "/pietra.png";
+        String terra_texturePath = TEXTUREFOLDERPATH + texturePackID + "/terra.png";
+
+        try { //Gestione delle texture
+            textureTerra = resizeImage(ImageIO.read(new File(terra_texturePath)));
+            texturePietra = resizeImage(ImageIO.read(new File(pietra_texturePath)));
+            textureOro = resizeImage(ImageIO.read(new File(oro_texturePath)));
+            textureDiamante = resizeImage(ImageIO.read(new File(diamante_texturePath)));
+            textureBomba = resizeImage(ImageIO.read(new File(bomba_texturePath)));
+            textureNeve = resizeImage(ImageIO.read(new File(neve_texturePath)));
+            textureGiocatore = resizeImage(ImageIO.read(new File(Giocatore.TEXTUREPATH)));
+        } catch (IOException e) {
+        }
+    }
+
+    private BufferedImage resizeImage(BufferedImage originalImage) throws IOException {
+
+        BufferedImage resizedImage = new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
+        Graphics2D graphics2D = resizedImage.createGraphics();
+        graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        graphics2D.drawImage(originalImage, 0, 0, TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, null);
+        graphics2D.dispose();
+        return resizedImage;
     }
 
 }
