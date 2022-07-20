@@ -35,10 +35,13 @@ public class DrawingPanel extends JPanel {
     private static BufferedImage textureNeve;
     private static BufferedImage textureGiocatore;
 
+    private static BufferedImage backgroundImage;
+    private static final String BACKGOUNDFOLDERPATH = "./src/minermania/grafica/texture/sfondo";
+
     private Matrice matrice;
     private Giocatore giocatore;
-    
-     private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
+
+    private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
 
     public DrawingPanel() {
         setTexturePack(6);
@@ -46,6 +49,7 @@ public class DrawingPanel extends JPanel {
 
     public void setMatrice(Matrice matrice) {
         this.matrice = matrice;
+
     }
 
     public void setGiocatore(Giocatore giocatore) {
@@ -56,6 +60,8 @@ public class DrawingPanel extends JPanel {
         super.paint(g);
 
         Graphics2D g2d = (Graphics2D) g;
+
+        renderBackgound(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
 
@@ -115,9 +121,9 @@ public class DrawingPanel extends JPanel {
         int y = (giocatore.getY() - matriceY) * TEXTUREHEIGHTWIDHT;
         g.drawImage(updateImage(), x, y, null);
     }//End method renderGiocatore()
-    
+
     //Metodo per aggiornare l'immagine del giocatore
-    private Image updateImage(){
+    private Image updateImage() {
         try {
             giocatore_texturePath = Giocatore.TEXTUREPATH + giocatore.getTextureSelected() + Giocatore.STATUSGIOCATORE[Giocatore.getDirectionGiocatore()];
             textureGiocatore = resizeImage(ImageIO.read(new File(giocatore_texturePath)));
@@ -126,7 +132,7 @@ public class DrawingPanel extends JPanel {
         }
         return textureGiocatore;
     }//End method updateImage()
-    
+
     //To do
     private void renderEsplosione(Graphics2D g) {
     }
@@ -159,6 +165,31 @@ public class DrawingPanel extends JPanel {
         graphics2D.drawImage(originalImage, 0, 0, TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, null);
         graphics2D.dispose();
         return resizedImage;
+    }
+
+    private BufferedImage resizeBackound(BufferedImage originalImage) throws IOException {
+        BufferedImage resizedImage = new BufferedImage(WIDTH, HEIGHT / 2, BufferedImage.TRANSLUCENT);
+        Graphics2D graphics2D = resizedImage.createGraphics();
+        graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        graphics2D.drawImage(originalImage, 0, 0, WIDTH, HEIGHT / 2, null);
+        graphics2D.dispose();
+        return resizedImage;
+    }
+
+    private void renderBackgound(Graphics2D g2d) {
+        try {
+            //Controllo se la matrice non ricopre tutta la schermata
+            if (matrice.getY() < 0) {
+                int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
+                backgroundImage = resizeBackound(ImageIO.read(new File(BACKGOUNDFOLDERPATH + "/sfondo6.png")));
+                //Disegno il background (anche parziale)
+                g2d.drawImage(backgroundImage, 0, -((HEIGHT / 2) - pixelY), null);
+            }
+
+        } catch (IOException ex) {
+            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
+
+        }
     }
 
 }
