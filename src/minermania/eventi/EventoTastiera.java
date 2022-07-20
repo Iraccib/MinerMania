@@ -146,7 +146,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 }
                 break;
         }
-        giocatore.setStatusGiocatore(statusGiocatore);
+        giocatore.setDirectionGiocatore(statusGiocatore);
     }//End method controlloKeyTastiera()
 
 }//End class

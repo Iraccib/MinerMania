@@ -8,18 +8,19 @@ public class Giocatore {
     private int carburante;
     private int carburanteMax;
     private static int statusGiocatore;
+    private int textureSelected = 1;
 
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
     private int potenza;
 
     //public static final String TEXTUREPATH = "./src/minermania/grafica/texture/giocatore.gif";
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/textureGiocatore/";
+    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/textureGiocatore/giocatore";
     public static final String STATUSGIOCATORE[] = {
-                                                    "giocatoreStart.png",
-                                                    "giocatoreRight.png",
-                                                    "giocatoreLeft.png",
-                                                    "giocatoreUp.png",
-                                                    "giocatoreDown.png"};
+                                                    "/giocatoreStart.png",
+                                                    "/giocatoreRight.png",
+                                                    "/giocatoreLeft.png",
+                                                    "/giocatoreUp.png",
+                                                    "/giocatoreDown.png"};
     //Metodi:
     public Giocatore(int carburante, int potenza) {
         this.x = 0;
@@ -54,12 +55,20 @@ public class Giocatore {
         return carburanteMax;
     }
 
-    public void setStatusGiocatore(int status) {
+    public void setDirectionGiocatore(int status) {
         statusGiocatore = status;
     }
 
-    public static int getStatusGiocatore() {
+    public static int getDirectionGiocatore() {
         return statusGiocatore;
+    }
+    
+    public void setTextureSelected(int number){
+        textureSelected = number;
+    }
+    
+    public int getTextureSelected(){
+        return textureSelected;
     }
 
     /*

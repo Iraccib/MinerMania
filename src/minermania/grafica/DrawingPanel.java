@@ -20,6 +20,7 @@ public class DrawingPanel extends JPanel {
     
     public static final int TEXTUREHEIGHTWIDHT = 48;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
+    public static final int DEFAULTTEXTURE = 1;
     
     private static int texturePack = 2;
     
@@ -42,7 +43,7 @@ public class DrawingPanel extends JPanel {
 
     private Matrice matrice;
     private Giocatore giocatore;
-    private String giocatore_texturePath = Giocatore.TEXTUREPATH + Giocatore.STATUSGIOCATORE[0];
+    private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
     
     public DrawingPanel(){
         try { //Gestione delle texture
@@ -132,7 +133,7 @@ public class DrawingPanel extends JPanel {
     //Metodo per aggiornare l'immagine del giocatore
     private Image updateImage(){
         try {
-            giocatore_texturePath = Giocatore.TEXTUREPATH + Giocatore.STATUSGIOCATORE[Giocatore.getStatusGiocatore()];
+            giocatore_texturePath = Giocatore.TEXTUREPATH + giocatore.getTextureSelected() + Giocatore.STATUSGIOCATORE[Giocatore.getDirectionGiocatore()];
             textureGiocatore = ImageIO.read(new File(giocatore_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
         } catch (IOException ex) {
             Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
