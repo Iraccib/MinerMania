@@ -12,8 +12,6 @@ public class Oro extends OggettoPosizionabile {
     public static int PROBABILITA = 10;
     
     public static final int ID = 3;
-    
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/oro.png";
     //-----------------------------------
 
     //Metodi:

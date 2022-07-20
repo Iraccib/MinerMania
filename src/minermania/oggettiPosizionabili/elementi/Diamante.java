@@ -12,8 +12,6 @@ public class Diamante extends OggettoPosizionabile {
     public static final int PROBABILITA = 5;
     
     public static final int ID = 4;
-    
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/diamante.png";
     //-----------------------------------
 
     //Metodi:

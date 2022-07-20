@@ -12,8 +12,6 @@ public class Bomba extends OggettoPosizionabile {
     public static final int PROBABILITA = 2;
     
     public static final int ID = 5;
-    
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/bomba.png";
     //-----------------------------------
 
     //Metodi:

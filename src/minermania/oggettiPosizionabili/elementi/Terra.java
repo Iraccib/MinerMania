@@ -12,8 +12,6 @@ public class Terra extends OggettoPosizionabile {
     public static final int PROBABILITA = 60;
     
     public static final int ID = 1;
-    
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/terra.png";
     //-----------------------------------
 
     //Metodi:

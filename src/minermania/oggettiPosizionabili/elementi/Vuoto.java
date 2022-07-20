@@ -12,8 +12,6 @@ public class Vuoto extends OggettoPosizionabile {
     public static int PROBABILITA = 5;
     
     public static int ID = 0;
-    
-    public static final String TEXTUREPATH = "";
     //-----------------------------------
 
     //Metodi:

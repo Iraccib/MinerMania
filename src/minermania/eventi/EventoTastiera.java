@@ -42,7 +42,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
         } else if (e.getSource() == this.timerEsplosione) {
             //Timer esplosione
             matrice.esplosione(bomba, inventario);
-            gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
             gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
             gui.updateGUI(matrice, giocatore);
             timerEsplosione.stop();

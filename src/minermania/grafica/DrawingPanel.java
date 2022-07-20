@@ -18,6 +18,15 @@ public class DrawingPanel extends JPanel {
     
     public static final int TEXTUREHEIGHTWIDHT = 48;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
+    
+    private static int texturePack = 2;
+    
+    private static String bomba_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/bomba.png";
+    private static String diamante_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/diamante.png";
+    private static String neve_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/neve.png";
+    private static String oro_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/oro.png";
+    private static String pietra_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/pietra.png";
+    private static String terra_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/terra.png";
 
     private static Image textureVuoto =  new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
     private static Image textureTerra;
@@ -33,12 +42,12 @@ public class DrawingPanel extends JPanel {
     
     public DrawingPanel(){
         try { //Gestione delle texture
-            textureTerra = ImageIO.read(new File(Terra.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            texturePietra = ImageIO.read(new File(Pietra.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureOro = ImageIO.read(new File(Oro.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureDiamante = ImageIO.read(new File(Diamante.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureBomba = ImageIO.read(new File(Bomba.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureNeve = ImageIO.read(new File(Neve.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            textureTerra = ImageIO.read(new File(terra_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            texturePietra = ImageIO.read(new File(pietra_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            textureOro = ImageIO.read(new File(oro_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            textureDiamante = ImageIO.read(new File(diamante_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            textureBomba = ImageIO.read(new File(bomba_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            textureNeve = ImageIO.read(new File(neve_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
             textureGiocatore = ImageIO.read(new File(Giocatore.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
         } catch (IOException e) {
         }

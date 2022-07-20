@@ -12,8 +12,6 @@ public class Neve extends OggettoPosizionabile {
     public static final int PROBABILITA = 0;
     
     public static final int ID = 6;
-    
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/neve.png";
     //-----------------------------------
 
     //Metodi:
