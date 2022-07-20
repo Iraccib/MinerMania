@@ -12,11 +12,13 @@ public class Diamante extends OggettoPosizionabile {
     public static final int PROBABILITA = 5;
     
     public static final int ID = 4;
+    
+    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
     //-----------------------------------
 
     //Metodi:
     public Diamante(int row, int column) {
-        super(row, column, DUREZZA, ID);
+        super(row, column, DUREZZA, ID, AUDIOPATHNAME);
     }
 
 }//end class

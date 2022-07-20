@@ -44,7 +44,7 @@ public class DrawingPanel extends JPanel {
      private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
 
     public DrawingPanel() {
-        setTexturePack(5);
+        setTexturePack(6);
     }
 
     public void setMatrice(Matrice matrice) {

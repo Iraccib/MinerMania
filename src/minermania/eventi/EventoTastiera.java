@@ -14,6 +14,7 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import minermania.oggettiPosizionabili.elementi.*;
+import minermania.suoni.AudioPlayer;
 
 public class EventoTastiera implements KeyListener, ActionListener {
 
@@ -93,6 +94,8 @@ public class EventoTastiera implements KeyListener, ActionListener {
         elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
         //Colpisco e controllo se è un blocco vuoto
 
+        new AudioPlayer(elemento.getAudioPathName());
+        
         if (elemento.getID() == Bomba.ID) {
             //Avvio il Thread per gestire l'esplosione
             new ThreadEsplosione((Bomba) elemento, matrice, gui, inventario, giocatore).start();

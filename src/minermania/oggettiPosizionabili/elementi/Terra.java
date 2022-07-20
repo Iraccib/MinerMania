@@ -12,11 +12,13 @@ public class Terra extends OggettoPosizionabile {
     public static final int PROBABILITA = 60;
     
     public static final int ID = 1;
+    
+    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/terra.wav";
     //-----------------------------------
 
     //Metodi:
     public Terra(int row, int column) {
-        super(row, column, DUREZZA, ID);
+        super(row, column, DUREZZA, ID, AUDIOPATHNAME);
     }
     
 }//end class
