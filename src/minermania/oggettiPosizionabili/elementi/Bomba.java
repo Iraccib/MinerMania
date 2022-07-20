@@ -16,11 +16,26 @@ public class Bomba extends OggettoPosizionabile {
     private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/accensioneBomba.wav";
     
     public static String AUDIOESPLOSIONEPATHNAME = "./src/minermania/suoni/tracce/esplosioneBomba.wav";
+    
+    private static boolean accesa;
     //-----------------------------------
 
     //Metodi:
     public Bomba(int row, int column) {
         super(row, column, DUREZZA, ID, AUDIOPATHNAME);
+        accesa = false;
+    }
+    
+    public boolean isAccesa(){
+        return accesa;
+    }
+    
+    public void accendi(){
+        accesa = true;
+    }
+    
+    public void spegni(){
+        accesa = false;
     }
 
 }//end class

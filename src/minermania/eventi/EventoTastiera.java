@@ -94,11 +94,14 @@ public class EventoTastiera implements KeyListener, ActionListener {
         elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
         //Colpisco e controllo se è un blocco vuoto
 
-        new AudioPlayer(elemento.getAudioPathName());
-        
         if (elemento.getID() == Bomba.ID) {
-            //Avvio il Thread per gestire l'esplosione
-            new ThreadEsplosione((Bomba) elemento, matrice, gui, inventario, giocatore).start();
+            Bomba bomba = (Bomba) elemento;
+            
+            if (!bomba.isAccesa()){
+                //Avvio il Thread per gestire l'esplosione
+                new AudioPlayer(bomba.getAudioPathName());
+                new ThreadEsplosione(bomba, matrice, gui, inventario, giocatore).start();
+            }
 
         } else if (matrice.hitElemento(elemento, giocatore, inventario)) {
             //Sposto la matrice

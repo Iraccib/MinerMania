@@ -21,6 +21,7 @@ public class ThreadEsplosione extends Thread implements ActionListener {
     private Giocatore giocatore;
 
     public ThreadEsplosione(Bomba bomba, Matrice matrice, MainGUI gui, Inventario inventario, Giocatore giocatore) {
+        bomba.accendi();
         this.bomba = bomba;
         this.matrice = matrice;
         this.gui = gui;
