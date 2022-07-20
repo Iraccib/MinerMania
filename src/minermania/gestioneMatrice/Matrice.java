@@ -102,7 +102,7 @@ public class Matrice {
 
     //Metodo per gestire le esplosioni.
     //Da sistemare (Non considera il caso in cui si hanno 2 o più bombe vicine)
-    public void esplosione(OggettoPosizionabile elemento) {
+    public void esplosione(OggettoPosizionabile elemento, Inventario inventario) {
         int row = elemento.getRow();
         int column = elemento.getColumn();
 
@@ -112,14 +112,25 @@ public class Matrice {
 
                 //Salvo l'elemento che si trova nella posizione (i, j).
                 OggettoPosizionabile temp = getOggettoPosizionabile(i, j);
-
+                int tempID = temp.getID();
+                
                 //Controllo se l'elemento ha un'ID valido
-                if (temp.getID() > 0) {
-                    if (temp.getID() == Bomba.ID && (temp.getRow() != row || temp.getColumn() != column)) {
+                if (tempID > 0) {
+                    if (tempID == Bomba.ID && (temp.getRow() != row || temp.getColumn() != column)) {
                         //Gestione più bombe vicino
-                        esplosione(temp);
+                        esplosione(temp, inventario);
                     }
                     //L'esplosione trasforma ogni elemento in vuoto
+                    
+                    switch(tempID){
+                        case Pietra.ID: inventario.addPietra();
+                        break;
+                        case Oro.ID: inventario.addMoneta();
+                        break;
+                        case Diamante.ID: inventario.addDiamante();
+                        break;
+                    }
+                    
                     setElemento(new Vuoto(i, j));
                 }
             }
@@ -134,13 +145,6 @@ public class Matrice {
         //Controllo se sto colpendo un blocco vuoto
         if (elemento.getDurezza() == 0) {
             return true;
-        }
-
-        if (elemento.getID() == Bomba.ID) {
-            //TODO Esplosivo
-            //Implementazione Timer -> poi metodo: esplosione()
-            esplosione(elemento);
-            return false; //Ritorna false così il giocatore non va a finire sopra la bomba
         }
 
         //Calcolo la durezza residua dell'elemento

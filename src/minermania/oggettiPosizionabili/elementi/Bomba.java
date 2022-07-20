@@ -6,10 +6,10 @@ public class Bomba extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
-    public static final int DUREZZA = 1;
+    public static final int DUREZZA = 0;
     
     //Espressa in percentuale
-    public static final int PROBABILITA = 5;
+    public static final int PROBABILITA = 2;
     
     public static final int ID = 5;
     

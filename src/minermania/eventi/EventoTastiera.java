@@ -4,7 +4,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import javax.swing.SwingWorker;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
@@ -14,6 +13,7 @@ import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
+import minermania.oggettiPosizionabili.elementi.*;
 
 public class EventoTastiera implements KeyListener, ActionListener {
 
@@ -26,10 +26,28 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private int elementoColonna;
     private int matriceX;
     private int matriceY;
+    private OggettoPosizionabile elemento;
+    private Bomba bomba;
 
-    private Timer timer = new Timer(5, this);
+    private Timer timerCarburante = new Timer(5, this);
+    private Timer timerEsplosione = new Timer(3000, this);
 
     public void actionPerformed(ActionEvent e) {
+
+        if (e.getSource() == this.timerCarburante) {
+            //Timer carburante
+            giocatore.detractCarburante(1);
+            gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+
+        } else if (e.getSource() == this.timerEsplosione) {
+            //Timer esplosione
+            matrice.esplosione(bomba, inventario);
+            gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
+            gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
+            gui.updateGUI(matrice, giocatore);
+            timerEsplosione.stop();
+        }
+
         giocatore.detractCarburante(1);
         gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
     }
@@ -39,7 +57,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         this.gui = gui;
         this.giocatore = giocatore;
         this.inventario = inventario;
-        timer.start();
+        timerCarburante.start();
     }//End constructor
 
     @Override
@@ -81,9 +99,15 @@ public class EventoTastiera implements KeyListener, ActionListener {
         controlloKeyTastiera(e);
 
         //Ricavo l'elemento che sto colpendo
-        OggettoPosizionabile elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
+        elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
         //Colpisco e controllo se è un blocco vuoto
-        if (matrice.hitElemento(elemento, giocatore, inventario)) {
+
+        if (elemento.getID() == Bomba.ID) {
+            //TODO Esplosivo
+            bomba = (Bomba) elemento;
+            timerEsplosione.start();
+            
+        } else if (matrice.hitElemento(elemento, giocatore, inventario)) {
             //Sposto la matrice
             matrice.setXY(matriceX, matriceY);
             //Sposto il giocatore in modo tale che rimane sempre al centro
