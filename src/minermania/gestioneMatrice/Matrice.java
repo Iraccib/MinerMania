@@ -180,7 +180,7 @@ public class Matrice {
         }
 
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
-        return new OggettoPosizionabile(row, column, 0, -1);
+        return new OggettoPosizionabile(row, column, 0, -1, "");
     }
 
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili() {

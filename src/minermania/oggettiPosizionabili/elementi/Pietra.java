@@ -12,11 +12,13 @@ public class Pietra extends OggettoPosizionabile {
     public static int PROBABILITA = 21;
     
     public static final int ID = 2;
+    
+    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
     //-----------------------------------
 
     //Metodi:
     public Pietra(int row, int column) {
-        super(row, column, DUREZZA, ID);
+        super(row, column, DUREZZA, ID, AUDIOPATHNAME);
     }
 
 }//end class

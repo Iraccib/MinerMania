@@ -19,15 +19,18 @@ public class OggettoPosizionabile {
     private int probabilita;
 
     private int id;
+    
+    private String audioPathName;
     //Metodi:
 
     //Costruttore
-    public OggettoPosizionabile(int row, int column, int durezza, int id) {
+    public OggettoPosizionabile(int row, int column, int durezza, int id, String audioPathName) {
         this.row = row;
         this.column = column;
         this.durezza = durezza;
         this.durezzaMax = durezza;
         this.id = id;
+        this.audioPathName = audioPathName;
     }
 
     public void setRowColumn(int row, int column) {
@@ -71,6 +74,10 @@ public class OggettoPosizionabile {
 
     public int getID() {
         return id;
+    }
+    
+    public String getAudioPathName(){
+        return audioPathName;
     }
 
 }//end class

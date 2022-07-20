@@ -8,10 +8,11 @@ import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.elementi.Bomba;
+import minermania.suoni.AudioPlayer;
 
 public class ThreadEsplosione extends Thread implements ActionListener {
 
-    private Timer timerEsplosione = new Timer(3000, this);
+    private Timer timerEsplosione = new Timer(2000, this);
     
     private Bomba bomba;
     private Matrice matrice;
@@ -27,16 +28,17 @@ public class ThreadEsplosione extends Thread implements ActionListener {
         this.giocatore = giocatore;
     }
     
+    @Override
     public void run() { //Metodo richiamato con il .start()
         timerEsplosione.start();
     }
 
     public void actionPerformed(ActionEvent e) {
         matrice.esplosione(bomba, inventario);
+        new AudioPlayer(Bomba.AUDIOESPLOSIONEPATHNAME);
         gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gui.updateGUI(matrice, giocatore);
         timerEsplosione.stop();
-        
     }
 
 }
