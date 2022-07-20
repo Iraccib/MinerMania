@@ -30,7 +30,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Bomba bomba;
 
     private Timer timerCarburante = new Timer(5, this);
-    private Timer timerEsplosione = new Timer(3000, this);
 
     public void actionPerformed(ActionEvent e) {
 
@@ -38,13 +37,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Timer carburante
             giocatore.detractCarburante(1);
             gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
-
-        } else if (e.getSource() == this.timerEsplosione) {
-            //Timer esplosione
-            matrice.esplosione(bomba, inventario);
-            gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
-            gui.updateGUI(matrice, giocatore);
-            timerEsplosione.stop();
         }
 
         giocatore.detractCarburante(1);
@@ -102,10 +94,9 @@ public class EventoTastiera implements KeyListener, ActionListener {
         //Colpisco e controllo se è un blocco vuoto
 
         if (elemento.getID() == Bomba.ID) {
-            //TODO Esplosivo
-            bomba = (Bomba) elemento;
-            timerEsplosione.start();
-            
+            //Avvio il Thread per gestire l'esplosione
+            new ThreadEsplosione((Bomba) elemento, matrice, gui, inventario, giocatore).start();
+
         } else if (matrice.hitElemento(elemento, giocatore, inventario)) {
             //Sposto la matrice
             matrice.setXY(matriceX, matriceY);
