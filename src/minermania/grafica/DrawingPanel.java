@@ -6,6 +6,8 @@ import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
@@ -27,6 +29,7 @@ public class DrawingPanel extends JPanel {
     private static String oro_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/oro.png";
     private static String pietra_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/pietra.png";
     private static String terra_texturePath = "./src/minermania/grafica/texture/texturePack" + texturePack + "/terra.png";
+    
 
     private static Image textureVuoto =  new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
     private static Image textureTerra;
@@ -39,6 +42,7 @@ public class DrawingPanel extends JPanel {
 
     private Matrice matrice;
     private Giocatore giocatore;
+    private String giocatore_texturePath = Giocatore.TEXTUREPATH + Giocatore.STATUSGIOCATORE[0];
     
     public DrawingPanel(){
         try { //Gestione delle texture
@@ -48,7 +52,7 @@ public class DrawingPanel extends JPanel {
             textureDiamante = ImageIO.read(new File(diamante_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
             textureBomba = ImageIO.read(new File(bomba_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
             textureNeve = ImageIO.read(new File(neve_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
-            textureGiocatore = ImageIO.read(new File(Giocatore.TEXTUREPATH)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+            textureGiocatore = ImageIO.read(new File(giocatore_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
         } catch (IOException e) {
         }
     }
@@ -115,16 +119,26 @@ public class DrawingPanel extends JPanel {
 
         }
 
-    }//end renderMatrice
+    }//end renderMatrice()
     
     private void renderGiocatore(Graphics g){
         int matriceX = matrice.getX();
         int matriceY = matrice.getY();
         int x = (giocatore.getX() - matriceX) * TEXTUREHEIGHTWIDHT;
         int y = (giocatore.getY() - matriceY) * TEXTUREHEIGHTWIDHT;
-        g.drawImage(textureGiocatore, x, y, null);
-        //System.out.println(x + ", " + y);
-    }
+        g.drawImage(updateImage(), x, y, null);
+    }//End method renderGiocatore()
+    
+    //Metodo per aggiornare l'immagine del giocatore
+    private Image updateImage(){
+        try {
+            giocatore_texturePath = Giocatore.TEXTUREPATH + Giocatore.STATUSGIOCATORE[Giocatore.getStatusGiocatore()];
+            textureGiocatore = ImageIO.read(new File(giocatore_texturePath)).getScaledInstance(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.SCALE_DEFAULT);
+        } catch (IOException ex) {
+            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return textureGiocatore;
+    }//End method updateImage()
     
     //To do
     private void renderEsplosione(Graphics g){
