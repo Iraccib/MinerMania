@@ -34,6 +34,9 @@ public class DrawingPanel extends JPanel {
     private static BufferedImage textureBomba;
     private static BufferedImage textureNeve;
     private static BufferedImage textureGiocatore;
+    
+    private static BufferedImage backgroundImage;
+    private static final String BACKGOUNDFOLDERPATH = "./src/minermania/grafica/texture/sfondo";
 
     private Matrice matrice;
     private Giocatore giocatore;
@@ -54,8 +57,10 @@ public class DrawingPanel extends JPanel {
 
     public void paint(Graphics g) {
         super.paint(g);
-
+        
         Graphics2D g2d = (Graphics2D) g;
+        
+        renderBackgound(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
 
@@ -159,6 +164,32 @@ public class DrawingPanel extends JPanel {
         graphics2D.drawImage(originalImage, 0, 0, TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, null);
         graphics2D.dispose();
         return resizedImage;
+    }
+    
+    private BufferedImage resizeBackound(BufferedImage originalImage) throws IOException {
+        int matriceY = matrice.getY();
+        if(matriceY < 0){matriceY = -matriceY;}
+        matriceY = matriceY * TEXTUREHEIGHTWIDHT;
+            
+        BufferedImage resizedImage = new BufferedImage(WIDTH, matriceY, BufferedImage.TRANSLUCENT);
+        Graphics2D graphics2D = resizedImage.createGraphics();
+        graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        graphics2D.drawImage(originalImage, 0, 0, WIDTH, matriceY, null);
+        graphics2D.dispose();
+        return resizedImage;
+    }
+
+    private void renderBackgound(Graphics2D g2d) {
+        try {
+            if(matrice.getY() < 0){
+                backgroundImage = resizeBackound(ImageIO.read(new File(BACKGOUNDFOLDERPATH + "/sfondo6.png")));
+                g2d.drawImage(backgroundImage, 0, 0, null);
+            }
+            
+        } catch (IOException ex) {
+            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
+        
+        }
     }
 
 }
