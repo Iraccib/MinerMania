@@ -145,7 +145,7 @@ public class DrawingPanel extends JPanel {
 
     public void setTexturePack(int texturePackID) {
 
-        String bomba_texturePath = TEXTUREFOLDERPATH + texturePackID + "/bomba.png";
+        String bomba_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/bomba.png";
         String diamante_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/diamante.png";
         String neve_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/neve.png";
         String oro_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/oro.png";
