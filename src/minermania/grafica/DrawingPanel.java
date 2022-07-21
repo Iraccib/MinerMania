@@ -24,7 +24,7 @@ public class DrawingPanel extends JPanel {
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
     public static final int DEFAULTTEXTURE = 1;
 
-    private static final String TEXTUREFOLDERPATH = "./src/minermania/grafica/texture/texturePack";
+    private static final String TEXTUREFOLDERPATH = "./src/minermania/grafica/texture/";
 
     private static BufferedImage textureVuoto = new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
     private static BufferedImage textureTerra;
@@ -34,9 +34,8 @@ public class DrawingPanel extends JPanel {
     private static BufferedImage textureBomba;
     private static BufferedImage textureNeve;
     private static BufferedImage textureGiocatore;
-
-    private static BufferedImage backgroundImage;
-    private static final String BACKGOUNDFOLDERPATH = "./src/minermania/grafica/texture/sfondo";
+    
+    private static BufferedImage textureSfondo;
 
     private Matrice matrice;
     private Giocatore giocatore;
@@ -45,6 +44,7 @@ public class DrawingPanel extends JPanel {
 
     public DrawingPanel() {
         setTexturePack(6);
+        setSfondo(1);
     }
 
     public void setMatrice(Matrice matrice) {
@@ -61,7 +61,7 @@ public class DrawingPanel extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
 
-        //renderBackgound(g2d);
+        renderBackgound(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
 
@@ -126,7 +126,7 @@ public class DrawingPanel extends JPanel {
     private Image updateImage() {
         try {
             giocatore_texturePath = Giocatore.TEXTUREPATH + giocatore.getTextureSelected() + Giocatore.STATUSGIOCATORE[Giocatore.getDirectionGiocatore()];
-            textureGiocatore = resizeImage(ImageIO.read(new File(giocatore_texturePath)));
+            textureGiocatore = resizeImage(ImageIO.read(new File(giocatore_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException ex) {
             Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -140,55 +140,50 @@ public class DrawingPanel extends JPanel {
     public void setTexturePack(int texturePackID) {
 
         String bomba_texturePath = TEXTUREFOLDERPATH + texturePackID + "/bomba.png";
-        String diamante_texturePath = TEXTUREFOLDERPATH + texturePackID + "/diamante.png";
-        String neve_texturePath = TEXTUREFOLDERPATH + texturePackID + "/neve.png";
-        String oro_texturePath = TEXTUREFOLDERPATH + texturePackID + "/oro.png";
-        String pietra_texturePath = TEXTUREFOLDERPATH + texturePackID + "/pietra.png";
-        String terra_texturePath = TEXTUREFOLDERPATH + texturePackID + "/terra.png";
+        String diamante_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/diamante.png";
+        String neve_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/neve.png";
+        String oro_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/oro.png";
+        String pietra_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/pietra.png";
+        String terra_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/terra.png";
 
         try { //Gestione delle texture
-            textureTerra = resizeImage(ImageIO.read(new File(terra_texturePath)));
-            texturePietra = resizeImage(ImageIO.read(new File(pietra_texturePath)));
-            textureOro = resizeImage(ImageIO.read(new File(oro_texturePath)));
-            textureDiamante = resizeImage(ImageIO.read(new File(diamante_texturePath)));
-            textureBomba = resizeImage(ImageIO.read(new File(bomba_texturePath)));
-            textureNeve = resizeImage(ImageIO.read(new File(neve_texturePath)));
+            textureTerra = resizeImage(ImageIO.read(new File(terra_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            texturePietra = resizeImage(ImageIO.read(new File(pietra_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            textureOro = resizeImage(ImageIO.read(new File(oro_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            textureDiamante = resizeImage(ImageIO.read(new File(diamante_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            textureBomba = resizeImage(ImageIO.read(new File(bomba_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            textureNeve = resizeImage(ImageIO.read(new File(neve_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
         }
     }
 
-    private BufferedImage resizeImage(BufferedImage originalImage) throws IOException {
+    public void setSfondo(int sfondoID) {
+        String sfondo_texturePath = TEXTUREFOLDERPATH + "sfondo/sfondo" + sfondoID + ".png";
 
-        BufferedImage resizedImage = new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
-        Graphics2D graphics2D = resizedImage.createGraphics();
-        graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-        graphics2D.drawImage(originalImage, 0, 0, TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, null);
-        graphics2D.dispose();
-        return resizedImage;
+        try { //Gestione delle texture
+            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), WIDTH, HEIGHT/ 2);
+        } catch (IOException e) {
+        }
     }
 
-    private BufferedImage resizeBackound(BufferedImage originalImage) throws IOException {
-        BufferedImage resizedImage = new BufferedImage(WIDTH, HEIGHT / 2, BufferedImage.TRANSLUCENT);
+    private BufferedImage resizeImage(BufferedImage originalImage, int width, int height) throws IOException {
+
+        BufferedImage resizedImage = new BufferedImage(width, height, BufferedImage.TRANSLUCENT);
         Graphics2D graphics2D = resizedImage.createGraphics();
         graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
-        graphics2D.drawImage(originalImage, 0, 0, WIDTH, HEIGHT / 2, null);
+        graphics2D.drawImage(originalImage, 0, 0, width, height, null);
         graphics2D.dispose();
         return resizedImage;
     }
 
     private void renderBackgound(Graphics2D g2d) {
-        try {
-            //Controllo se la matrice non ricopre tutta la schermata
-            if (matrice.getY() < 0) {
-                int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-                backgroundImage = resizeBackound(ImageIO.read(new File(BACKGOUNDFOLDERPATH + "/sfondo6.png")));
-                //Disegno il background (anche parziale)
-                g2d.drawImage(backgroundImage, 0, -((HEIGHT / 2) - pixelY), null);
-            }
 
-        } catch (IOException ex) {
-            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
-
+        //Controllo se la matrice non ricopre tutta la schermata
+        if (matrice.getY() < 0) {
+            
+            int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
+            //Disegno il background (anche parziale)
+            g2d.drawImage(textureSfondo, 0, -((HEIGHT / 2) - pixelY), null);
         }
     }
 
