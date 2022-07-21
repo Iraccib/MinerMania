@@ -113,7 +113,7 @@ public class Matrice {
                 //Salvo l'elemento che si trova nella posizione (i, j).
                 OggettoPosizionabile temp = getOggettoPosizionabile(i, j);
                 int tempID = temp.getID();
-                
+
                 //Controllo se l'elemento ha un'ID valido
                 if (tempID > 0) {
                     if (tempID == Bomba.ID && (temp.getRow() != row || temp.getColumn() != column)) {
@@ -121,16 +121,19 @@ public class Matrice {
                         esplosione(temp, inventario);
                     }
                     //L'esplosione trasforma ogni elemento in vuoto
-                    
-                    switch(tempID){
-                        case Pietra.ID: inventario.addPietra();
-                        break;
-                        case Oro.ID: inventario.addMoneta();
-                        break;
-                        case Diamante.ID: inventario.addDiamante();
-                        break;
+
+                    switch (tempID) {
+                        case Pietra.ID:
+                            inventario.addPietra();
+                            break;
+                        case Oro.ID:
+                            inventario.addMoneta();
+                            break;
+                        case Diamante.ID:
+                            inventario.addDiamante();
+                            break;
                     }
-                    
+
                     setElemento(new Vuoto(i, j));
                 }
             }
@@ -155,7 +158,7 @@ public class Matrice {
                     inventario.addPietra();
                     break;
                 case Oro.ID:
-                    inventario.addMoneta();
+                    inventario.addStackMoneta(Oro.VALORE);
                     break;
                 case Diamante.ID:
                     inventario.addDiamante();

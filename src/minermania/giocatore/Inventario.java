@@ -37,6 +37,10 @@ public class Inventario {
     public void addDiamante(){
         diamanti ++;
     }
+    
+    public void addStackMoneta(int stack){
+        monete += stack;
+    }
     //_____________________________________________
     
     //Azzeramento inventario

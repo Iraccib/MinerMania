@@ -13,6 +13,9 @@ public class Diamante extends OggettoPosizionabile {
     
     public static final int ID = 4;
     
+    //Rappresenta il valore della conversione (1)Diamante -> Monete
+    public static final int VALORE = 20;
+    
     private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
     //-----------------------------------
 

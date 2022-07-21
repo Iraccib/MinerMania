@@ -13,6 +13,9 @@ public class Oro extends OggettoPosizionabile {
     
     public static final int ID = 3;
     
+    //Rappresenta il valore della conversione (1)Oro -> Monete
+    public static final int VALORE = 5;
+    
     private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
     //-----------------------------------
 

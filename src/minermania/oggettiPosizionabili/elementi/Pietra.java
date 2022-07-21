@@ -13,6 +13,9 @@ public class Pietra extends OggettoPosizionabile {
     
     public static final int ID = 2;
     
+    //Rappresenta il valore della conversione (1)Pietra -> Monete
+    public static final int VALORE = 1;
+    
     private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
     //-----------------------------------
 
