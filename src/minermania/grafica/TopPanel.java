@@ -1,44 +1,82 @@
 package minermania.grafica;
 
+import java.awt.Color;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
+import javax.swing.plaf.basic.BasicProgressBarUI;
 
-public class TopPanel extends JPanel{
-    
+public class TopPanel extends JPanel {
+
     private JProgressBar durezza = new JProgressBar(0, 100);
     private JProgressBar carburante = new JProgressBar(0, 100);
-    
+
     private final String PIETRE = "Pietre: ";
     private final String MONETE = "Monete: ";
     private final String DIAMANTI = "Diamanti: ";
-    
+
     private JLabel pietre = new JLabel(PIETRE + "0");
     private JLabel monete = new JLabel(MONETE + "0");
     private JLabel diamanti = new JLabel(DIAMANTI + "0");
-    
-    public TopPanel(){
+
+    public TopPanel() {
         add(durezza);
         add(carburante);
         add(pietre);
         add(monete);
         add(diamanti);
+
+        setUIProgressBar();
     }
-    
-    public void updateCarburante(int carburante, int carburanteMax){
+
+    public void updateCarburante(int carburante, int carburanteMax) {
         this.carburante.setMaximum(carburanteMax);
         this.carburante.setValue(carburante);
     }
-    
-    public void updateDurezza(int durezza, int durezzaMax){
+
+    public void updateDurezza(int durezza, int durezzaMax) {
         this.durezza.setMaximum(durezzaMax);
         this.durezza.setValue(durezza);
     }
-    
-    public void updateInventario(int pietre, int monete, int diamanti){
+
+    public void updateInventario(int pietre, int monete, int diamanti) {
         this.pietre.setText(PIETRE + pietre);
         this.monete.setText(MONETE + monete);
         this.diamanti.setText(DIAMANTI + diamanti);
     }
-    
+
+    private void setUIProgressBar() {
+        durezza.setStringPainted(true);
+        durezza.setBackground(Color.RED);
+        durezza.setForeground(Color.GREEN);
+
+        carburante.setString("Carburante");
+        carburante.setStringPainted(true);
+        carburante.setForeground(Color.ORANGE);
+
+        BasicProgressBarUI uiCarborante = new BasicProgressBarUI() {
+            protected Color getSelectionBackground() {
+                // string color over the background "return Color.green;" 
+                return Color.BLACK;
+            }
+
+            protected Color getSelectionForeground() {
+                return Color.BLACK; // string color over the foreground
+            }
+        };
+        carburante.setUI(uiCarborante);
+
+        BasicProgressBarUI uiDurezza = new BasicProgressBarUI() {
+            protected Color getSelectionBackground() {
+                // string color over the background "return Color.green;" 
+                return Color.BLACK;
+            }
+
+            protected Color getSelectionForeground() {
+                return Color.BLACK; // string color over the foreground
+            }
+        };
+        durezza.setUI(uiDurezza);
+    }
+
 }
