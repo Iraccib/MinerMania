@@ -44,6 +44,8 @@ public class ThreadEsplosione extends Thread implements ActionListener {
         gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gui.updateGUI(matrice, giocatore);
         timerEsplosione.stop();
+        //Imposto lo spegnimento della bomba
+        bomba.setStatusBomba(false);
     }
 
 }

@@ -18,7 +18,7 @@ import minermania.suoni.AudioPlayer;
 import minermania.suoni.ThreadAudio;
 
 public class EventoTastiera implements KeyListener, ActionListener {
-    
+
     public static final int MILLISHIT = 1000;
 
     private Matrice matrice;
@@ -34,7 +34,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Bomba bomba;
 
     private Timer timerCarburante = new Timer(5, this);
-    
 
     public void actionPerformed(ActionEvent e) {
 
@@ -96,13 +95,19 @@ public class EventoTastiera implements KeyListener, ActionListener {
 
         //Ricavo l'elemento che sto colpendo
         elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
-        //Colpisco e controllo se è un blocco vuoto
-        if(elemento.getID() > Vuoto.ID){
-        new ThreadAudio(elemento.getAudioPathName(), MILLISHIT).start();
-        //new AudioPlayer(elemento.getAudioPathName());
+
+        //Controllo se NON è un elemento vuoto e se ha durezza >0
+        if (elemento.getID() > Vuoto.ID && elemento.getDurezza() > 0) {
+            //Produco il suono dell'elelemento toccato
+            new ThreadAudio(elemento.getAudioPathName(), MILLISHIT).start();
         }
-        
-        if (elemento.getID() == Bomba.ID) {
+
+        //Controllo se è una bomba e se è spenta (!spenta = true)
+        if (elemento.getID() == Bomba.ID && !((Bomba) elemento).getStatusBomba()) {
+            //Imposto la durezza della bomba uguale a 0, così "non" la posso più colpire    
+            elemento.setDurezza(0);
+            //Imposto la bomba come accesa
+            ((Bomba) elemento).setStatusBomba(true);
             //Avvio il Thread per gestire l'esplosione
             new ThreadEsplosione((Bomba) elemento, matrice, gui, inventario, giocatore).start();
 

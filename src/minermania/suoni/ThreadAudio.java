@@ -24,6 +24,7 @@ public class ThreadAudio extends Thread implements ActionListener {
     }
 
     public void actionPerformed(ActionEvent e) {
+        //Stoppo l'audio in riproduzione
         audioPlayer.stop();
         timerSuoni.stop();
     }
