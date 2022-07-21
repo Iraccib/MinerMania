@@ -6,36 +6,31 @@ public class Bomba extends OggettoPosizionabile {
 
     //Parametri materiale:
     //-----------------------------------
-    public static final int DUREZZA = 0;
+    public static final int DUREZZA = 1;
     
     //Espressa in percentuale
     public static final int PROBABILITA = 2;
     
     public static final int ID = 5;
     
-    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/accensioneBomba.wav";
+    public static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/accensioneBomba.wav";
     
     public static String AUDIOESPLOSIONEPATHNAME = "./src/minermania/suoni/tracce/esplosioneBomba.wav";
-    
-    private static boolean accesa;
     //-----------------------------------
-
+    
+    private boolean acceso = false;
+    
     //Metodi:
     public Bomba(int row, int column) {
         super(row, column, DUREZZA, ID, AUDIOPATHNAME);
-        accesa = false;
     }
     
-    public boolean isAccesa(){
-        return accesa;
+    public void setStatusBomba(boolean status){
+        acceso = status;
     }
     
-    public void accendi(){
-        accesa = true;
-    }
-    
-    public void spegni(){
-        accesa = false;
+    public boolean getStatusBomba(){
+        return acceso;
     }
 
 }//end class

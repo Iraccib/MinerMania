@@ -4,7 +4,6 @@ import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.oggettiPosizionabili.elementi.*;
-import minermania.suoni.AudioPlayer;
 
 public class Matrice {
 
@@ -142,8 +141,6 @@ public class Matrice {
     //Il metodo colpisce a livello logico il blocco
     //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
     public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
-        
-        new AudioPlayer(elemento.getAudioPathName());
 
         //Controllo se sto colpendo un blocco vuoto
         if (elemento.getDurezza() == 0) {

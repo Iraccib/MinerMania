@@ -61,7 +61,7 @@ public class DrawingPanel extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
 
-        renderBackgound(g2d);
+        //renderBackgound(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
 
