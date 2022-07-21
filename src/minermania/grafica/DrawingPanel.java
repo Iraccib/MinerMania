@@ -35,8 +35,11 @@ public class DrawingPanel extends JPanel {
     private static BufferedImage textureBomba;
     private static BufferedImage textureNeve;
     private static BufferedImage textureGiocatore;
-    
+
     private static BufferedImage textureSfondo;
+
+    private static BufferedImage textureGasStation;
+    private static BufferedImage textureShop;
 
     private Matrice matrice;
     private Giocatore giocatore;
@@ -48,7 +51,8 @@ public class DrawingPanel extends JPanel {
     public DrawingPanel() {
         setTexturePack(6);
         setSfondo(4);
-    }
+        setStructure();
+    }//end constructor
 
     public void setMatrice(Matrice matrice) {
         this.matrice = matrice;
@@ -65,10 +69,11 @@ public class DrawingPanel extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
 
         renderSfondo(g2d);
+        renderStructure(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
 
-    }//end paint
+    }//end paint()
 
     //Metodo per renderizzare Matrice, è necessario prima invocare il metodo setMatrice
     private void renderMatrice(Graphics2D g) {
@@ -112,9 +117,7 @@ public class DrawingPanel extends JPanel {
                 }
                 g.drawImage(texture, x, y, null);
             }
-
         }
-
     }//end renderMatrice
 
     private void renderGiocatore(Graphics2D g) {
@@ -158,7 +161,7 @@ public class DrawingPanel extends JPanel {
             textureNeve = resizeImage(ImageIO.read(new File(neve_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
         }
-    }
+    }//end method setTexturePack()
 
     public void setSfondo(int sfondoID) {
         String sfondo_texturePath = TEXTUREFOLDERPATH + "sfondo/sfondo" + sfondoID + ".png";
@@ -167,7 +170,7 @@ public class DrawingPanel extends JPanel {
             textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 200, 200);
         } catch (IOException e) {
         }
-    }
+    }//end method setSfondo()
 
     private BufferedImage resizeImage(BufferedImage originalImage, int width, int height) throws IOException {
 
@@ -177,7 +180,7 @@ public class DrawingPanel extends JPanel {
         graphics2D.drawImage(originalImage, 0, 0, width, height, null);
         graphics2D.dispose();
         return resizedImage;
-    }
+    }//end method resizeImage()
 
     private void renderSfondo(Graphics2D g2d) {
 
@@ -199,6 +202,27 @@ public class DrawingPanel extends JPanel {
             g2d.drawImage(textureSfondo, x, y, null);
             System.out.println(x + ", " + y);
         }
-    }
+    }//end method renderBackground()
+
+    private void renderStructure(Graphics2D g2d) {
+        //Controllo se la matrice non ricopre tutta la schermata
+        if (matrice.getY() < 0) {
+            int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
+            int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (5); //5 è il numero del blocco (+1) in cui deve stare
+            int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (15); //5 è il numero del blocco (+1) in cui deve stare
+            g2d.drawImage(textureGasStation, (originalXStation - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
+            g2d.drawImage(textureShop, (originalXShop - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
+        }
+    }//End method renderStructure()
+
+    private void setStructure() {
+        String shopPath = TEXTUREFOLDERPATH + "sfondo/shop.png";
+        String gasStationPath = TEXTUREFOLDERPATH + "sfondo/gasStation.png";
+        try { //Gestione delle texture
+            textureGasStation = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * 2, TEXTUREHEIGHTWIDHT * 3);
+            textureShop = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * 4, TEXTUREHEIGHTWIDHT * 3);
+        } catch (IOException e) {
+        }
+    }//end method setStructure()
 
 }
