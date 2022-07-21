@@ -13,6 +13,8 @@ import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
+import static minermania.grafica.DrawingPanel.UNITDIMENSIONXGAS;
+import static minermania.grafica.DrawingPanel.UNITDIMENSIONXSHOP;
 import minermania.oggettiPosizionabili.elementi.*;
 import minermania.suoni.AudioPlayer;
 import minermania.suoni.ThreadAudio;
@@ -43,7 +45,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             giocatore.detractCarburante(1);
             gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
         } else if (e.getSource() == this.timerAnimazioni) {
-            
+
         }
 
         giocatore.detractCarburante(1);
@@ -74,6 +76,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             switch (e.getKeyCode()) {
                 case KeyEvent.VK_E:
                     System.out.println("Hai premuto il tasto E"); //Da sistemare
+                    actionGasStationShop();
                     break;
                 case KeyEvent.VK_ESCAPE:
                     System.out.println("Hai premuto il tasto ESC"); //Da sistemare
@@ -165,5 +168,26 @@ public class EventoTastiera implements KeyListener, ActionListener {
         }
         giocatore.setDirectionGiocatore(statusGiocatore);
     }//End method controlloKeyTastiera()
+
+    private void actionGasStationShop() {
+        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (5) - 1; //Voglio un blocco più indietro della sua posizione in renderStructure()
+        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (15) - 1; ////Voglio un blocco più indietro della sua posizione in renderStructure()
+        
+        int giocatoreX = giocatore.getX();
+        int giocatoreY = giocatore.getY();
+        
+        if(giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1)) ){//+1 voglio un blocco più avanti
+            System.out.println("STAI INTERAGENDO CON GAS STATION");
+            //TODO 
+            //POP-UP schermata per confermare il rifornimento (Verranno sottratte le monete)
+        }
+        
+        if(giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1)) ){ 
+            System.out.println("STAI INTERAGENDO CON SHOP");
+            //TODO 
+            //POP-UP per confermare la conversione di tutti i materiali in monete
+        }
+
+    }//end method actionGasStationShop()
 
 }//End class

@@ -24,6 +24,10 @@ public class DrawingPanel extends JPanel {
     public static final int TEXTUREHEIGHTWIDHT = 48;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
     public static final int DEFAULTTEXTURE = 1;
+    public static final int UNITDIMENSIONXGAS = 2;
+    public static final int UNITDIMENSIONYGAS = 3;
+    public static final int UNITDIMENSIONXSHOP = 4;
+    public static final int UNITDIMENSIONYSHOP = 3;
 
     private static final String TEXTUREFOLDERPATH = "./src/minermania/grafica/texture/";
 
@@ -200,7 +204,6 @@ public class DrawingPanel extends JPanel {
             int y = -(((HEIGHT / 2) - pixelY))/4;
            
             g2d.drawImage(textureSfondo, x, y, null);
-            System.out.println(x + ", " + y);
         }
     }//end method renderBackground()
 
@@ -219,8 +222,8 @@ public class DrawingPanel extends JPanel {
         String shopPath = TEXTUREFOLDERPATH + "sfondo/shop.png";
         String gasStationPath = TEXTUREFOLDERPATH + "sfondo/gasStation.png";
         try { //Gestione delle texture
-            textureGasStation = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * 2, TEXTUREHEIGHTWIDHT * 3);
-            textureShop = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * 4, TEXTUREHEIGHTWIDHT * 3);
+            textureGasStation = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXGAS, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYGAS);
+            textureShop = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
         } catch (IOException e) {
         }
     }//end method setStructure()
