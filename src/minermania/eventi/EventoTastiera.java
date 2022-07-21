@@ -34,6 +34,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Bomba bomba;
 
     private Timer timerCarburante = new Timer(5, this);
+    private Timer timerAnimazioni = new Timer(5, this);
 
     public void actionPerformed(ActionEvent e) {
 
@@ -41,6 +42,8 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Timer carburante
             giocatore.detractCarburante(1);
             gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+        } else if (e.getSource() == this.timerAnimazioni) {
+            
         }
 
         giocatore.detractCarburante(1);
