@@ -37,6 +37,10 @@ public class DrawingPanel extends JPanel {
 
     private static BufferedImage backgroundImage;
     private static final String BACKGOUNDFOLDERPATH = "./src/minermania/grafica/texture/sfondo";
+    private static final String GASSTATION = "./src/minermania/grafica/texture/sfondo/gasStation.png";
+    private static BufferedImage textureGasStation;
+    private static final String SHOP = "./src/minermania/grafica/texture/sfondo/shop.png";
+    private static BufferedImage textureShop;
 
     private Matrice matrice;
     private Giocatore giocatore;
@@ -61,6 +65,7 @@ public class DrawingPanel extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
 
+        renderStructure(g2d);
         //renderBackgound(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
@@ -167,7 +172,7 @@ public class DrawingPanel extends JPanel {
         return resizedImage;
     }
 
-    private BufferedImage resizeBackound(BufferedImage originalImage) throws IOException {
+    private BufferedImage resizeBackground(BufferedImage originalImage) throws IOException {
         BufferedImage resizedImage = new BufferedImage(WIDTH, HEIGHT / 2, BufferedImage.TRANSLUCENT);
         Graphics2D graphics2D = resizedImage.createGraphics();
         graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
@@ -181,9 +186,35 @@ public class DrawingPanel extends JPanel {
             //Controllo se la matrice non ricopre tutta la schermata
             if (matrice.getY() < 0) {
                 int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-                backgroundImage = resizeBackound(ImageIO.read(new File(BACKGOUNDFOLDERPATH + "/sfondo6.png")));
+                backgroundImage = resizeBackground(ImageIO.read(new File(BACKGOUNDFOLDERPATH + "/sfondo6.png")));
                 //Disegno il background (anche parziale)
                 g2d.drawImage(backgroundImage, 0, -((HEIGHT / 2) - pixelY), null);
+            }
+
+        } catch (IOException ex) {
+            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
+
+        }
+    }
+    
+    private BufferedImage resizeStructure(BufferedImage originalImage, int width, int height) throws IOException {
+
+        BufferedImage resizedImage = new BufferedImage(width, height, BufferedImage.TRANSLUCENT);
+        Graphics2D graphics2D = resizedImage.createGraphics();
+        graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+        graphics2D.drawImage(originalImage, 0, 0, width, height, null);
+        graphics2D.dispose();
+        return resizedImage;
+    }
+    
+    private void renderStructure(Graphics2D g2d) {
+        try {
+            //Controllo se la matrice non ricopre tutta la schermata
+            if (matrice.getY() < 0) {
+                int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
+                int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (5); //5 è il numero del blocco (+1) in cui deve stare
+                textureGasStation = resizeStructure(ImageIO.read(new File(GASSTATION)), TEXTUREHEIGHTWIDHT*2 , TEXTUREHEIGHTWIDHT*3);
+                g2d.drawImage(textureGasStation, (originalXStation-matrice.getX())*TEXTUREHEIGHTWIDHT, pixelY-TEXTUREHEIGHTWIDHT*3, null);
             }
 
         } catch (IOException ex) {
