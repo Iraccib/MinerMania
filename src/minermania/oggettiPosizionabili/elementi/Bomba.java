@@ -13,7 +13,7 @@ public class Bomba extends OggettoPosizionabile {
     
     public static final int ID = 5;
     
-    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/accensioneBomba.wav";
+    public static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/accensioneBomba.wav";
     
     public static String AUDIOESPLOSIONEPATHNAME = "./src/minermania/suoni/tracce/esplosioneBomba.wav";
     //-----------------------------------

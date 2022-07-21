@@ -9,10 +9,13 @@ import minermania.giocatore.Inventario;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.elementi.Bomba;
 import minermania.suoni.AudioPlayer;
+import minermania.suoni.ThreadAudio;
 
 public class ThreadEsplosione extends Thread implements ActionListener {
-
-    private Timer timerEsplosione = new Timer(2000, this);
+    
+    public static final int MILLISEXPLOSION = 2000;
+    
+    private Timer timerEsplosione = new Timer(MILLISEXPLOSION, this);
     
     private Bomba bomba;
     private Matrice matrice;
@@ -35,7 +38,9 @@ public class ThreadEsplosione extends Thread implements ActionListener {
 
     public void actionPerformed(ActionEvent e) {
         matrice.esplosione(bomba, inventario);
-        new AudioPlayer(Bomba.AUDIOESPLOSIONEPATHNAME);
+        //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
+        new ThreadAudio(Bomba.AUDIOESPLOSIONEPATHNAME, MILLISEXPLOSION).start();
+        //new AudioPlayer(Bomba.AUDIOESPLOSIONEPATHNAME);
         gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gui.updateGUI(matrice, giocatore);
         timerEsplosione.stop();

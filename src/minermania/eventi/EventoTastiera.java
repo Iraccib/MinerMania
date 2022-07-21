@@ -15,8 +15,11 @@ import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import minermania.oggettiPosizionabili.elementi.*;
 import minermania.suoni.AudioPlayer;
+import minermania.suoni.ThreadAudio;
 
 public class EventoTastiera implements KeyListener, ActionListener {
+    
+    public static final int MILLISHIT = 1000;
 
     private Matrice matrice;
     private MainGUI gui;
@@ -31,6 +34,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Bomba bomba;
 
     private Timer timerCarburante = new Timer(5, this);
+    
 
     public void actionPerformed(ActionEvent e) {
 
@@ -93,8 +97,10 @@ public class EventoTastiera implements KeyListener, ActionListener {
         //Ricavo l'elemento che sto colpendo
         elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
         //Colpisco e controllo se è un blocco vuoto
-
-        new AudioPlayer(elemento.getAudioPathName());
+        if(elemento.getID() > Vuoto.ID){
+        new ThreadAudio(elemento.getAudioPathName(), MILLISHIT).start();
+        //new AudioPlayer(elemento.getAudioPathName());
+        }
         
         if (elemento.getID() == Bomba.ID) {
             //Avvio il Thread per gestire l'esplosione
