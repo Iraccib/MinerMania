@@ -1,5 +1,6 @@
 package minermania.grafica;
 
+import java.awt.Color;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 import java.awt.Graphics2D;
@@ -41,10 +42,12 @@ public class DrawingPanel extends JPanel {
     private Giocatore giocatore;
 
     private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
+    
+    private Color color = new Color(1, 170, 255);
 
     public DrawingPanel() {
         setTexturePack(6);
-        setSfondo(1);
+        setSfondo(4);
     }
 
     public void setMatrice(Matrice matrice) {
@@ -61,7 +64,7 @@ public class DrawingPanel extends JPanel {
 
         Graphics2D g2d = (Graphics2D) g;
 
-        renderBackgound(g2d);
+        renderSfondo(g2d);
         renderMatrice(g2d);
         renderGiocatore(g2d);
 
@@ -161,7 +164,7 @@ public class DrawingPanel extends JPanel {
         String sfondo_texturePath = TEXTUREFOLDERPATH + "sfondo/sfondo" + sfondoID + ".png";
 
         try { //Gestione delle texture
-            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), WIDTH, HEIGHT/ 2);
+            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 200, 200);
         } catch (IOException e) {
         }
     }
@@ -176,14 +179,25 @@ public class DrawingPanel extends JPanel {
         return resizedImage;
     }
 
-    private void renderBackgound(Graphics2D g2d) {
+    private void renderSfondo(Graphics2D g2d) {
 
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 0) {
             
+            int pixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
             int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-            //Disegno il background (anche parziale)
-            g2d.drawImage(textureSfondo, 0, -((HEIGHT / 2) - pixelY), null);
+            
+            g2d.setColor(color);
+            
+            //Cielo
+            g2d.fillRect(0, -((HEIGHT / 2) - pixelY), WIDTH, HEIGHT/2);
+            
+            //Sole
+            int x = (WIDTH/2 + pixelX/10)-100;
+            int y = -(((HEIGHT / 2) - pixelY))/4;
+           
+            g2d.drawImage(textureSfondo, x, y, null);
+            System.out.println(x + ", " + y);
         }
     }
 
