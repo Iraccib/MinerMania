@@ -102,6 +102,7 @@ public class WriteJSON {
 
         statistiche.put("carburante", giocatore.getCarburante());
         statistiche.put("potenza", giocatore.getPotenza());
+        statistiche.put("carburanteMax", giocatore.getCarburanteMax());
 
         //Aggiungo l'oggetto all'array giocatore
         giocatoreArray.add(statistiche);

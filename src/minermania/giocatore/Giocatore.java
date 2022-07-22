@@ -22,12 +22,12 @@ public class Giocatore {
                                                     "/giocatoreUp.png",
                                                     "/giocatoreDown.png"};
     //Metodi:
-    public Giocatore(int carburante, int potenza) {
+    public Giocatore(int carburante, int potenza, int carburanteMax) {
         this.x = 0;
         this.y = 0;
         this.carburante = carburante;
         this.potenza = potenza;
-        this.carburanteMax = carburante;
+        this.carburanteMax = carburanteMax;
     }
 
     public void setXY(int x, int y) {

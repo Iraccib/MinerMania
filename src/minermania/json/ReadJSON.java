@@ -125,8 +125,10 @@ public class ReadJSON {
         JSONObject statistiche = (JSONObject) giocatoreArray.get(0);
         int carburante = ((Long) statistiche.get("carburante")).intValue();
         int potenza = ((Long) statistiche.get("potenza")).intValue();
+        int carburanteMax = ((Long) statistiche.get("carburanteMax")).intValue();
+        
 
-        giocatore = new Giocatore(carburante, potenza);
+        giocatore = new Giocatore(carburante, potenza, carburanteMax);
     }//End method readJSONGiocatore()
 
 }
