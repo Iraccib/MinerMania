@@ -54,12 +54,12 @@ public class Inventario {
     Metodo per sottrarre pietre dall'inventario. 
     Se le pietre da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
     */
-    public int detractPietre(int pietre){
+    public boolean detractPietre(int pietre){
         if (pietre <= this.pietre){
             this.pietre = this.pietre - pietre;
-            return 1;
+            return true;
         }else{
-            return 0;
+            return false;
         }
     }
     
@@ -67,12 +67,12 @@ public class Inventario {
     Metodo per sottrarre monete dall'inventario. 
     Se le monete da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
     */
-    public int detractMonete(int monete){
+    public boolean detractMonete(int monete){
         if (monete <= this.monete){
             this.monete = this.monete - monete;
-            return 1;
+            return true;
         }else{
-            return 0;
+            return false;
         }
     }
     
@@ -80,12 +80,12 @@ public class Inventario {
     Metodo per sottrarre diamanti dall'inventario. 
     Se i diamanti da sottrarre sono superiori a quelli posseduti il metodo ritorna 0, altrimenti 1.
     */
-    public int detractDiamanti(int diamanti){
+    public boolean detractDiamanti(int diamanti){
         if (diamanti <= this.diamanti){
             this.diamanti = this.diamanti - diamanti;
-            return 1;
+            return true;
         }else{
-            return 0;
+            return false;
         }
     }
     

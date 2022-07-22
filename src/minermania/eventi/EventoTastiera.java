@@ -26,6 +26,8 @@ import minermania.suoni.ThreadAudio;
 public class EventoTastiera implements KeyListener, ActionListener {
 
     public static final int MILLISHIT = 1000;
+    public static final int COSTORIFORNIMENTO = 5;
+    public static final Object[] SCELTE = {"Si", "No"};
 
     private Matrice matrice;
     private MainGUI gui;
@@ -86,12 +88,14 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Debugging
             switch (e.getKeyCode()) {
                 case KeyEvent.VK_E:
-                    System.out.println("Hai premuto il tasto E"); //Da sistemare
+                    stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
                     actionGasStationShop();
+                    startTimer(timerCarburante);
                     break;
                 case KeyEvent.VK_ESCAPE:
+                    stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
                     actionSaveGameExit();
-                    //Il gioco si blocca fino al termine del metodo actionSaveGameExit()
+                    startTimer(timerCarburante);
                     break;
             }
         }
@@ -197,42 +201,69 @@ public class EventoTastiera implements KeyListener, ActionListener {
         int giocatoreY = giocatore.getY();
 
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
-            System.out.println("STAI INTERAGENDO CON GAS STATION");
-            //TODO 
-            //POP-UP schermata per confermare il rifornimento (Verranno sottratte le monete)
+            //Sto interagendo con la Gas Station
+            int rifornimento = popUp("Vuoi fare rifornimento? \n Costo: 5 monete", "Gas Station", JOptionPane.YES_NO_OPTION, SCELTE, SCELTE[0]);
+            if (rifornimento == 0) {
+                if (!inventario.detractMonete(COSTORIFORNIMENTO)) {
+                    popUpErrorMessage("Monete NON sufficienti", "Gas Station");
+                }
+            }
         }
 
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
-            System.out.println("STAI INTERAGENDO CON SHOP");
-            //TODO 
-            //POP-UP per confermare la conversione di tutti i materiali in monete
+            //Sto interagendo con lo Shop
+            Object[] elementiDaConvertire = {"Pietre", "Diamanti", "Esci"};
+            int conversione = popUp("Decidi cosa convertire in oro", "Shop", JOptionPane.YES_NO_OPTION, elementiDaConvertire, elementiDaConvertire[0]);
+            if (conversione == 0) {//Pietre selezionate
+                int quantita = Integer.parseInt(JOptionPane.showInputDialog("Tasso cambiamento 1 Pietra -> " + Pietra.VALORE + " Moneta \n Quante pietre vuoi convertire in monete?", 0));
+                if (!inventario.detractPietre(quantita)) {
+                    popUpErrorMessage("NON hai abbastanza pietre", "Shop");
+                } else {
+                    inventario.addStackMoneta(quantita * Pietra.VALORE);
+                }
+            } else if (conversione == 1) {//Diamanti selezionati
+                int quantita = Integer.parseInt(JOptionPane.showInputDialog("Tasso cambiamento 1 Diamante -> " + Diamante.VALORE + " Monete \n Quanti diamanti vuoi convertire in monete?", 0));
+                if (!inventario.detractDiamanti(quantita)) {
+                    popUpErrorMessage("NON hai abbastanza diamanti", "Shop");
+                } else {
+                    inventario.addStackMoneta(quantita * Diamante.VALORE);
+                }
+            }
         }
-
+        gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
+        gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
     }//end method actionGasStationShop()
 
     //Metodo per gestire le azioni da fare dopo il tasto ESC
     public void actionSaveGameExit() {
-        int saveGame = popUp("Vuoi salvare il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION);
+        int saveGame = popUp("Vuoi salvare il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION, SCELTE, SCELTE[0]);
         //Controllo se l'utente ha scelto di salvare il gioco
-        if (saveGame == 0) { 
+        if (saveGame == 0) {//L'utente ha selezionato di voler salvare il gioco
             try {
                 new WriteJSON().writeFile(matrice, inventario, giocatore);
             } catch (IOException ex) {
-                popUp("Errore nel salvataggio del gioco", "MinerMania", JOptionPane.ERROR);
+                popUpErrorMessage("Errore nel salvataggio del gioco", "MinerMania");
             }
         }
-        
-        int closeGame = popUp("Vuoi chiudere il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION);
+
+        int closeGame = popUp("Vuoi chiudere il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION, SCELTE, SCELTE[0]);
         //Controllo se l'utente ha scelto di chiudere il gioco
-        if(closeGame == 0){
+        if (closeGame == 0) {//L'utente ha selezionato di voler chiudere il gioco
             //Chiudio il gioco
             System.exit(0);
         }
     }//End method actionSaveGameExit()
-    
+
     //Metodo per mostrare i pop up
-    private int popUp(String message, String titolo, int tipologia) { //Esempio tipologia = JOptionPane.YES_NO_OPTION
+    /*private int popUp(String message, String titolo, int tipologia) { //Esempio tipologia = JOptionPane.YES_NO_OPTION
         return JOptionPane.showConfirmDialog(null, message, titolo, tipologia);
-    }//End method popUp()
+    }//End method popUp()*/
+    private int popUp(String message, String titolo, int tipologia, Object choices[], Object defaultChoice) {
+        return JOptionPane.showOptionDialog(null, message, titolo, tipologia, JOptionPane.QUESTION_MESSAGE, null, choices, defaultChoice);
+    }
+
+    private void popUpErrorMessage(String message, String titolo) {
+        JOptionPane.showMessageDialog(null, message, titolo, JOptionPane.ERROR_MESSAGE);
+    }
 
 }//End class

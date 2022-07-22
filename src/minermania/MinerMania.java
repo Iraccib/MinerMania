@@ -41,7 +41,7 @@ public class MinerMania {
         readJSON.readDefaultValue();
         Giocatore giocatore = readJSON.getGiocatore();
         Inventario inventario = readJSON.getInventario();
-
+        
         //Propongo se caricare un salvataggio o di iniziare da capo
         int startGame = JOptionPane.showConfirmDialog(null,
                 "Vuoi caricare un salvataggio?", //messaggio
