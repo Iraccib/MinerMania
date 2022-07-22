@@ -120,20 +120,19 @@ public class Matrice {
                         //Gestione più bombe vicino
                         esplosione(temp, inventario);
                     }
-                    //L'esplosione trasforma ogni elemento in vuoto
-
+                    //Aggiungo all'inventario i blocchi rotti dall'esplosione
                     switch (tempID) {
                         case Pietra.ID:
                             inventario.addPietra();
                             break;
                         case Oro.ID:
-                            inventario.addMoneta();
+                            inventario.addStackMoneta(Oro.VALORE);
                             break;
                         case Diamante.ID:
                             inventario.addDiamante();
                             break;
                     }
-
+                    //L'esplosione trasforma ogni elemento in vuoto
                     setElemento(new Vuoto(i, j));
                 }
             }
@@ -145,7 +144,7 @@ public class Matrice {
     //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
     public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
 
-        //Controllo se sto colpendo un blocco vuoto
+        //Controllo se sto colpendo un blocco vuoto/bomba già accesa
         if (elemento.getDurezza() == 0) {
             return true;
         }

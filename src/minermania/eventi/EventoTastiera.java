@@ -42,8 +42,15 @@ public class EventoTastiera implements KeyListener, ActionListener {
 
         if (e.getSource() == this.timerCarburante) {
             //Timer carburante
-            giocatore.detractCarburante(1);
-            gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+            if (giocatore.detractCarburante(1)) {
+                gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+            } else {
+                //TODO
+                //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
+                //Risposta SI: attivo timer e faccio rifornimento
+                //Risposta NO: reset di tutto il gioco
+                System.out.println("Finito il carburante");
+            }
         } else if (e.getSource() == this.timerAnimazioni) {
 
         }
@@ -57,7 +64,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         this.gui = gui;
         this.giocatore = giocatore;
         this.inventario = inventario;
-        timerCarburante.start();
+        startTimer(timerCarburante);
     }//End constructor
 
     @Override
@@ -90,6 +97,14 @@ public class EventoTastiera implements KeyListener, ActionListener {
 
     }//End method keyTyped()
 
+    public void startTimer(Timer timer) {
+        timer.start();
+    }
+
+    public void stopTimer(Timer timer) {
+        timer.stop();
+    }
+
     private void actionMatrixPlayer(KeyEvent e) {
 
         elementoRiga = giocatore.getY(); //Numero della riga dell'elemento sulla matrice
@@ -108,7 +123,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             new ThreadAudio(elemento.getAudioPathName(), MILLISHIT).start();
         }
 
-        //Controllo se è una bomba e se è spenta (!spenta = true)
+        //Controllo se è una bomba e se è spenta (!accesa = true)
         if (elemento.getID() == Bomba.ID && !((Bomba) elemento).getStatusBomba()) {
             //Imposto la durezza della bomba uguale a 0, così "non" la posso più colpire    
             elemento.setDurezza(0);
@@ -170,19 +185,19 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method controlloKeyTastiera()
 
     private void actionGasStationShop() {
-        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (5) - 1; //Voglio un blocco più indietro della sua posizione in renderStructure()
-        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (15) - 1; ////Voglio un blocco più indietro della sua posizione in renderStructure()
-        
+        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 1/4)-0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
+        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 3/4)-0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
+          
         int giocatoreX = giocatore.getX();
         int giocatoreY = giocatore.getY();
-        
-        if(giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1)) ){//+1 voglio un blocco più avanti
+
+        if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
             System.out.println("STAI INTERAGENDO CON GAS STATION");
             //TODO 
             //POP-UP schermata per confermare il rifornimento (Verranno sottratte le monete)
         }
-        
-        if(giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1)) ){ 
+
+        if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
             System.out.println("STAI INTERAGENDO CON SHOP");
             //TODO 
             //POP-UP per confermare la conversione di tutti i materiali in monete

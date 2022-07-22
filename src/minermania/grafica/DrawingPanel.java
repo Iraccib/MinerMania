@@ -18,10 +18,10 @@ import minermania.oggettiPosizionabili.elementi.*;
 
 public class DrawingPanel extends JPanel {
 
-    public static final int WIDTH = 1056; //x32 1024 //x48 1008
+    public static final int WIDTH = 1056; //x48 1056
     public static final int HEIGHT = 960;
 
-    public static final int TEXTUREHEIGHTWIDHT = 48;
+    public static final int TEXTUREHEIGHTWIDHT = 48;//x48
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
     public static final int DEFAULTTEXTURE = 1;
     public static final int UNITDIMENSIONXGAS = 2;
@@ -30,6 +30,8 @@ public class DrawingPanel extends JPanel {
     public static final int UNITDIMENSIONYSHOP = 3;
 
     private static final String TEXTUREFOLDERPATH = "./src/minermania/grafica/texture/";
+    private static final String SFONDOFOLDERPATH = "sfondo/";
+    private static final String ELEMENTIFOLDERPATH = "textureElementi/texturePack";
 
     private static BufferedImage textureVuoto = new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
     private static BufferedImage textureTerra;
@@ -49,7 +51,7 @@ public class DrawingPanel extends JPanel {
     private Giocatore giocatore;
 
     private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
-    
+
     private Color color = new Color(1, 170, 255);
 
     public DrawingPanel() {
@@ -60,7 +62,6 @@ public class DrawingPanel extends JPanel {
 
     public void setMatrice(Matrice matrice) {
         this.matrice = matrice;
-
     }
 
     public void setGiocatore(Giocatore giocatore) {
@@ -149,12 +150,12 @@ public class DrawingPanel extends JPanel {
 
     public void setTexturePack(int texturePackID) {
 
-        String bomba_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/bomba.png";
-        String diamante_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/diamante.png";
-        String neve_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/neve.png";
-        String oro_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/oro.png";
-        String pietra_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/pietra.png";
-        String terra_texturePath = TEXTUREFOLDERPATH + "texturePack" + texturePackID + "/terra.png";
+        String bomba_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/bomba.png";
+        String diamante_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/diamante.png";
+        String neve_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/neve.png";
+        String oro_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/oro.png";
+        String pietra_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/pietra.png";
+        String terra_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/terra.png";
 
         try { //Gestione delle texture
             textureTerra = resizeImage(ImageIO.read(new File(terra_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
@@ -168,8 +169,8 @@ public class DrawingPanel extends JPanel {
     }//end method setTexturePack()
 
     public void setSfondo(int sfondoID) {
-        String sfondo_texturePath = TEXTUREFOLDERPATH + "sfondo/sfondo" + sfondoID + ".png";
 
+        String sfondo_texturePath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "/sfondo" + sfondoID + ".png";
         try { //Gestione delle texture
             textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 200, 200);
         } catch (IOException e) {
@@ -190,19 +191,19 @@ public class DrawingPanel extends JPanel {
 
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 0) {
-            
+
             int pixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
             int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-            
+
             g2d.setColor(color);
-            
+
             //Cielo
-            g2d.fillRect(0, -((HEIGHT / 2) - pixelY), WIDTH, HEIGHT/2);
-            
+            g2d.fillRect(0, -((HEIGHT / 2) - pixelY), WIDTH, HEIGHT / 2);
+
             //Sole
-            int x = (WIDTH/2 + pixelX/10)-100;
-            int y = -(((HEIGHT / 2) - pixelY))/4;
-           
+            int x = (WIDTH / 2 + pixelX / 10) - 100;
+            int y = -(((HEIGHT / 2) - pixelY)) / 4;
+
             g2d.drawImage(textureSfondo, x, y, null);
         }
     }//end method renderBackground()
@@ -211,16 +212,16 @@ public class DrawingPanel extends JPanel {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 0) {
             int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-            int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (5); //5 è il numero del blocco (+1) in cui deve stare
-            int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (15); //5 è il numero del blocco (+1) in cui deve stare
+            int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 1/4)-0.5); //(ELEMENTSONSCREEN * 1/4) è il numero del blocco (+1) in cui deve stare
+            int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 3/4)-0.5); //(ELEMENTSONSCREEN * 3/4) è il numero del blocco (+1) in cui deve stare
             g2d.drawImage(textureGasStation, (originalXStation - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
             g2d.drawImage(textureShop, (originalXShop - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
         }
     }//End method renderStructure()
 
     private void setStructure() {
-        String shopPath = TEXTUREFOLDERPATH + "sfondo/shop.png";
-        String gasStationPath = TEXTUREFOLDERPATH + "sfondo/gasStation.png";
+        String shopPath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "shop.png";
+        String gasStationPath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "gasStation.png";
         try { //Gestione delle texture
             textureGasStation = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXGAS, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYGAS);
             textureShop = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);

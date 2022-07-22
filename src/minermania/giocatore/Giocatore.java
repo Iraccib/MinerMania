@@ -75,12 +75,12 @@ public class Giocatore {
     Metodo per detrarre carburante. 
     Se il carburante da sottrarre è superiore a quello posseduto il metodo ritorna 0, altrimenti 1.
      */
-    public int detractCarburante(int carb) {
+    public boolean detractCarburante(int carb) {
         if (carb <= this.carburante) {
             this.carburante = this.carburante - carb;
-            return 1;
+            return true;
         } else {
-            return 0;
+            return false;
         }
     }
 
