@@ -25,7 +25,7 @@ public class TopPanel extends JPanel {
         add(pietre);
         add(monete);
         add(diamanti);
-
+        
         setUIProgressBar();
     }
 

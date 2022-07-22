@@ -3,6 +3,7 @@ package minermania;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Inventario;
 import minermania.json.ReadJSON;
@@ -22,7 +23,6 @@ public class MinerMania {
 
         //Test salvataggio matrice con metodo saveJSON
         Matrice matrice = new Matrice();
-
         matrice.createMatrix();
 
         OggettoPosizionabile[][] matriceGenerata = matrice.getMatriceOggettiPosizionabili();
@@ -36,13 +36,27 @@ public class MinerMania {
 
         System.out.println("");
 
-        int carburante = 10000; //Il valore lo prendiamo dal JSON
-        int potenza = 10; //Il valore lo prendiamo dal JSON
-        Giocatore giocatore = new Giocatore(carburante, potenza);
-        int pietre = 0;//Il valore lo prendiamo dal JSON
-        int monete = 0;//Il valore lo prendiamo dal JSON
-        int diamanti = 0;//Il valore lo prendiamo dal JSON
-        Inventario inventario = new Inventario(pietre, monete, diamanti);
+        ReadJSON readJSON = new ReadJSON();
+        //leggo i valori di default
+        readJSON.readDefaultValue();
+        Giocatore giocatore = readJSON.getGiocatore();
+        Inventario inventario = readJSON.getInventario();
+
+        //Propongo se caricare un salvataggio o di iniziare da capo
+        int startGame = JOptionPane.showConfirmDialog(null,
+                "Vuoi caricare un salvataggio?", //messaggio
+                "MinerMania", //titolo
+                JOptionPane.YES_NO_OPTION // YES = 0; NO = 1
+        );
+        if (startGame == 0) {
+            if (!readJSON.readFile()) {
+                JOptionPane.showMessageDialog(null, "Salvataggio non presente o corrotto", "Errore", JOptionPane.ERROR_MESSAGE);
+            } else {
+                matrice = readJSON.getMatrice();
+                giocatore = readJSON.getGiocatore();
+                inventario = readJSON.getInventario();
+            }
+        }
 
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
         gui.updateGUI(matrice, giocatore);

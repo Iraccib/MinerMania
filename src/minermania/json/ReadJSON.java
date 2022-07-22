@@ -17,9 +17,10 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import org.json.simple.parser.ParseException;
 
 public class ReadJSON {
-
-    private final static String FILENAME = "./src/minermania/salvataggi/salvataggio.json";
-
+    
+    public final static String FILENAME = "./src/minermania/salvataggi/salvataggio.json";
+    public final static String FILENAME_DEFAULTVALUE = "./src/minermania/salvataggi/default_value.json";
+    
     private Matrice matrice = new Matrice();
     private Inventario inventario;
     private Giocatore giocatore;
@@ -28,7 +29,7 @@ public class ReadJSON {
     private JSONObject jsonObject;
 
     //Metodo che legge il contenuto di un salvataggio
-    public void readFile() {
+    public boolean readFile() {
 
         String content;
         try {
@@ -36,9 +37,9 @@ public class ReadJSON {
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {
-            //To do
+            return false;
         }
-
+        
         //Leggo lo stato della matrice salvata
         readJSONMatrice();
 
@@ -47,8 +48,28 @@ public class ReadJSON {
 
         //Leggo lo stato del giocatore salvato
         readJSONGiocatore();
+        
+        return true; //Ritorna true se non riscontra errori
 
     }//End method readFile()
+    
+    //Leggo i valori di default del giocatore ed inventario
+    public void readDefaultValue(){
+        String content;
+        try {
+            Path filePath = Path.of(FILENAME_DEFAULTVALUE);
+            content = Files.readString(filePath, StandardCharsets.UTF_8);
+            jsonObject = (JSONObject) parser.parse(content);
+        } catch (IOException | ParseException ex) {
+            //To do
+        }
+        
+        //Leggo lo stato dell'inventario salvato
+        readJSONInventario();
+
+        //Leggo lo stato del giocatore salvato
+        readJSONGiocatore();
+    }
 
     //Restituisce un oggetto Matrice
     public Matrice getMatrice() {

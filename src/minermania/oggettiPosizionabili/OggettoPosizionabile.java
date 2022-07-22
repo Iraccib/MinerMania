@@ -14,12 +14,12 @@ public class OggettoPosizionabile {
     private int column;
     private int durezza;
     private int durezzaMax;
-    
+
     //Espressa in percentuale
     private int probabilita;
 
     private int id;
-    
+
     private String audioPathName;
     //Metodi:
 
@@ -28,7 +28,10 @@ public class OggettoPosizionabile {
         this.row = row;
         this.column = column;
         this.durezza = durezza;
-        this.durezzaMax = durezza+1;//+1 per evitare che la JProgressBar vada da 0 a 0
+        if (id == Vuoto.ID) {
+            durezza++; //+1 per evitare che la JProgressBar vada da 0 a 0 (così va da 0 a 1)
+        }
+        this.durezzaMax = durezza;
         this.id = id;
         this.audioPathName = audioPathName;
     }
@@ -54,10 +57,10 @@ public class OggettoPosizionabile {
         return durezza;
     }
 
-    public int getDurezzaMax(){
+    public int getDurezzaMax() {
         return durezzaMax;
     }
-    
+
     /*
     Metodo per detrarre durezza dai materiali.
     Ritorna la durezza rimanente
@@ -68,15 +71,15 @@ public class OggettoPosizionabile {
         } else {
             durezza = 0;
         }
-        
+
         return durezza;
     }
 
     public int getID() {
         return id;
     }
-    
-    public String getAudioPathName(){
+
+    public String getAudioPathName() {
         return audioPathName;
     }
 

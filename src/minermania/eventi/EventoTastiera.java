@@ -4,6 +4,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
@@ -15,8 +19,8 @@ import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import static minermania.grafica.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.grafica.DrawingPanel.UNITDIMENSIONXSHOP;
+import minermania.json.WriteJSON;
 import minermania.oggettiPosizionabili.elementi.*;
-import minermania.suoni.AudioPlayer;
 import minermania.suoni.ThreadAudio;
 
 public class EventoTastiera implements KeyListener, ActionListener {
@@ -86,7 +90,8 @@ public class EventoTastiera implements KeyListener, ActionListener {
                     actionGasStationShop();
                     break;
                 case KeyEvent.VK_ESCAPE:
-                    System.out.println("Hai premuto il tasto ESC"); //Da sistemare
+                    actionSaveGameExit();
+                    //Il gioco si blocca fino al termine del metodo actionSaveGameExit()
                     break;
             }
         }
@@ -185,9 +190,9 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method controlloKeyTastiera()
 
     private void actionGasStationShop() {
-        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 1/4)-0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
-        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 3/4)-0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
-          
+        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) ((ELEMENTSONSCREEN * 1 / 4) - 0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
+        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) ((ELEMENTSONSCREEN * 3 / 4) - 0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
+
         int giocatoreX = giocatore.getX();
         int giocatoreY = giocatore.getY();
 
@@ -204,5 +209,30 @@ public class EventoTastiera implements KeyListener, ActionListener {
         }
 
     }//end method actionGasStationShop()
+
+    //Metodo per gestire le azioni da fare dopo il tasto ESC
+    public void actionSaveGameExit() {
+        int saveGame = popUp("Vuoi salvare il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION);
+        //Controllo se l'utente ha scelto di salvare il gioco
+        if (saveGame == 0) { 
+            try {
+                new WriteJSON().writeFile(matrice, inventario, giocatore);
+            } catch (IOException ex) {
+                popUp("Errore nel salvataggio del gioco", "MinerMania", JOptionPane.ERROR);
+            }
+        }
+        
+        int closeGame = popUp("Vuoi chiudere il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION);
+        //Controllo se l'utente ha scelto di chiudere il gioco
+        if(closeGame == 0){
+            //Chiudio il gioco
+            System.exit(0);
+        }
+    }//End method actionSaveGameExit()
+    
+    //Metodo per mostrare i pop up
+    private int popUp(String message, String titolo, int tipologia) { //Esempio tipologia = JOptionPane.YES_NO_OPTION
+        return JOptionPane.showConfirmDialog(null, message, titolo, tipologia);
+    }//End method popUp()
 
 }//End class
