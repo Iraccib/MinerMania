@@ -28,7 +28,7 @@ public class OggettoPosizionabile {
         this.row = row;
         this.column = column;
         this.durezza = durezza;
-        this.durezzaMax = durezza;
+        this.durezzaMax = durezza+1;//+1 per evitare che la JProgressBar vada da 0 a 0
         this.id = id;
         this.audioPathName = audioPathName;
     }
