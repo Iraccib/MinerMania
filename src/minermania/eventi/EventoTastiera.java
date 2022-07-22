@@ -206,6 +206,8 @@ public class EventoTastiera implements KeyListener, ActionListener {
             if (rifornimento == 0) {
                 if (!inventario.detractMonete(COSTORIFORNIMENTO)) {
                     popUpErrorMessage("Monete NON sufficienti", "Gas Station");
+                }else{
+                    giocatore.setCarburante(giocatore.getCarburanteMax());
                 }
             }
         }
@@ -254,10 +256,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
         }
     }//End method actionSaveGameExit()
 
-    //Metodo per mostrare i pop up
-    /*private int popUp(String message, String titolo, int tipologia) { //Esempio tipologia = JOptionPane.YES_NO_OPTION
-        return JOptionPane.showConfirmDialog(null, message, titolo, tipologia);
-    }//End method popUp()*/
     private int popUp(String message, String titolo, int tipologia, Object choices[], Object defaultChoice) {
         return JOptionPane.showOptionDialog(null, message, titolo, tipologia, JOptionPane.QUESTION_MESSAGE, null, choices, defaultChoice);
     }
