@@ -13,6 +13,7 @@ import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.grafica.MainGUI;
 import javax.swing.Timer;
 import minermania.eventi.EventoTastiera;
+import minermania.eventi.PopUp;
 import minermania.giocatore.*;
 import minermania.grafica.DrawingPanel;
 import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
@@ -43,24 +44,17 @@ public class MinerMania {
         Giocatore giocatore = readJSON.getGiocatore();
         Inventario inventario = readJSON.getInventario();
 
-        ImageIcon icon = new ImageIcon(MinerMania.class.getResource("./grafica/texture/textureGiocatore/giocatore1/giocatoreStart.png"));
-        JOptionPane.showMessageDialog(
-                null,
-                "Hello world",
-                "Hello", JOptionPane.INFORMATION_MESSAGE,
-                icon);
+        //---------------------------------------------------------------------------------
+        // TODO 
+        // Menù iniziale di benvenuto 
+        //---------------------------------------------------------------------------------
+        PopUp popUp = new PopUp();
+        int startGame = popUp.showPopUp("Vuoi caricare un salvataggio?", "MinerMania", JOptionPane.YES_NO_OPTION, //YES = 0; NO = 1
+                popUp.setIconPopUp("giocatoreStart.png"), null, null);
 
-        //Propongo se caricare un salvataggio o di iniziare da capo
-        int startGame = JOptionPane.showConfirmDialog(null,
-                "Vuoi caricare un salvataggio?", //messaggio
-                "MinerMania", //titolo
-                JOptionPane.YES_NO_OPTION, // YES = 0; NO = 1
-                JOptionPane.QUESTION_MESSAGE,
-                icon
-        );
-        if (startGame == 0) {
+        if (startGame == 0) {//Il giocatore sceglie di caricare il salvataggio
             if (!readJSON.readFile()) {
-                JOptionPane.showMessageDialog(null, "Salvataggio non presente o corrotto", "Errore", JOptionPane.ERROR_MESSAGE);
+                popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
             } else {
                 matrice = readJSON.getMatrice();
                 giocatore = readJSON.getGiocatore();

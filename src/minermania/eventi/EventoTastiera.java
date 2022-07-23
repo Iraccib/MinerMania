@@ -44,6 +44,8 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private OggettoPosizionabile elemento;
     private Bomba bomba;
 
+    PopUp popUp = new PopUp();
+
     private Timer timerCarburante = new Timer(5, this);
     private Timer timerAnimazioni = new Timer(5, this);
 
@@ -207,10 +209,10 @@ public class EventoTastiera implements KeyListener, ActionListener {
         //Controllo interazione con Gas Station
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
             //Sto interagendo con la Gas Station
-            int rifornimento = popUp("Vuoi fare rifornimento? \n Costo: 5 monete", "Gas Station", JOptionPane.YES_NO_OPTION, setIconPopUp("fuelTank.png"), SCELTE, SCELTE[0]);
+            int rifornimento = popUp.showPopUp("Vuoi fare rifornimento? \n Costo: 5 monete", "Gas Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("fuelTank.png"), SCELTE, SCELTE[0]);
             if (rifornimento == 0) {
                 if (!inventario.detractMonete(COSTORIFORNIMENTO)) {
-                    popUpErrorMessage("Monete NON sufficienti", "Gas Station", setIconPopUp("noMonete.png"));
+                    popUp.showPopUpErrorMessage("Monete NON sufficienti", "Gas Station", popUp.setIconPopUp("noMonete.png"));
                 } else {
                     giocatore.setCarburante(giocatore.getCarburanteMax());
                 }
@@ -220,18 +222,18 @@ public class EventoTastiera implements KeyListener, ActionListener {
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
             //Sto interagendo con lo Shop
             Object[] elementiDaConvertire = {"Pietre", "Diamanti", "Esci"};
-            int conversione = popUp("Decidi cosa convertire in oro", "Shop", JOptionPane.YES_NO_OPTION, setIconPopUp("wallet.png"),elementiDaConvertire, elementiDaConvertire[0]);
+            int conversione = popUp.showPopUp("Decidi cosa convertire in oro", "Shop", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("wallet.png"), elementiDaConvertire, elementiDaConvertire[0]);
             if (conversione == 0) {//Pietre selezionate
-                int quantita = Integer.parseInt(JOptionPane.showInputDialog("Tasso cambiamento 1 Pietra -> " + Pietra.VALORE + " Moneta \n Quante pietre vuoi convertire in monete?", 0));
+                int quantita = popUp.showPopUpPietreInsertValue(popUp.setIconPopUp("stone.png"));
                 if (!inventario.detractPietre(quantita)) {
-                    popUpErrorMessage("NON hai abbastanza pietre", "Shop", setIconPopUp("noPietre.png"));
+                    popUp.showPopUpErrorMessage("NON hai abbastanza pietre", "Shop", popUp.setIconPopUp("noPietre.png"));
                 } else {
                     inventario.addStackMoneta(quantita * Pietra.VALORE);
                 }
             } else if (conversione == 1) {//Diamanti selezionati
-                int quantita = Integer.parseInt(JOptionPane.showInputDialog("Tasso cambiamento 1 Diamante -> " + Diamante.VALORE + " Monete \n Quanti diamanti vuoi convertire in monete?", 0));
+                int quantita = popUp.showPopUpPietreInsertValue(popUp.setIconPopUp("diamante.png"));
                 if (!inventario.detractDiamanti(quantita)) {
-                    popUpErrorMessage("NON hai abbastanza diamanti", "Shop", setIconPopUp("noDiamanti.png"));
+                    popUp.showPopUpErrorMessage("NON hai abbastanza diamanti", "Shop", popUp.setIconPopUp("noDiamanti.png"));
                 } else {
                     inventario.addStackMoneta(quantita * Diamante.VALORE);
                 }
@@ -248,34 +250,22 @@ public class EventoTastiera implements KeyListener, ActionListener {
 
     //Metodo per gestire le azioni da fare dopo il tasto ESC
     public void actionSaveGameExit() {
-        int saveGame = popUp("Vuoi salvare il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION, setIconPopUp("savedGame.png"),SCELTE, SCELTE[0]);
+        int saveGame = popUp.showPopUp("Vuoi salvare il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("savedGame.png"), SCELTE, SCELTE[0]);
         //Controllo se l'utente ha scelto di salvare il gioco
         if (saveGame == 0) {//L'utente ha selezionato di voler salvare il gioco
             try {
                 new WriteJSON().writeFile(matrice, inventario, giocatore);
             } catch (IOException ex) {
-                popUpErrorMessage("Errore nel salvataggio del gioco", "MinerMania", setIconPopUp("noSavedGame.png"));
+                popUp.showPopUpErrorMessage("Errore nel salvataggio del gioco", "MinerMania", popUp.setIconPopUp("noSavedGame.png"));
             }
         }
 
-        int closeGame = popUp("Vuoi chiudere il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION, setIconPopUp("closeGame.png"),SCELTE, SCELTE[0]);
+        int closeGame = popUp.showPopUp("Vuoi chiudere il gioco?", "MinerMania", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("closeGame.png"), SCELTE, SCELTE[0]);
         //Controllo se l'utente ha scelto di chiudere il gioco
         if (closeGame == 0) {//L'utente ha selezionato di voler chiudere il gioco
             //Chiudio il gioco
             System.exit(0);
         }
     }//End method actionSaveGameExit()
-
-    private int popUp(String message, String titolo, int tipologia, Icon icon, Object choices[], Object defaultChoice) {
-        return JOptionPane.showOptionDialog(null, message, titolo, tipologia, JOptionPane.QUESTION_MESSAGE, icon, choices, defaultChoice);
-    }
-
-    private void popUpErrorMessage(String message, String titolo, Icon icon) {
-        JOptionPane.showMessageDialog(null, message, titolo, JOptionPane.ERROR_MESSAGE, icon);
-    }
-
-    private ImageIcon setIconPopUp(String path) {
-        return new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/" + path));
-    }
 
 }//End class
