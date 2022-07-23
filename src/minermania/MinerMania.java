@@ -3,6 +3,7 @@ package minermania;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Inventario;
@@ -41,12 +42,21 @@ public class MinerMania {
         readJSON.readDefaultValue();
         Giocatore giocatore = readJSON.getGiocatore();
         Inventario inventario = readJSON.getInventario();
-        
+
+        ImageIcon icon = new ImageIcon(MinerMania.class.getResource("./grafica/texture/textureGiocatore/giocatore1/giocatoreStart.png"));
+        JOptionPane.showMessageDialog(
+                null,
+                "Hello world",
+                "Hello", JOptionPane.INFORMATION_MESSAGE,
+                icon);
+
         //Propongo se caricare un salvataggio o di iniziare da capo
         int startGame = JOptionPane.showConfirmDialog(null,
                 "Vuoi caricare un salvataggio?", //messaggio
                 "MinerMania", //titolo
-                JOptionPane.YES_NO_OPTION // YES = 0; NO = 1
+                JOptionPane.YES_NO_OPTION, // YES = 0; NO = 1
+                JOptionPane.QUESTION_MESSAGE,
+                icon
         );
         if (startGame == 0) {
             if (!readJSON.readFile()) {
