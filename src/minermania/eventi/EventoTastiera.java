@@ -194,24 +194,26 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method controlloKeyTastiera()
 
     private void actionGasStationShop() {
-        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) ((ELEMENTSONSCREEN * 1 / 4) - 0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
-        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) ((ELEMENTSONSCREEN * 3 / 4) - 0.5) - 1; //-1 -> Voglio un blocco più indietro della sua posizione in renderStructure()
+        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXUpgradeStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
         int giocatoreX = giocatore.getX();
         int giocatoreY = giocatore.getY();
 
+        //Controllo interazione con Gas Station
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
             //Sto interagendo con la Gas Station
             int rifornimento = popUp("Vuoi fare rifornimento? \n Costo: 5 monete", "Gas Station", JOptionPane.YES_NO_OPTION, SCELTE, SCELTE[0]);
             if (rifornimento == 0) {
                 if (!inventario.detractMonete(COSTORIFORNIMENTO)) {
                     popUpErrorMessage("Monete NON sufficienti", "Gas Station");
-                }else{
+                } else {
                     giocatore.setCarburante(giocatore.getCarburanteMax());
                 }
             }
         }
-
+        //Controllo interazione con lo Shop
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
             //Sto interagendo con lo Shop
             Object[] elementiDaConvertire = {"Pietre", "Diamanti", "Esci"};
@@ -232,6 +234,11 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 }
             }
         }
+        //Controllo interazione con Upgrade Station
+        if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
+            System.out.println("Stai interagendo con UpgradeStation");
+        }
+
         gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
         gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
     }//end method actionGasStationShop()

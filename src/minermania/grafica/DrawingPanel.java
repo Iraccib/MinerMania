@@ -46,6 +46,7 @@ public class DrawingPanel extends JPanel {
 
     private static BufferedImage textureGasStation;
     private static BufferedImage textureShop;
+    private static BufferedImage textureUpgradeStation;
 
     private Matrice matrice;
     private Giocatore giocatore;
@@ -212,20 +213,25 @@ public class DrawingPanel extends JPanel {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 0) {
             int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-            int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 1/4)-0.5); //(ELEMENTSONSCREEN * 1/4) è il numero del blocco (+1) in cui deve stare
-            int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int)((ELEMENTSONSCREEN * 3/4)-0.5); //(ELEMENTSONSCREEN * 3/4) è il numero del blocco (+1) in cui deve stare
+            int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXUpgradeStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
             g2d.drawImage(textureGasStation, (originalXStation - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
             g2d.drawImage(textureShop, (originalXShop - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
+            g2d.drawImage(textureUpgradeStation, (originalXUpgradeStation - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
         }
     }//End method renderStructure()
 
     private void setStructure() {
         String shopPath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "shop.png";
         String gasStationPath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "gasStation.png";
+        String upgradeStationPath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "upgradeStation.png";
         try { //Gestione delle texture
             textureGasStation = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXGAS, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYGAS);
             textureShop = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
+            textureUpgradeStation = resizeImage(ImageIO.read(new File(upgradeStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
         } catch (IOException e) {
+
         }
     }//end method setStructure()
 
