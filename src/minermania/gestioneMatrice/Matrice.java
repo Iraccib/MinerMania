@@ -1,6 +1,5 @@
 package minermania.gestioneMatrice;
 
-import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.oggettiPosizionabili.elementi.*;
@@ -142,7 +141,7 @@ public class Matrice {
 
     //Il metodo colpisce a livello logico il blocco
     //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
-    public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
+    public boolean hitElemento(OggettoPosizionabile elemento, int potenzaGiocatore, Inventario inventario) {
 
         //Controllo se sto colpendo un blocco vuoto/bomba già accesa
         if (elemento.getDurezza() == 0) {
@@ -150,7 +149,7 @@ public class Matrice {
         }
 
         //Calcolo la durezza residua dell'elemento
-        if (elemento.detractDurezza(giocatore.getPotenza()) == 0) {
+        if (elemento.detractDurezza(potenzaGiocatore) == 0) {
             //Aggiungo l'elemento scavato nell'inventario
             switch (elemento.getID()) {
                 case Pietra.ID:

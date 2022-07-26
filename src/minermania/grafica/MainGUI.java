@@ -40,10 +40,9 @@ public class MainGUI extends JFrame {
     }// end constructor
 
     //Metodo per aggiornare la GUI
-    public void updateGUI(Matrice matrice, Giocatore giocatore) {
-        drawingPanel.setMatrice(matrice);
+    public void updateGUI(Matrice matrice, int matriceX, int matriceY, Giocatore giocatore) {
+        drawingPanel.setMatrice(matrice, matriceX, matriceY);
         drawingPanel.setGiocatore(giocatore);
-        drawingPanel.repaint();
     }
 
     public void updateTopPanelCarburante(int carburante, int carburanteMax) {

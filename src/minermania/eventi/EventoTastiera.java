@@ -44,7 +44,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
     PopUp popUp = new PopUp();
 
     private Timer timerCarburante = new Timer(5, this);
-    private Timer timerAnimazioni = new Timer(5, this);
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -60,8 +59,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 //Risposta NO: reset di tutto il gioco
                 System.out.println("Finito il carburante");
             }
-        } else if (e.getSource() == this.timerAnimazioni) {
-
         }
 
         giocatore.detractCarburante(1);
@@ -145,15 +142,13 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Avvio il Thread per gestire l'esplosione
             new ThreadEsplosione((Bomba) elemento, matrice, gui, inventario, giocatore).start();
 
-        } else if (matrice.hitElemento(elemento, giocatore, inventario)) {
-            //Sposto la matrice
-            matrice.setXY(matriceX, matriceY);
+        } else if (matrice.hitElemento(elemento, giocatore.getPotenza(), inventario)) {
             //Sposto il giocatore in modo tale che rimane sempre al centro
             giocatore.setXY(elementoColonna, elementoRiga);
         }
         gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
         gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
-        gui.updateGUI(matrice, giocatore);
+        gui.updateGUI(matrice, matriceX, matriceY, giocatore);
 
     }//End method actionMatrixPlayer()
 
@@ -312,7 +307,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                     String[] choicesTexture = {"1", "2", "3", "4", "5", "6"};
                     int selectedTexture = popUp.showPopUpTexture(popUp.setIconPopUp("texture.png"), choicesTexture);
                     gui.setTexturePack(selectedTexture);
-                    gui.updateGUI(matrice, giocatore);
+                    gui.updateGUI(matrice, matriceX, matriceY, giocatore);
                     break;
             }
         }
