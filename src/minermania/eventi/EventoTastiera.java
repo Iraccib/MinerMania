@@ -275,7 +275,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
 
         //Controllo interazione con Upgrade Station
         if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
-            System.out.println("Stai interagendo con UpgradeStation");
 
             Object[] categorieUpgrade = {"Carburante", "Potenza", "Texture"};
             int selectedUpgrade = popUp.showPopUp("Quale upgrade vuoi fare?", "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), categorieUpgrade, categorieUpgrade[0]);
@@ -284,7 +283,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             switch (selectedUpgrade) {
                 case 0: //Upgrade "Carburante"
                     //Ottengo il valore del prossimo upgrade del carburante
-                    int upgradeCarburante = upgrade.getUpgradeCarburante(); 
+                    int upgradeCarburante = upgrade.getUpgradeCarburante();
                     if (upgradeCarburante != -1) { //Controllo se NON sono al livello massimo
                         selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDCarburante()] + " \n Carburante: " + giocatore.getCarburanteMax() + " -> " + upgrade.getUpgradeCarburante(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), SCELTE, SCELTE[0]);
                         //Seleziona di potenziare il carburante
@@ -314,9 +313,10 @@ public class EventoTastiera implements KeyListener, ActionListener {
                     break; //End case 1 (Potenziamento potenza)
 
                 case 2://Upgrade "Texture"
-                    String[] choicesTexture = { "1", "2", "3", "4", "5", "6" };
-                    String selectedTexture = popUp.showPopUpTexture(popUp.setIconPopUp("texture.png"), choicesTexture);
-                    System.out.println("Texture selezionata : " + selectedTexture);
+                    String[] choicesTexture = {"1", "2", "3", "4", "5", "6"};
+                    int selectedTexture = popUp.showPopUpTexture(popUp.setIconPopUp("texture.png"), choicesTexture);
+                    gui.setTexturePack(selectedTexture);
+                    gui.updateGUI(matrice, giocatore);
                     break;
             }
         }

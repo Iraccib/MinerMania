@@ -56,7 +56,7 @@ public class DrawingPanel extends JPanel {
     private Color color = new Color(1, 170, 255);
 
     public DrawingPanel() {
-        setTexturePack(6);
+        setTexturePack(1);
         setSfondo(4);
         setStructure();
     }//end constructor

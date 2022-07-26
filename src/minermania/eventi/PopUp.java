@@ -48,9 +48,9 @@ public class PopUp {
         return Integer.parseInt((String) JOptionPane.showInputDialog(null, message, "Shop", JOptionPane.QUESTION_MESSAGE, icona, null, initialSelectionValue));
     }
     
-    public String showPopUpTexture(Icon icona, Object choices[]){
+    public int showPopUpTexture(Icon icona, Object choices[]){
         Object initialSelectionValue = 1;
-        return (String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, choices, choices[0]);
+        return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, choices, choices[0]));
     }
 
 }

@@ -57,5 +57,9 @@ public class MainGUI extends JFrame {
     public void updateTopPanelInventario( int pietre, int monete, int diamanti){
         this.topPanel.updateInventario(pietre, monete, diamanti);
     }
+    
+    public void setTexturePack(int id){
+        drawingPanel.setTexturePack(id);
+    }
 
 }//end class
