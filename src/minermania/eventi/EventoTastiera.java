@@ -46,6 +46,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Timer timerCarburante = new Timer(5, this);
     private Timer timerAnimazioni = new Timer(5, this);
 
+    @Override
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == this.timerCarburante) {
@@ -162,7 +163,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
                 //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (matriceX < (matrice.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
+                if (matriceX < (Matrice.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
                     matriceX = matriceX + STEP;
                     elementoColonna = elementoColonna + STEP;
                     statusGiocatore = 1;
@@ -186,7 +187,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 break;
 
             case KeyEvent.VK_S:
-                if (matriceY < matrice.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
+                if (matriceY < Matrice.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
                     matriceY = matriceY + STEP;
                     elementoRiga = elementoRiga + STEP;
                     statusGiocatore = 4;
@@ -197,9 +198,9 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method controlloKeyTastiera()
 
     private void actionGasStationShop() {
-        int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
-        int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
-        int originalXUpgradeStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXShop = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXUpgradeStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
         int giocatoreX = giocatore.getX();
         int giocatoreY = giocatore.getY();
@@ -263,7 +264,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method actionSaveGameExit()
 
     private void actionUpgradeStation() {
-        int originalXUpgradeStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXUpgradeStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
         int giocatoreX = giocatore.getX();
         int giocatoreY = giocatore.getY();
