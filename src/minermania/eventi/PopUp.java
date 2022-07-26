@@ -11,7 +11,7 @@ import minermania.oggettiPosizionabili.elementi.Diamante;
 import minermania.oggettiPosizionabili.elementi.Pietra;
 
 public class PopUp {
-
+    
     public PopUp() {
         //Modifica Look-And-Feel
         try {
@@ -46,6 +46,11 @@ public class PopUp {
         Object message = "Tasso cambiamento 1 Diamante -> " + Diamante.VALORE + " Monete \n Quanti diamanti vuoi convertire in monete?";
         Object initialSelectionValue = 1;
         return Integer.parseInt((String) JOptionPane.showInputDialog(null, message, "Shop", JOptionPane.QUESTION_MESSAGE, icona, null, initialSelectionValue));
+    }
+    
+    public int showPopUpTexture(Icon icona, Object choices[]){
+        Object initialSelectionValue = 1;
+        return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, choices, choices[0]));
     }
 
 }

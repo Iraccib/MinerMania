@@ -5,10 +5,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
@@ -19,6 +15,8 @@ import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
+import minermania.giocatore.Upgrade;
+import static minermania.giocatore.Upgrade.COSTOUPGRADE;
 import static minermania.grafica.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.grafica.DrawingPanel.UNITDIMENSIONXSHOP;
 import minermania.json.WriteJSON;
@@ -95,6 +93,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 case KeyEvent.VK_E:
                     stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
                     actionGasStationShop();
+                    actionUpgradeStation();
                     startTimer(timerCarburante);
                     break;
                 case KeyEvent.VK_ESCAPE:
@@ -239,10 +238,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 }
             }
         }
-        //Controllo interazione con Upgrade Station
-        if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
-            System.out.println("Stai interagendo con UpgradeStation");
-        }
 
         gui.updateTopPanelDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
         gui.updateTopPanelInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
@@ -267,5 +262,60 @@ public class EventoTastiera implements KeyListener, ActionListener {
             System.exit(0);
         }
     }//End method actionSaveGameExit()
+
+    private void actionUpgradeStation() {
+        int originalXUpgradeStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
+
+        int giocatoreX = giocatore.getX();
+        int giocatoreY = giocatore.getY();
+
+        //Controllo interazione con Upgrade Station
+        if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
+
+            Object[] categorieUpgrade = {"Carburante", "Potenza", "Texture"};
+            int selectedUpgrade = popUp.showPopUp("Quale upgrade vuoi fare?", "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), categorieUpgrade, categorieUpgrade[0]);
+            Upgrade upgrade = new Upgrade(giocatore, inventario);
+            
+            switch (selectedUpgrade) {
+                case 0: //Upgrade "Carburante"
+                    //Ottengo il valore del prossimo upgrade del carburante
+                    int upgradeCarburante = upgrade.getUpgradeCarburante();
+                    if (upgradeCarburante != -1) { //Controllo se NON sono al livello massimo
+                        selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDCarburante()] + " \n Carburante: " + giocatore.getCarburanteMax() + " -> " + upgrade.getUpgradeCarburante(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), SCELTE, SCELTE[0]);
+                        //Seleziona di potenziare il carburante
+                        if (selectedUpgrade == 0) {
+                            //Controllo se ha abbastanza monete e faccio in caso l'upgrade
+                            if (!upgrade.upgradeCarburante()) {
+                                popUp.showPopUpErrorMessage("NON hai abbastanza monete", "Upgrade Station", popUp.setIconPopUp("noMonete.png"));
+                            }
+                        }
+                    } else {
+                        popUp.showPopUpErrorMessage("Hai già il MASSIMO livello del carbutante", "Upgrade Station", popUp.setIconPopUp("fuelTank.png"));
+                    }
+                    break;//End case 0 (Potenziamento carburante)
+
+                case 1: //Upgrade "Potenza"
+                    int upgradePotenza = upgrade.getUpgradePotenza();
+                    if (upgradePotenza != -1) {
+                        selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDPotenza()] + " \n Potenza: " + giocatore.getPotenza() + " -> " + upgrade.getUpgradePotenza(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), SCELTE, SCELTE[0]);
+                        if (selectedUpgrade == 0) {
+                            if (!upgrade.upgradePotenza()) {
+                                popUp.showPopUpErrorMessage("NON hai abbastanza monete", "Upgrade Station", popUp.setIconPopUp("noMonete.png"));
+                            }
+                        }
+                    } else {
+                        popUp.showPopUpErrorMessage("Hai già il MASSIMO livello della potenza", "Upgrade Station", popUp.setIconPopUp("fuelTank.png"));
+                    }
+                    break; //End case 1 (Potenziamento potenza)
+
+                case 2://Upgrade "Texture"
+                    String[] choicesTexture = {"1", "2", "3", "4", "5", "6"};
+                    int selectedTexture = popUp.showPopUpTexture(popUp.setIconPopUp("texture.png"), choicesTexture);
+                    gui.setTexturePack(selectedTexture);
+                    gui.updateGUI(matrice, giocatore);
+                    break;
+            }
+        }
+    }//End method actionUpgradeStation()
 
 }//End class
