@@ -1,5 +1,7 @@
 package minermania.giocatore;
 
+import static minermania.eventi.PopUp.CHOICESTEXTURE;
+
 public class Giocatore {
 
     //Attributi:
@@ -16,21 +18,22 @@ public class Giocatore {
     //public static final String TEXTUREPATH = "./src/minermania/grafica/texture/giocatore.gif";
     public static final String TEXTUREPATH = "./src/minermania/grafica/texture/textureGiocatore/giocatore";
     public static final String STATUSGIOCATORE[] = {
-                                                    "/giocatoreStart.png",
-                                                    "/giocatoreRight.png",
-                                                    "/giocatoreLeft.png",
-                                                    "/giocatoreUp.png",
-                                                    "/giocatoreDown.png"};
-    
-    public static final int[] UPGRADEPOTENZACARBURANTE = {10,15,20,25,35,50};
-    
+        "/giocatoreStart.png",
+        "/giocatoreRight.png",
+        "/giocatoreLeft.png",
+        "/giocatoreUp.png",
+        "/giocatoreDown.png"};
+
+    private int textureSbloccate[]; //Da aggiungere nel costruttore
+
     //Metodi:
-    public Giocatore(int carburante, int potenza, int carburanteMax) {
+    public Giocatore(int carburante, int potenza, int carburanteMax, int[] textureSbloccate) {
         this.x = 0;
         this.y = 0;
         this.carburante = carburante;
         this.potenza = potenza;
         this.carburanteMax = carburanteMax;
+        this.textureSbloccate = textureSbloccate;
     }
 
     public void setXY(int x, int y) {
@@ -65,12 +68,12 @@ public class Giocatore {
     public static int getDirectionGiocatore() {
         return statusGiocatore;
     }
-    
-    public void setTextureSelected(int number){
+
+    public void setTextureSelected(int number) {
         textureSelected = number;
     }
-    
-    public int getTextureSelected(){
+
+    public int getTextureSelected() {
         return textureSelected;
     }
 
@@ -99,5 +102,19 @@ public class Giocatore {
     public int getPotenza() {
         return potenza;
     }
-    
+
+    //Restituisce l'intero array
+    public int[] getTextureSbloccate() {
+        return textureSbloccate;
+    }
+
+    //Restituisce il valore della texture selezionata
+    public int getTexture(int id) {
+        return textureSbloccate[id];
+    }
+
+    public void setTextureSbloccate(int id) {
+        textureSbloccate[id] = 1;
+    }
+
 }//end class

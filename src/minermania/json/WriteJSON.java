@@ -2,6 +2,7 @@ package minermania.json;
 
 import java.io.IOException;
 import java.nio.file.*;
+import static minermania.eventi.PopUp.CHOICESTEXTURE;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
@@ -103,6 +104,13 @@ public class WriteJSON {
         statistiche.put("carburante", giocatore.getCarburante());
         statistiche.put("potenza", giocatore.getPotenza());
         statistiche.put("carburanteMax", giocatore.getCarburanteMax());
+
+        //Mi salvo le texture sbloccate dal giocatore
+        JSONArray texture = new JSONArray();
+        statistiche.put("texture", texture);
+        for (int i = 0; i < CHOICESTEXTURE.length; i++) {
+            texture.add(giocatore.getTexture(i));
+        }
 
         //Aggiungo l'oggetto all'array giocatore
         giocatoreArray.add(statistiche);

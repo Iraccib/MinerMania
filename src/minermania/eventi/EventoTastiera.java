@@ -5,10 +5,6 @@ import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
@@ -19,7 +15,6 @@ import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
-import minermania.MinerMania;
 import minermania.giocatore.Upgrade;
 import static minermania.giocatore.Upgrade.COSTOUPGRADE;
 import static minermania.grafica.DrawingPanel.UNITDIMENSIONXGAS;
@@ -279,7 +274,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             Object[] categorieUpgrade = {"Carburante", "Potenza", "Texture"};
             int selectedUpgrade = popUp.showPopUp("Quale upgrade vuoi fare?", "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), categorieUpgrade, categorieUpgrade[0]);
             Upgrade upgrade = new Upgrade(giocatore, inventario);
-            
+
             switch (selectedUpgrade) {
                 case 0: //Upgrade "Carburante"
                     //Ottengo il valore del prossimo upgrade del carburante
@@ -313,10 +308,24 @@ public class EventoTastiera implements KeyListener, ActionListener {
                     break; //End case 1 (Potenziamento potenza)
 
                 case 2://Upgrade "Texture"
-                    String[] choicesTexture = {"1", "2", "3", "4", "5", "6"};
-                    int selectedTexture = popUp.showPopUpTexture(popUp.setIconPopUp("texture.png"), choicesTexture);
-                    gui.setTexturePack(selectedTexture);
-                    gui.updateGUI(matrice, giocatore);
+                    int selectedTexture = popUp.showPopUpTexture(popUp.setIconPopUp("texture.png")) - 1;
+                    //Controllo se è disponibile la texture selezionata
+                    if (upgrade.checkTexture(selectedTexture)) {
+                        gui.setTexturePack(selectedTexture+1);
+                        gui.updateGUI(matrice, giocatore);
+                    } else { //La texture non è disponibile
+                        selectedUpgrade = popUp.showPopUp("Texture NON disponibile \n Il costo è pari a: 20 Monete \n Vuoi comprarla?", "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("texture.png"), SCELTE, SCELTE[0]);
+                        //Controllo se vuole comprare la texture
+                        if (selectedUpgrade == 0) {
+                            if (upgrade.shopTexture()) {
+                                giocatore.setTextureSbloccate(selectedTexture);
+                                gui.setTexturePack(selectedTexture+1);
+                                gui.updateGUI(matrice, giocatore);
+                            } else {
+                                popUp.showPopUpErrorMessage("NON hai abbastanza monete", "Upgrade Station", popUp.setIconPopUp("noMonete.png"));
+                            }
+                        }
+                    }
                     break;
             }
         }
