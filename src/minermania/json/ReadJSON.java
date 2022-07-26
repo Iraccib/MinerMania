@@ -44,6 +44,7 @@ public class ReadJSON {
 
         //Leggo lo stato del giocatore salvato
         readJSONGiocatore();
+        
 
         return true; //Ritorna true se non riscontra errori
 

@@ -54,11 +54,16 @@ public class EventoTastiera implements KeyListener, ActionListener {
             if (giocatore.detractCarburante(1)) {
                 gui.updateTopPanelCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
             } else {
-                //TODO
                 //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
-                //Risposta SI: attivo timer e faccio rifornimento
-                //Risposta NO: reset di tutto il gioco
-                System.out.println("Finito il carburante");
+                stopTimer(timerCarburante);
+                popUp.showPopUpErrorMessage("Carburante finito \n Verrà sottratto un diamante per continuare a giocare", "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
+                if(inventario.detractDiamanti(1)){
+                    giocatore.setCarburante(giocatore.getCarburanteMax());
+                    startTimer(timerCarburante);                    
+                }else{
+                    //Ripristino il gioco
+                    gui.resetGame(giocatore, inventario, matrice, this);
+                }
             }
         } else if (e.getSource() == this.timerAnimazioni) {
 
@@ -281,7 +286,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                     //Ottengo il valore del prossimo upgrade del carburante
                     int upgradeCarburante = upgrade.getUpgradeCarburante();
                     if (upgradeCarburante != -1) { //Controllo se NON sono al livello massimo
-                        selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDCarburante()] + " \n Carburante: " + giocatore.getCarburanteMax() + " -> " + upgrade.getUpgradeCarburante(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), SCELTE, SCELTE[0]);
+                        selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDCarburante()] + " \n Carburante: " + giocatore.getCarburanteMax() + " -> " + upgrade.getUpgradeCarburante(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("upgradeFuelTank.png"), SCELTE, SCELTE[0]);
                         //Seleziona di potenziare il carburante
                         if (selectedUpgrade == 0) {
                             //Controllo se ha abbastanza monete e faccio in caso l'upgrade
@@ -297,7 +302,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 case 1: //Upgrade "Potenza"
                     int upgradePotenza = upgrade.getUpgradePotenza();
                     if (upgradePotenza != -1) {
-                        selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDPotenza()] + " \n Potenza: " + giocatore.getPotenza() + " -> " + upgrade.getUpgradePotenza(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("levelUp.png"), SCELTE, SCELTE[0]);
+                        selectedUpgrade = popUp.showPopUp("Upgrade, costo: " + COSTOUPGRADE[upgrade.getIDPotenza()] + " \n Potenza: " + giocatore.getPotenza() + " -> " + upgrade.getUpgradePotenza(), "Upgrade Station", JOptionPane.YES_NO_OPTION, popUp.setIconPopUp("upgradePickaxe.png"), SCELTE, SCELTE[0]);
                         if (selectedUpgrade == 0) {
                             if (!upgrade.upgradePotenza()) {
                                 popUp.showPopUpErrorMessage("NON hai abbastanza monete", "Upgrade Station", popUp.setIconPopUp("noMonete.png"));
@@ -331,5 +336,12 @@ public class EventoTastiera implements KeyListener, ActionListener {
             }
         }
     }//End method actionUpgradeStation()
+
+    public void setAttributi(Matrice matrice, Inventario inventario, Giocatore giocatore) {
+        this.matrice = matrice;
+        this.inventario = inventario;
+        this.giocatore = giocatore;
+        startTimer(timerCarburante);
+    }
 
 }//End class
