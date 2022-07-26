@@ -21,6 +21,9 @@ public class Giocatore {
                                                     "/giocatoreLeft.png",
                                                     "/giocatoreUp.png",
                                                     "/giocatoreDown.png"};
+    
+    public static final int[] UPGRADEPOTENZACARBURANTE = {10,15,20,25,35,50};
+    
     //Metodi:
     public Giocatore(int carburante, int potenza, int carburanteMax) {
         this.x = 0;
@@ -96,5 +99,5 @@ public class Giocatore {
     public int getPotenza() {
         return potenza;
     }
-
+    
 }//end class
