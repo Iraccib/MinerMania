@@ -1,12 +1,11 @@
 package minermania.giocatore;
 
-import static minermania.giocatore.Giocatore.UPGRADEPOTENZACARBURANTE;
-
 public class Upgrade {
 
     //STATIC FIELD
     public static final int[] UPGRADEPOTENZACARBURANTE = {10, 15, 20, 25, 35, 50};
     public static final int[] COSTOUPGRADE = {20, 30, 40, 50, 70, 100};
+    public static final int COSTOTEXTURE = 20;
 
     private Giocatore giocatore;
     private Inventario inventario;
@@ -67,6 +66,18 @@ public class Upgrade {
             }
         }
         return 0;
+    }
+    
+    //Controllo se la texture richiesta è sbloccata
+    public boolean checkTexture(int id){
+        if(giocatore.getTexture(id) == 1){
+            return true;
+        }
+        return false;
+    }
+    
+    public boolean shopTexture(){
+        return inventario.detractMonete(COSTOTEXTURE);
     }
 
 }//End class

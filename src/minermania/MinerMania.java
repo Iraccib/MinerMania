@@ -27,17 +27,6 @@ public class MinerMania {
         Matrice matrice = new Matrice();
         matrice.createMatrix();
 
-        OggettoPosizionabile[][] matriceGenerata = matrice.getMatriceOggettiPosizionabili();
-        System.out.println("Matrice GENERATA:");
-        for (int i = 0; i < Matrice.ROWS; i++) {
-            for (int j = 0; j < Matrice.COLUMNS; j++) {
-                System.out.print(matriceGenerata[i][j].getID());
-            }
-            System.out.println("");
-        }
-
-        System.out.println("");
-
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
         readJSON.readDefaultValue();
@@ -66,10 +55,9 @@ public class MinerMania {
         
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
         matrice.setXY((int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        gui.updateGUI(matrice, (int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2, giocatore);
+        gui.updateGUI(matrice, matrice.getX(), matrice.getY(), giocatore);
         
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
         giocatore.setXY(matrice.COLUMNS / 2, -1);
     }
-
-}
+}//End class

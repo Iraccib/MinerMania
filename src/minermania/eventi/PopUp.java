@@ -12,6 +12,8 @@ import minermania.oggettiPosizionabili.elementi.Pietra;
 
 public class PopUp {
     
+    public static final String[] CHOICESTEXTURE = {"1", "2", "3", "4", "5", "6"};
+    
     public PopUp() {
         //Modifica Look-And-Feel
         try {
@@ -48,9 +50,9 @@ public class PopUp {
         return Integer.parseInt((String) JOptionPane.showInputDialog(null, message, "Shop", JOptionPane.QUESTION_MESSAGE, icona, null, initialSelectionValue));
     }
     
-    public int showPopUpTexture(Icon icona, Object choices[]){
+    public int showPopUpTexture(Icon icona){
         Object initialSelectionValue = 1;
-        return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, choices, choices[0]));
+        return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, CHOICESTEXTURE, CHOICESTEXTURE[0]));
     }
 
 }
