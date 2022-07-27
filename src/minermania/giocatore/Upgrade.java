@@ -53,7 +53,7 @@ public class Upgrade {
     public int getIDCarburante() {
         for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length; i++) {
             if (getUpgradeCarburante() == UPGRADEPOTENZACARBURANTE[i] * 1000) {
-                return i;
+                return i-1;
             }
         }
         return 0;

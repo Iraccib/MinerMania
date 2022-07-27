@@ -132,6 +132,7 @@ public class DrawingPanel extends JPanel {
         int x = (giocatore.getX() - matriceX) * TEXTUREHEIGHTWIDHT;
         int y = (giocatore.getY() - matriceY) * TEXTUREHEIGHTWIDHT;
         g.drawImage(updateImage(), x, y, null);
+        System.out.println("X = " + x + "; Y = " + y);
     }//End method renderGiocatore()
 
     //Metodo per aggiornare l'immagine del giocatore
