@@ -70,7 +70,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         setAttributi();
     }//End constructor
 
-    public void setAttributi() {
+    private void setAttributi() {
         matrice = gameplay.getMatrice();
         inventario = gameplay.getInventario();
         giocatore = gameplay.getGiocatore();
@@ -141,7 +141,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Imposto la bomba come accesa
             ((Bomba) elemento).setStatusBomba(true);
             //Avvio il Thread per gestire l'esplosione
-            new ThreadEsplosione((Bomba) elemento, matrice, gameplay.getGUI(), inventario, giocatore).start();
+            new ThreadEsplosione((Bomba) elemento, gameplay).start();
 
         } else if (matrice.hitElemento(elemento, giocatore, inventario)) {
             //Sposto la matrice
@@ -152,7 +152,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         gameplay.refreshDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
         gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gameplay.refreshGUI(matrice, giocatore);
-    }//End method actionMatrixPlayer()
+    }//end method actionMatrixPlayer()
 
     private void controlloKeyTastiera(KeyEvent e) {
         int statusGiocatore = 0;
@@ -192,7 +192,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 break;
         }
         giocatore.setDirectionGiocatore(statusGiocatore);
-    }//End method controlloKeyTastiera()
+    }//end method controlloKeyTastiera()
 
     private void actionGasStationShopUpgradeStation() {
         int originalXStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
@@ -223,6 +223,6 @@ public class EventoTastiera implements KeyListener, ActionListener {
 
     public void actionSaveGameExit() {
         popUp.interazioneESC();
-    }//End method actionSaveGameExit()
+    }//end method actionSaveGameExit()
 
-}//End class
+}//end class

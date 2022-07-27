@@ -1,6 +1,5 @@
 package minermania.grafica;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
@@ -11,9 +10,6 @@ import minermania.eventi.EventoTastiera;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
-import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
-import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
-import minermania.json.ReadJSON;
 
 public class MainGUI extends JFrame {
 

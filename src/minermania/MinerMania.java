@@ -1,18 +1,11 @@
 package minermania;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Inventario;
 import minermania.json.ReadJSON;
-import minermania.json.WriteJSON;
-import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.grafica.MainGUI;
-import javax.swing.Timer;
-import minermania.eventi.EventoTastiera;
 import minermania.eventi.PopUp;
 import minermania.giocatore.*;
 import minermania.grafica.DrawingPanel;
