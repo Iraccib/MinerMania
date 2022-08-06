@@ -9,6 +9,7 @@ import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.grafica.DrawingPanel;
 import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
+import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
@@ -24,6 +25,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     public static final int COSTORIFORNIMENTO = 5;
 
     private Matrice matrice;
+    private MainGUI gui;
     private Giocatore giocatore;
     private Inventario inventario;
     public static final int STEP = 1;
@@ -35,6 +37,8 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Bomba bomba;
 
     PopUp popUp = new PopUp();
+
+    private static boolean isPressed = false;
 
     private Timer timerCarburante = new Timer(5, this);
 
@@ -79,34 +83,29 @@ public class EventoTastiera implements KeyListener, ActionListener {
     }//End method setAttributi()
 
     @Override
-    public void keyPressed(KeyEvent e) {
-    }//End method keyPressed()
-
-    @Override
     public void keyReleased(KeyEvent e) {
-        //Se eseguo tasti diversi da E ed ESC allora ho un interazione con la matrice
-        if ((e.getKeyCode() != KeyEvent.VK_E) && (e.getKeyCode() != KeyEvent.VK_ESCAPE)) {
-            actionMatrixPlayer(e);
-        } else {
-            //Debugging
-            switch (e.getKeyCode()) {
-                case KeyEvent.VK_E:
-                    stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionGasStationShopUpgradeStation()
-                    actionGasStationShopUpgradeStation();
-                    startTimer(timerCarburante);
-                    break;
-                case KeyEvent.VK_ESCAPE:
-                    stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
-                    actionSaveGameExit();
-                    startTimer(timerCarburante);
-                    break;
+
+        if (!gameplay.isRendering()) {
+            //Se eseguo tasti diversi da E ed ESC allora ho un interazione con la matrice
+            if ((e.getKeyCode() != KeyEvent.VK_E) && (e.getKeyCode() != KeyEvent.VK_ESCAPE)) {
+                actionMatrixPlayer(e);
+            } else {
+                //Debugging
+                switch (e.getKeyCode()) {
+                    case KeyEvent.VK_E:
+                        stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
+                        actionGasStationShopUpgradeStation();
+                        startTimer(timerCarburante);
+                        break;
+                    case KeyEvent.VK_ESCAPE:
+                        stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
+                        actionSaveGameExit();
+                        startTimer(timerCarburante);
+                        break;
+                }
             }
         }
-    }//End method keyReleased()
-
-    @Override
-    public void keyTyped(KeyEvent e) {
-    }//End method keyTyped()
+    }//end method keyReleased()
 
     public void startTimer(Timer timer) {
         timer.start();
@@ -143,15 +142,16 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Avvio il Thread per gestire l'esplosione
             new ThreadEsplosione((Bomba) elemento, gameplay).start();
 
-        } else if (matrice.hitElemento(elemento, giocatore, inventario)) {
-            //Sposto la matrice
-            matrice.setXY(matriceX, matriceY);
+        } else if (matrice.hitElemento(elemento, giocatore.getPotenza(), inventario)) {
             //Sposto il giocatore in modo tale che rimane sempre al centro
             giocatore.setXY(elementoColonna, elementoRiga);
+            matrice.setTargetXY(matriceX, matriceY);
         }
+
         gameplay.refreshDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
         gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gameplay.refreshGUI(matrice, giocatore);
+        isPressed = false;
     }//end method actionMatrixPlayer()
 
     private void controlloKeyTastiera(KeyEvent e) {
@@ -210,7 +210,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
             popUp.interazioneShop();
         }
-        
+
         //Controllo interazione con Upgrade Station
         if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
             //popUp.interazioneUpgradeStation(giocatore, inventario, matrice, gui);
@@ -224,5 +224,13 @@ public class EventoTastiera implements KeyListener, ActionListener {
     public void actionSaveGameExit() {
         popUp.interazioneESC();
     }//end method actionSaveGameExit()
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }//End method keyTyped()
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+    }//End method keyPressed()
 
 }//end class

@@ -45,10 +45,11 @@ public class MinerMania {
         }
 
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
-        gui.updateGUI(matrice, giocatore);
 
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
         matrice.setXY((int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        gui.updateGUI(matrice, giocatore);
+
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
         giocatore.setXY(matrice.COLUMNS / 2, -1);
     }

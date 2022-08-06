@@ -190,7 +190,7 @@ public class PopUp {
 
     public void interazioneESC() {
         message = "Vuoi salvare il gioco?";
-                title = "MinerMania";
+        title = "MinerMania";
         int saveGame = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("savedGame.png"), SCELTE, SCELTE[0]);
         //Controllo se l'utente ha scelto di salvare il gioco
         if (saveGame == 0) {//L'utente ha selezionato di voler salvare il gioco

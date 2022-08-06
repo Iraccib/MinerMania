@@ -1,10 +1,5 @@
 package minermania.oggettiPosizionabili;
 
-import java.awt.TexturePaint;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
-import javax.imageio.ImageIO;
 import minermania.oggettiPosizionabili.elementi.*;
 
 public class OggettoPosizionabile {

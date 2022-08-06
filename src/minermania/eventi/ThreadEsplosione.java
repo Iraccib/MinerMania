@@ -9,8 +9,8 @@ import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.grafica.MainGUI;
 import minermania.oggettiPosizionabili.elementi.Bomba;
-import minermania.suoni.AudioPlayer;
 import minermania.suoni.ThreadAudio;
+import java.sql.Timestamp;
 
 public class ThreadEsplosione extends Thread implements ActionListener {
 
@@ -27,6 +27,8 @@ public class ThreadEsplosione extends Thread implements ActionListener {
     public ThreadEsplosione(Bomba bomba, Gameplay gameplay) {
         this.bomba = bomba;
         this.gameplay = gameplay;
+        String timestamp = new Timestamp(System.currentTimeMillis()).toString();
+        this.setName("Thread Esplosione " + timestamp);
         setAttributi();
     }//end constructor
 
@@ -45,9 +47,14 @@ public class ThreadEsplosione extends Thread implements ActionListener {
         matrice.esplosione(bomba, inventario);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
         new ThreadAudio(Bomba.AUDIOESPLOSIONEPATHNAME, MILLISEXPLOSION).start();
-        //new AudioPlayer(Bomba.AUDIOESPLOSIONEPATHNAME);
         gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
-        gameplay.refreshGUI(matrice, giocatore);
+
+        //Verifico se qualche Thread sta renderizzando
+        if (!MainGUI.isRendering()) {
+            //Nessuno sta renderizzando
+            gameplay.refreshGUI(matrice, giocatore);
+        }
+
         timerEsplosione.stop();
         //Imposto lo spegnimento della bomba
         bomba.setStatusBomba(false);

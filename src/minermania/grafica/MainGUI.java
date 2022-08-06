@@ -22,7 +22,7 @@ public class MainGUI extends JFrame {
     public MainGUI(Matrice matrice, Giocatore giocatore, Inventario inventario) {
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(false);
+        //setResizable(false);
 
         Container contPane = getContentPane();
         contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
@@ -42,10 +42,14 @@ public class MainGUI extends JFrame {
     }// end constructor
 
     //Metodo per aggiornare la GUI
-    public void updateGUI(Matrice matrice, Giocatore giocatore) {
+    public void updateGUI(Matrice matrice,Giocatore giocatore) {
         drawingPanel.setMatrice(matrice);
         drawingPanel.setGiocatore(giocatore);
-        drawingPanel.repaint();
+    }
+    
+    //Metodo per sincronizzare il rendering tra i diversi Thread
+    public static boolean isRendering(){
+        return DrawingPanel.isRendering();
     }
 
     public void updateTopPanelCarburante(int carburante, int carburanteMax) {

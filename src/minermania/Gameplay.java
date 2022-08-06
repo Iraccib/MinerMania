@@ -89,5 +89,10 @@ public class Gameplay {
         //Aggiorno la GUI
         refreshGUI(matrice, giocatore);
     }
+    
+    //Metodo per sincronizzare il rendering tra i diversi Thread
+    public boolean isRendering(){
+        return MainGUI.isRendering();
+    }
 
 }

@@ -1,6 +1,5 @@
 package minermania.gestioneMatrice;
 
-import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.oggettiPosizionabili.elementi.*;
@@ -25,6 +24,9 @@ public class Matrice {
 
     private int x;
     private int y;
+
+    private int targetX;
+    private int targetY;
 
     public Matrice() {
         matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
@@ -142,7 +144,7 @@ public class Matrice {
 
     //Il metodo colpisce a livello logico il blocco
     //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
-    public boolean hitElemento(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
+    public boolean hitElemento(OggettoPosizionabile elemento, int potenzaGiocatore, Inventario inventario) {
 
         //Controllo se sto colpendo un blocco vuoto/bomba già accesa
         if (elemento.getDurezza() == 0) {
@@ -150,7 +152,7 @@ public class Matrice {
         }
 
         //Calcolo la durezza residua dell'elemento
-        if (elemento.detractDurezza(giocatore.getPotenza()) == 0) {
+        if (elemento.detractDurezza(potenzaGiocatore) == 0) {
             //Aggiungo l'elemento scavato nell'inventario
             switch (elemento.getID()) {
                 case Pietra.ID:
@@ -169,7 +171,7 @@ public class Matrice {
         }
 
         return false;
-    }//End method hitElemento
+    }//end method hitElemento()
 
     //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
@@ -183,7 +185,7 @@ public class Matrice {
 
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
         return new OggettoPosizionabile(row, column, 0, -1, "");
-    }
+    }//end method getOggettoPosizionabile()
 
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili() {
         return matriceOggettiPosizionabili;
@@ -192,6 +194,13 @@ public class Matrice {
     public void setXY(int x, int y) {
         this.x = x;
         this.y = y;
+        this.targetX = x;
+        this.targetY = y;
+    }
+
+    public void setTargetXY(int targetX, int targetY) {
+        this.targetX = targetX;
+        this.targetY = targetY;
     }
 
     public int getX() {
@@ -200,6 +209,14 @@ public class Matrice {
 
     public int getY() {
         return y;
+    }
+
+    public int getTargetX() {
+        return targetX;
+    }
+
+    public int getTargetY() {
+        return targetY;
     }
 
 }//end class

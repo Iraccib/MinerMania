@@ -53,7 +53,7 @@ public class Upgrade {
     public int getIDCarburante() {
         for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length; i++) {
             if (getUpgradeCarburante() == UPGRADEPOTENZACARBURANTE[i] * 1000) {
-                return i-1;
+                return i - 1;
             }
         }
         return 0;
@@ -62,21 +62,21 @@ public class Upgrade {
     public int getIDPotenza() {
         for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length; i++) {
             if (getUpgradePotenza() == UPGRADEPOTENZACARBURANTE[i]) {
-                return i-1;
+                return i - 1;
             }
         }
         return 0;
     }
-    
+
     //Controllo se la texture richiesta è sbloccata
-    public boolean checkTexture(int id){
-        if(giocatore.getTexture(id) == 1){
+    public boolean checkTexture(int id) {
+        if (giocatore.getTexture(id) == 1) {
             return true;
         }
         return false;
     }
-    
-    public boolean shopTexture(){
+
+    public boolean shopTexture() {
         return inventario.detractMonete(COSTOTEXTURE);
     }
 
