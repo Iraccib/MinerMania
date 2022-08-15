@@ -67,11 +67,15 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private int stepX;
     private int stepY;
 
-    private Timer timerAnimazioni = new Timer(15, this);
+    private Timer timerAnimazioni = new Timer(1, this);
 
-    private static final int STEP = TEXTUREHEIGHTWIDHT / 4;
-    
+    private static final int TOTALCICLECOUNT = 48;
+
+    private static final int STEP = TEXTUREHEIGHTWIDHT / TOTALCICLECOUNT;
+
     private int cicleCount;
+
+    private static boolean rendering = false;
 
     public DrawingPanel() {
         setTexturePack(1);
@@ -85,23 +89,32 @@ public class DrawingPanel extends JPanel implements ActionListener {
         if (e.getSource() == this.timerAnimazioni) {
             //Timer animazioni
 
-            if (cicleCount == 0) {
+            if (cicleCount == TOTALCICLECOUNT) {
 
                 //L'animazione della matrice è completa, stoppo il timer
                 matrice.setXY(targetMatriceX, targetMatriceY);
+                rendering = false;
                 timerAnimazioni.stop();
+
+                System.out.println("\nStop\n");
             } else {
-                cicleCount --;
+                System.out.println(cicleCount);
+                cicleCount++;
                 repaint();
             }
         }
 
+    }//end actionPerformed()
+
+    //Metodo per sincronizzare il rendering tra i diversi Thread
+    public static boolean isRendering() {
+        return rendering;
     }
 
-    public void setMatrice(Matrice matrice, int targetMatriceX, int targetMatriceY) {
+    public void setMatrice(Matrice matrice) {
         this.matrice = matrice;
-        this.targetMatriceX = targetMatriceX;
-        this.targetMatriceY = targetMatriceY;
+        this.targetMatriceX = matrice.getTargetX();
+        this.targetMatriceY = matrice.getTargetY();
 
         this.matriceX = matrice.getX();
         this.matriceY = matrice.getY();
@@ -115,7 +128,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         }
 
         if (matriceY < targetMatriceY) {
-            stepY = STEP;
+            stepY = +STEP;
         } else if (matriceY > targetMatriceY) {
             stepY = -STEP;
         } else {
@@ -123,8 +136,12 @@ public class DrawingPanel extends JPanel implements ActionListener {
         }
 
         if (!(stepX == 0) || !(stepY == 0)) {
-            cicleCount = 4;
+            cicleCount = 0;
+            rendering = true;
             timerAnimazioni.start();
+        } else {
+            System.out.println(this.matriceX + ", " + this.matriceY);
+            repaint();
         }
     }
 
@@ -132,7 +149,6 @@ public class DrawingPanel extends JPanel implements ActionListener {
         this.giocatore = giocatore;
     }
 
-    @Override
     public void paint(Graphics g) {
         super.paint(g);
 
@@ -149,15 +165,19 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private void renderMatrice(Graphics2D g) {
 
         //Indice i (righe/asseY), scorre solo le righe che entrano nel DrawingPanel
-        for (int i = matriceY-(stepY/TEXTUREHEIGHTWIDHT); i < matriceY + HEIGHT / TEXTUREHEIGHTWIDHT; i++) {
+        int iStart = matriceY - 1;
+        int iStop = (matriceY + HEIGHT / TEXTUREHEIGHTWIDHT) + 1;
+        for (int i = iStart; i < iStop; i++) {
 
             //Indice j (colonne/asseX), scorre solo le colonne che entrano nel DrawingPanel
-            for (int j = matriceX-(stepX/TEXTUREHEIGHTWIDHT); j < matriceX + WIDTH / TEXTUREHEIGHTWIDHT; j++) {
+            int jStart = matriceX - 1;
+            int jStop = (matriceX + WIDTH / TEXTUREHEIGHTWIDHT) + 1;
+            for (int j = jStart; j < jStop; j++) {
 
                 int id = matrice.getOggettoPosizionabile(i, j).getID();
 
-                int x = ((j - matriceX) * TEXTUREHEIGHTWIDHT) + (stepX * cicleCount);
-                int y = (i - matriceY) * TEXTUREHEIGHTWIDHT;
+                int pixelX = ((j - matriceX) * TEXTUREHEIGHTWIDHT) - (stepX * cicleCount);
+                int pixelY = ((i - matriceY) * TEXTUREHEIGHTWIDHT) - (stepY * cicleCount);
 
                 Image texture = textureVuoto;
 
@@ -181,33 +201,29 @@ public class DrawingPanel extends JPanel implements ActionListener {
                         texture = textureNeve;
                         break;
                 }
-                g.drawImage(texture, x, y, null);
+                g.drawImage(texture, pixelX, pixelY, null);
 
             }
         }
 
-    }//end renderMatrice
+    }//end renderMatrice()
 
     private void renderGiocatore(Graphics2D g) {
-        int matriceX = matrice.getX();
-        int matriceY = matrice.getY();
-        int x = (giocatore.getX() - matriceX) * TEXTUREHEIGHTWIDHT;
-        int y = (giocatore.getY() - matriceY) * TEXTUREHEIGHTWIDHT;
-        g.drawImage(updateImage(), x, y, null);
-    }//End method renderGiocatore()
+        int pixelX = (giocatore.getX() - targetMatriceX) * TEXTUREHEIGHTWIDHT;
+        int pixelY = (giocatore.getY() - targetMatriceY) * TEXTUREHEIGHTWIDHT;
+        g.drawImage(updateImage(), pixelX, pixelY, null);
+    }//end method renderGiocatore()
 
     //Metodo per aggiornare l'immagine del giocatore
     private Image updateImage() {
         try {
             giocatore_texturePath = Giocatore.TEXTUREPATH + giocatore.getTextureSelected() + Giocatore.STATUSGIOCATORE[Giocatore.getDirectionGiocatore()];
             textureGiocatore = resizeImage(ImageIO.read(new File(giocatore_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-
         } catch (IOException ex) {
-            Logger.getLogger(DrawingPanel.class
-                    .getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
         }
         return textureGiocatore;
-    }//End method updateImage()
+    }//end method updateImage()
 
     //To do
     private void renderEsplosione(Graphics2D g) {
@@ -257,34 +273,44 @@ public class DrawingPanel extends JPanel implements ActionListener {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 0) {
 
-            int pixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
-            int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
+            int matricePixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT - (stepX * cicleCount); //Calcolo la posizione della matrice in pixel
+            int matricePixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount); //Calcolo la posizione della matrice in pixel
 
             g2d.setColor(color);
 
             //Cielo
-            g2d.fillRect(0, -((HEIGHT / 2) - pixelY), WIDTH, HEIGHT / 2);
+            int pixelX = 0;
+            int pixelY = -((HEIGHT / 2) - matricePixelY);
+            g2d.fillRect(0, pixelY, WIDTH, HEIGHT / 2);
 
             //Sole
-            int x = (WIDTH / 2 + pixelX / 10) - 100;
-            int y = -(((HEIGHT / 2) - pixelY)) / 4;
+            pixelX = (WIDTH / 2 + matricePixelX / 10) - 100;
+            pixelY = -(((HEIGHT / 2) - matricePixelY)) / 4;
 
-            g2d.drawImage(textureSfondo, x, y, null);
+            g2d.drawImage(textureSfondo, pixelX, pixelY, null);
         }
     }//end method renderBackground()
 
     private void renderStructure(Graphics2D g2d) {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 0) {
-            int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT; //Calcolo la posizione della matrice in pixel
+            
             int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXUpgradeStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
-            g2d.drawImage(textureGasStation, (originalXStation - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
-            g2d.drawImage(textureShop, (originalXShop - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
-            g2d.drawImage(textureUpgradeStation, (originalXUpgradeStation - matrice.getX()) * TEXTUREHEIGHTWIDHT, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
+            
+            int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount);
+            
+            int pixelX = (originalXStation - matrice.getX()) * TEXTUREHEIGHTWIDHT - (stepX * cicleCount);
+            g2d.drawImage(textureGasStation, pixelX, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
+            
+            pixelX = (originalXShop - matrice.getX()) * TEXTUREHEIGHTWIDHT - (stepX * cicleCount);
+            g2d.drawImage(textureShop, pixelX, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
+            
+            pixelX = (originalXUpgradeStation - matrice.getX()) * TEXTUREHEIGHTWIDHT - (stepX * cicleCount);
+            g2d.drawImage(textureUpgradeStation, pixelX, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
         }
-    }//End method renderStructure()
+    }//end method renderStructure()
 
     private void setStructure() {
         String shopPath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "shop.png";

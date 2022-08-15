@@ -1,18 +1,11 @@
 package minermania;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.io.IOException;
-import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import minermania.gestioneMatrice.Matrice;
 import minermania.giocatore.Inventario;
 import minermania.json.ReadJSON;
-import minermania.json.WriteJSON;
-import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.grafica.MainGUI;
-import javax.swing.Timer;
-import minermania.eventi.EventoTastiera;
 import minermania.eventi.PopUp;
 import minermania.giocatore.*;
 import minermania.grafica.DrawingPanel;
@@ -52,11 +45,11 @@ public class MinerMania {
         }
 
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
-        
+
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
         matrice.setXY((int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        gui.updateGUI(matrice, matrice.getX(), matrice.getY(), giocatore);
-        
+        gui.updateGUI(matrice, giocatore);
+
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
         giocatore.setXY(matrice.COLUMNS / 2, -1);
     }

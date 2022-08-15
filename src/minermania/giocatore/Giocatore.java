@@ -1,7 +1,5 @@
 package minermania.giocatore;
 
-import static minermania.eventi.PopUp.CHOICESTEXTURE;
-
 public class Giocatore {
 
     //Attributi:

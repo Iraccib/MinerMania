@@ -5,6 +5,8 @@ import java.awt.event.ActionListener;
 import javax.swing.Timer;
 import minermania.oggettiPosizionabili.elementi.Bomba;
 
+import java.sql.Timestamp;
+
 public class ThreadAudio extends Thread implements ActionListener {
 
     private String audioPathName;
@@ -13,6 +15,8 @@ public class ThreadAudio extends Thread implements ActionListener {
     private Timer timerSuoni;
 
     public ThreadAudio(String audioPathName, int durataSuono) {
+        String timestamp = new Timestamp(System.currentTimeMillis()).toString();
+        this.setName("Thread Audio " + timestamp);
         this.audioPathName = audioPathName;
         timerSuoni = new Timer(durataSuono, this);
     }

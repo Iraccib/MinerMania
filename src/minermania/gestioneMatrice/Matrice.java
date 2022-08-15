@@ -25,6 +25,9 @@ public class Matrice {
     private int x;
     private int y;
 
+    private int targetX;
+    private int targetY;
+
     public Matrice() {
         matriceOggettiPosizionabili = new OggettoPosizionabile[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDFarray();
@@ -168,7 +171,7 @@ public class Matrice {
         }
 
         return false;
-    }//End method hitElemento
+    }//end method hitElemento()
 
     //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
@@ -182,7 +185,7 @@ public class Matrice {
 
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
         return new OggettoPosizionabile(row, column, 0, -1, "");
-    }
+    }//end method getOggettoPosizionabile()
 
     public OggettoPosizionabile[][] getMatriceOggettiPosizionabili() {
         return matriceOggettiPosizionabili;
@@ -191,6 +194,13 @@ public class Matrice {
     public void setXY(int x, int y) {
         this.x = x;
         this.y = y;
+        this.targetX = x;
+        this.targetY = y;
+    }
+
+    public void setTargetXY(int targetX, int targetY) {
+        this.targetX = targetX;
+        this.targetY = targetY;
     }
 
     public int getX() {
@@ -199,6 +209,14 @@ public class Matrice {
 
     public int getY() {
         return y;
+    }
+
+    public int getTargetX() {
+        return targetX;
+    }
+
+    public int getTargetY() {
+        return targetY;
     }
 
 }//end class
