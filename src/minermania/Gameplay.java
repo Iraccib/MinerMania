@@ -69,6 +69,7 @@ public class Gameplay {
     
     public void refreshTexturePack(int id){
         gui.setTexturePack(id);
+        giocatore.setTextureSelected(id);
     }
 
     //Metodo per resettare il gioco (solo) quando si finisce il carburante

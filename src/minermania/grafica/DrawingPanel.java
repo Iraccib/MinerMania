@@ -237,7 +237,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
         String oro_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/oro.png";
         String pietra_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/pietra.png";
         String terra_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/terra.png";
-
+        giocatore_texturePath = Giocatore.TEXTUREPATH + texturePackID + Giocatore.STATUSGIOCATORE[Giocatore.getDirectionGiocatore()];
+        
         try { //Gestione delle texture
             textureTerra = resizeImage(ImageIO.read(new File(terra_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             texturePietra = resizeImage(ImageIO.read(new File(pietra_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
@@ -245,6 +246,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             textureDiamante = resizeImage(ImageIO.read(new File(diamante_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             textureBomba = resizeImage(ImageIO.read(new File(bomba_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             textureNeve = resizeImage(ImageIO.read(new File(neve_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            textureGiocatore = resizeImage(ImageIO.read(new File(giocatore_texturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
         }
     }//end method setTexturePack()
