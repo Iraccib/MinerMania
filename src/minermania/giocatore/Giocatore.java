@@ -9,6 +9,7 @@ public class Giocatore {
     private int carburanteMax;
     private static int statusGiocatore;
     private int textureSelected = 1;
+    private static int oldStatusGiocatore = 0;
 
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
     private int potenza;
@@ -65,6 +66,14 @@ public class Giocatore {
 
     public static int getDirectionGiocatore() {
         return statusGiocatore;
+    }
+    
+    public void setOldDirectionGiocatore(int status) {
+        oldStatusGiocatore = status;
+    }
+
+    public static int getOldDirectionGiocatore() {
+        return oldStatusGiocatore;
     }
 
     public void setTextureSelected(int number) {
