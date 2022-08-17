@@ -21,8 +21,9 @@ import minermania.suoni.ThreadAudio;
 
 public class EventoTastiera implements KeyListener, ActionListener {
 
-    public static final int MILLISHIT = 1000;
+    public static final int MILLIS_HIT_AUDIO = 1000;
     public static final int COSTORIFORNIMENTO = 5;
+    public static final int MILLIS_HIT_DELAY = 150;
 
     private Matrice matrice;
     private MainGUI gui;
@@ -35,12 +36,15 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private int matriceY;
     private OggettoPosizionabile elemento;
     private Bomba bomba;
+    private int interationTimerHit = 2;
+    private boolean ableToHit = true;
 
     PopUp popUp = new PopUp();
 
     private static boolean isPressed = false;
 
     private Timer timerCarburante = new Timer(5, this);
+    private Timer timerHitElemento = new Timer(MILLIS_HIT_DELAY, this);
 
     private Gameplay gameplay;
 
@@ -65,6 +69,17 @@ public class EventoTastiera implements KeyListener, ActionListener {
                 }
             }
         }
+        
+        //Utilità: sincronizza le hit ai blocchi con il clock del timer
+        //Dopo due cicli di clock il timer viene spento.
+        if (e.getSource() == this.timerHitElemento) {
+            if (interationTimerHit-- == 0) {
+                interationTimerHit = 2;
+                ableToHit = true;
+                stopTimer(timerHitElemento);
+            }
+        }
+
         giocatore.detractCarburante(1);
         gameplay.refreshCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
     }//end actionPerformed()
@@ -114,6 +129,15 @@ public class EventoTastiera implements KeyListener, ActionListener {
     public void stopTimer(Timer timer) {
         timer.stop();
     }
+    
+    //Si occupa di avviare l'audio del blocco (NON vuoto) toccato
+    private void audioStart() {
+        //Controllo se NON è un elemento vuoto e se ha durezza >0
+        if ((elemento.getID() > Vuoto.ID && elemento.getDurezza() > 0)) {
+            //Produco il suono dell'elelemento toccato
+            new ThreadAudio(elemento.getAudioPathName(), MILLIS_HIT_AUDIO).start();
+        }
+    }
 
     private void actionMatrixPlayer(KeyEvent e) {
 
@@ -127,14 +151,9 @@ public class EventoTastiera implements KeyListener, ActionListener {
         //Ricavo l'elemento che sto colpendo
         elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
 
-        //Controllo se NON è un elemento vuoto e se ha durezza >0
-        if (elemento.getID() > Vuoto.ID && elemento.getDurezza() > 0) {
-            //Produco il suono dell'elelemento toccato
-            new ThreadAudio(elemento.getAudioPathName(), MILLISHIT).start();
-        }
-
         //Controllo se è una bomba e se è spenta (!accesa = true)
         if (elemento.getID() == Bomba.ID && !((Bomba) elemento).getStatusBomba()) {
+            audioStart();
             //Imposto la durezza della bomba uguale a 0, così "non" la posso più colpire    
             elemento.setDurezza(0);
             //Imposto la bomba come accesa
@@ -142,12 +161,19 @@ public class EventoTastiera implements KeyListener, ActionListener {
             //Avvio il Thread per gestire l'esplosione
             new ThreadEsplosione((Bomba) elemento, gameplay).start();
 
-        } else if (matrice.hitElemento(elemento, giocatore.getPotenza(), inventario)) {
-            //Sposto il giocatore in modo tale che rimane sempre al centro
-            giocatore.setXY(elementoColonna, elementoRiga);
-            matrice.setTargetXY(matriceX, matriceY);
+        } else if (ableToHit) {
+            ableToHit = false;
+            audioStart();
+            startTimer(timerHitElemento);
+            if (matrice.hitElemento(elemento, giocatore.getPotenza(), inventario)) {
+                //Sposto il giocatore in modo tale che rimane sempre al centro
+                giocatore.setXY(elementoColonna, elementoRiga);
+                matrice.setTargetXY(matriceX, matriceY);
+                stopTimer(timerHitElemento);
+                ableToHit = true;
+            }
         }
-
+        
         gameplay.refreshDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
         gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
         gameplay.refreshGUI(matrice, giocatore);
