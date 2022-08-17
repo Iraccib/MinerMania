@@ -85,8 +85,8 @@ public class Gameplay {
         matrice.createMatrix();
 
         //Centratura
-        matrice.setXY((int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        giocatore.setXY(matrice.COLUMNS / 2, -1);
+        matrice.setXY((int) (Matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        giocatore.setXY(Matrice.COLUMNS / 2, -1);
         //Aggiorno la GUI
         refreshGUI(matrice, giocatore);
     }

@@ -70,10 +70,7 @@ public class Upgrade {
 
     //Controllo se la texture richiesta è sbloccata
     public boolean checkTexture(int id) {
-        if (giocatore.getTexture(id) == 1) {
-            return true;
-        }
-        return false;
+        return giocatore.getTexture(id) == 1;
     }
 
     public boolean shopTexture() {

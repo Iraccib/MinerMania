@@ -144,6 +144,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         this.giocatore = giocatore;
     }
 
+    @Override
     public void paint(Graphics g) {
         super.paint(g);
 
@@ -224,10 +225,6 @@ public class DrawingPanel extends JPanel implements ActionListener {
         return textureGiocatore;
     }//end method updateImage()
 
-    //To do
-    private void renderEsplosione(Graphics2D g) {
-    }
-
     public void setTexturePack(int texturePackID) {
 
         String bomba_texturePath = TEXTUREFOLDERPATH + ELEMENTIFOLDERPATH + texturePackID + "/bomba.png";
@@ -296,9 +293,9 @@ public class DrawingPanel extends JPanel implements ActionListener {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 1) {
             
-            int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
-            int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
-            int originalXUpgradeStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXShop = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXUpgradeStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
             int pixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount);
 

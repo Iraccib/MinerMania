@@ -43,6 +43,7 @@ public class ThreadEsplosione extends Thread implements ActionListener {
         timerEsplosione.start();
     }
 
+    @Override
     public void actionPerformed(ActionEvent e) {
         matrice.esplosione(bomba, inventario);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
