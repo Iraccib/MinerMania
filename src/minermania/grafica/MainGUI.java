@@ -22,7 +22,7 @@ public class MainGUI extends JFrame {
     public MainGUI(Matrice matrice, Giocatore giocatore, Inventario inventario) {
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        //setResizable(false);
+        setResizable(false);
 
         Container contPane = getContentPane();
         contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
