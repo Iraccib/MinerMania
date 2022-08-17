@@ -96,9 +96,9 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 rendering = false;
                 timerAnimazioni.stop();
                 
-                System.out.println("\nStop\n");
+                //System.out.println("\nStop\n");
             } else {
-                System.out.println(cicleCount);
+                //System.out.println(cicleCount);
                 cicleCount++;
                 repaint();
             }
@@ -140,7 +140,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             rendering = true;
             timerAnimazioni.start();
         } else {
-            System.out.println(this.matriceX + ", " + this.matriceY);
+            //System.out.println(this.matriceX + ", " + this.matriceY);
             repaint();
         }
     }
