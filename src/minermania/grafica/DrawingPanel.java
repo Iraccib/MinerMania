@@ -277,7 +277,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private void renderSfondo(Graphics2D g2d) {
 
         //Controllo se la matrice non ricopre tutta la schermata
-        if (matrice.getY() < 0) {
+        if (matrice.getY() < 1) {
             
             int matricePixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT - (stepX * cicleCount); //Calcolo la posizione della matrice in pixel
             int matricePixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount); //Calcolo la posizione della matrice in pixel
@@ -299,7 +299,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
     private void renderStructure(Graphics2D g2d) {
         //Controllo se la matrice non ricopre tutta la schermata
-        if (matrice.getY() < 0) {
+        if (matrice.getY() < 1) {
             
             int originalXStation = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXShop = ((matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
