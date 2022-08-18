@@ -18,7 +18,7 @@ public class TopPanel extends JPanel {
     private JLabel pietre = new JLabel(PIETRE + "0");
     private JLabel monete = new JLabel(MONETE + "0");
     private JLabel diamanti = new JLabel(DIAMANTI + "0");
-
+    
     public TopPanel() {
         add(durezza);
         add(carburante);
