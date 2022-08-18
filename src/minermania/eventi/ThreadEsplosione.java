@@ -45,7 +45,7 @@ public class ThreadEsplosione extends Thread implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        matrice.esplosione(bomba, inventario);
+        matrice.esplosione(bomba, inventario, giocatore);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
         new ThreadAudio(Bomba.AUDIOESPLOSIONEPATHNAME, MILLISEXPLOSION).start();
         gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());

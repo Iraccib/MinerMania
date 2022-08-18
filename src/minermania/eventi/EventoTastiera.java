@@ -145,7 +145,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         elementoColonna = giocatore.getX(); //Numero della colonna dell'elemento sulla matrice
         matriceX = matrice.getX();
         matriceY = matrice.getY();
-
+        
         controlloKeyTastiera(e);
 
         //Ricavo l'elemento che sto colpendo
