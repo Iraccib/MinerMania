@@ -288,7 +288,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         }
     }//end method setSfondo()
 
-    private BufferedImage resizeImage(BufferedImage originalImage, int width, int height) throws IOException {
+    public static BufferedImage resizeImage(BufferedImage originalImage, int width, int height) throws IOException {
 
         BufferedImage resizedImage = new BufferedImage(width, height, BufferedImage.TRANSLUCENT);
         Graphics2D graphics2D = resizedImage.createGraphics();

@@ -1,8 +1,10 @@
 package minermania.grafica;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Container;
 import java.awt.Dimension;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import minermania.Gameplay;
@@ -16,6 +18,7 @@ public class MainGUI extends JFrame {
     //Contiene la tela in cui andrà disegnata la matrice
     private DrawingPanel drawingPanel = new DrawingPanel();
     private TopPanel topPanel = new TopPanel();
+    private Homepage homepage = new Homepage();
     EventoTastiera tastiera;
 
     //Costruttore inizializza la GUI
@@ -29,9 +32,13 @@ public class MainGUI extends JFrame {
 
         drawingPanel.setBackground(Color.DARK_GRAY); //In background ci mettiamo l'immagine dello sfondo?
         drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        
+        homepage.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
 
-        contPane.add(topPanel);
-        contPane.add(drawingPanel);
+        //contPane.add(topPanel);
+        //contPane.add(drawingPanel);
+        
+        contPane.add(homepage, BorderLayout.CENTER);
 
         Gameplay gameplay = new Gameplay(matrice, giocatore, inventario, this);
         addKeyListener(new EventoTastiera(gameplay));
