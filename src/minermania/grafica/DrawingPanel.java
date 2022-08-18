@@ -56,7 +56,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
     private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
 
-    private Color color = new Color(1, 170, 255);
+    private Color coloreCielo;
+    
+    private Color cieloGiorno = new Color(1, 170, 255);
+    
+    private Color cieloNotte = new Color(0, 51, 102);
 
     private int matriceX;
     private int matriceY;
@@ -68,6 +72,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private int stepY;
 
     private Timer timerAnimazioni = new Timer(1, this);
+    private Timer timerNotteGiorno = new Timer(1000, this);
 
     private static final int TOTALCICLECOUNT = 48;
 
@@ -76,18 +81,23 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private int cicleCount;
 
     private static boolean rendering = false;
+    
+    private boolean isGiorno = true;
 
     public DrawingPanel() {
         setTexturePack(1);
         setSfondo(4);
         setStructure();
+        setGiorno(true);
+        timerNotteGiorno.start();
     }//end constructor
 
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        //Timer animazioni
         if (e.getSource() == this.timerAnimazioni) {
+            
+            //Timer animazioni
             if (cicleCount == TOTALCICLECOUNT) {
                 //L'animazione della matrice è completa, stoppo il timer
                 matrice.setXY(targetMatriceX, targetMatriceY);
@@ -97,9 +107,31 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 cicleCount++;
                 repaint();
             }
+        }else if (e.getSource() == this.timerNotteGiorno){
+            //Timer gestione Notte e Giorno
+            if (isGiorno) {
+                isGiorno = false;
+                setGiorno(isGiorno);
+            }else{
+                isGiorno = true;
+                setGiorno(isGiorno);
+            }
         }
 
     }//end actionPerformed()
+    
+    public void setGiorno(boolean isGiorno){
+        
+            if (isGiorno) {
+                coloreCielo = cieloGiorno;
+                //Sole
+                setSfondo(4);
+            }else{
+                coloreCielo = cieloNotte;
+                //Luna
+                setSfondo(5);
+            }
+    }
 
     //Metodo per sincronizzare il rendering tra i diversi Thread
     public static boolean isRendering() {
@@ -274,7 +306,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             int matricePixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT - (stepX * cicleCount); //Calcolo la posizione della matrice in pixel
             int matricePixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount); //Calcolo la posizione della matrice in pixel
 
-            g2d.setColor(color);
+            g2d.setColor(coloreCielo);
 
             //Cielo
             int pixelX = 0;

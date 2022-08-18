@@ -26,24 +26,6 @@ public class MinerMania {
         Giocatore giocatore = readJSON.getGiocatore();
         Inventario inventario = readJSON.getInventario();
 
-        //---------------------------------------------------------------------------------
-        // TODO 
-        // Menù iniziale di benvenuto 
-        //---------------------------------------------------------------------------------
-        PopUp popUp = new PopUp();
-        int startGame = popUp.showPopUp("Vuoi caricare un salvataggio?", "MinerMania", JOptionPane.YES_NO_OPTION, //YES = 0; NO = 1
-                popUp.setIconPopUp("giocatoreStart.png"), null, null);
-
-        if (startGame == 0) {//Il giocatore sceglie di caricare il salvataggio
-            if (!readJSON.readFile()) {
-                popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
-            } else {
-                matrice = readJSON.getMatrice();
-                giocatore = readJSON.getGiocatore();
-                inventario = readJSON.getInventario();
-            }
-        }
-
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
 
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)

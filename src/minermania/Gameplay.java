@@ -95,5 +95,9 @@ public class Gameplay {
     public boolean isRendering(){
         return MainGUI.isRendering();
     }
+    
+    public void setVisible(){
+        gui.setVisibleGame();
+    }
 
 }

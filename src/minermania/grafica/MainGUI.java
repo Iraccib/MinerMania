@@ -2,6 +2,7 @@ package minermania.grafica;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
 import javax.swing.Box;
@@ -18,8 +19,10 @@ public class MainGUI extends JFrame {
     //Contiene la tela in cui andrà disegnata la matrice
     private DrawingPanel drawingPanel = new DrawingPanel();
     private TopPanel topPanel = new TopPanel();
-    private Homepage homepage = new Homepage();
+    private Homepage homepage;
     EventoTastiera tastiera;
+    private Container contPane;
+    private Gameplay gameplay;
 
     //Costruttore inizializza la GUI
     public MainGUI(Matrice matrice, Giocatore giocatore, Inventario inventario) {
@@ -27,22 +30,16 @@ public class MainGUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
 
-        Container contPane = getContentPane();
+        contPane = getContentPane();
         contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
 
-        drawingPanel.setBackground(Color.DARK_GRAY); //In background ci mettiamo l'immagine dello sfondo?
-        drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        gameplay = new Gameplay(matrice, giocatore, inventario, this);
         
+        homepage = new Homepage(gameplay);
         homepage.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
-
-        //contPane.add(topPanel);
-        //contPane.add(drawingPanel);
         
-        contPane.add(homepage, BorderLayout.CENTER);
-
-        Gameplay gameplay = new Gameplay(matrice, giocatore, inventario, this);
-        addKeyListener(new EventoTastiera(gameplay));
-
+        contPane.add(homepage);
+        
         pack();
 
         setVisible(true);
@@ -73,6 +70,19 @@ public class MainGUI extends JFrame {
 
     public void setTexturePack(int id) {
         drawingPanel.setTexturePack(id);
+    }
+    
+    public void setVisibleGame(){
+        
+        contPane.remove(homepage);
+        
+        drawingPanel.setBackground(Color.DARK_GRAY);
+        drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        
+        contPane.add(topPanel);
+        contPane.add(drawingPanel);
+        
+        addKeyListener(new EventoTastiera(gameplay));
     }
 
 }//end class
