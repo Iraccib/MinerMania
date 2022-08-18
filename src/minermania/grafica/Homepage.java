@@ -45,35 +45,10 @@ public class Homepage extends JPanel {
     
     JPanel jpanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
     
-
     public Homepage() {
-        repaint();
-    }
-
-    @Override
-    public void paint(Graphics g) {
-        super.paint(g);
-        Graphics2D g2d = (Graphics2D) g;
-        setSfondo(4);
-        renderSfondo(g2d);
-    }//end paint()
-
-    public void setSfondo(int sfondoID) {
-
-        String sfondo_texturePath = "./src/minermania/grafica/texture/sfondo/sfondo" + 1 + ".png";
-        try { //Gestione delle texture
-            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 1060, 960);
-        } catch (IOException e) {
-        }
-    }//end method setSfondo()
-
-    private void renderSfondo(Graphics2D g2d) {
-        g2d.drawImage(textureSfondo, 0, 0, null);
-        renderButton();
-    }
-
-    private void renderButton() {
-
+        
+        setSfondo(1);
+        
         newGame.setOpaque(false);
         newGame.setContentAreaFilled(false);
         newGame.setBorderPainted(false);
@@ -85,15 +60,29 @@ public class Homepage extends JPanel {
         impostazioni.setOpaque(false);
         impostazioni.setContentAreaFilled(false);
         impostazioni.setBorderPainted(false);
-        
 
         jpanelButton.add(newGame);
-
         jpanelButton.add(resumeGame);
         jpanelButton.add(impostazioni);
-
+        
         jpanel.add(jpanelButton, BorderLayout.CENTER);
         add(jpanel);
     }
+    
+    @Override
+    protected void paintComponent(Graphics g) {
+
+      super.paintComponent(g);
+          g.drawImage(textureSfondo, 0, 0, null);
+  }
+
+    public void setSfondo(int sfondoID) {
+
+        String sfondo_texturePath = "./src/minermania/grafica/texture/sfondo/sfondo" + 1 + ".png";
+        try { //Gestione delle texture
+            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 1060, 960);
+        } catch (IOException e) {
+        }
+    }//end method setSfondo()
 
 }
