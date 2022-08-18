@@ -1,5 +1,6 @@
 package minermania.gestioneMatrice;
 
+import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
 import minermania.oggettiPosizionabili.elementi.*;
@@ -103,8 +104,7 @@ public class Matrice {
     } //end method createMatrix()
 
     //Metodo per gestire le esplosioni.
-    //Da sistemare (Non considera il caso in cui si hanno 2 o più bombe vicine)
-    public void esplosione(OggettoPosizionabile elemento, Inventario inventario) {
+    public void esplosione(OggettoPosizionabile elemento, Inventario inventario, Giocatore giocatore) {
         int row = elemento.getRow();
         int column = elemento.getColumn();
 
@@ -116,11 +116,18 @@ public class Matrice {
                 OggettoPosizionabile temp = getOggettoPosizionabile(i, j);
                 int tempID = temp.getID();
 
+                //Controllo se il giocatore è dentro il raggio d'azione della bomba
+                if (i == giocatore.getY() && j == giocatore.getX()) {
+                    //Muore il giocatore (finisce il carburante)
+                    giocatore.detractCarburante(giocatore.getCarburante());
+                }
+
                 //Controllo se l'elemento ha un'ID valido
                 if (tempID > 0) {
+                    //Controllo la presenza di ulteriori bombe (escludendo quella appena accesa)
                     if (tempID == Bomba.ID && (temp.getRow() != row || temp.getColumn() != column)) {
                         //Gestione più bombe vicino
-                        esplosione(temp, inventario);
+                        esplosione(temp, inventario, giocatore);
                     }
                     //Aggiungo all'inventario i blocchi rotti dall'esplosione
                     switch (tempID) {
