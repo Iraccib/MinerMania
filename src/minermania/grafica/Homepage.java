@@ -37,12 +37,12 @@ public class Homepage extends JPanel implements ChangeListener {
     
     ThreadAudio audioTest = new ThreadAudio("./src/minermania/suoni/tracce/sound_test.wav", 10000);
 
-    private JButton btnNewGame = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/newGame.png")));
-    private JButton btnResumeGame = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/resume.png")));
-    private JButton btnOptions = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/options.png")));
-    private JButton btnQuit = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/quit.png")));
-    private JButton btnQuitOptions = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/quit.png")));
-    private JButton btnBack = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/back.png")));
+    private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/newGame.png"));
+    private JButton btnResumeGame = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/resume.png"));
+    private JButton btnOptions = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/options.png"));
+    private JButton btnQuit = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/quit.png"));
+    private JButton btnQuitOptions = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/quit.png"));
+    private JButton btnBack = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/back.png"));
 
     private Inventario inventario;
     private Matrice matrice;
@@ -153,8 +153,7 @@ public class Homepage extends JPanel implements ChangeListener {
         sliderVolumeAudio.setPaintTicks(true);
 
         //Selezione font-text
-        sliderVolumeAudio.setFont(new Font("Serif", Font.ITALIC, 20));
-        labelVolume.setFont(new Font("Serif", Font.ITALIC, 20));
+        labelVolume.setFont(new Font("Serif", Font.BOLD, 20));
 
         labelVolume.setBorder(BorderFactory.createEmptyBorder());
         sliderVolumeAudio.setBorder(BorderFactory.createEmptyBorder());

@@ -57,9 +57,9 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private String giocatore_texturePath = Giocatore.TEXTUREPATH + DEFAULTTEXTURE + Giocatore.STATUSGIOCATORE[0];
 
     private Color coloreCielo;
-    
+
     private Color cieloGiorno = new Color(1, 170, 255);
-    
+
     private Color cieloNotte = new Color(0, 51, 102);
 
     private int matriceX;
@@ -72,7 +72,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private int stepY;
 
     private Timer timerAnimazioni = new Timer(1, this);
-    private Timer timerNotteGiorno = new Timer(1000, this);
+    private Timer timerNotteGiorno = new Timer(60 * 1000, this);
 
     private static final int TOTALCICLECOUNT = 48;
 
@@ -81,7 +81,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private int cicleCount;
 
     private static boolean rendering = false;
-    
+
     private boolean isGiorno = true;
 
     public DrawingPanel() {
@@ -96,7 +96,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         if (e.getSource() == this.timerAnimazioni) {
-            
+
             //Timer animazioni
             if (cicleCount == TOTALCICLECOUNT) {
                 //L'animazione della matrice è completa, stoppo il timer
@@ -107,35 +107,30 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 cicleCount++;
                 repaint();
             }
-        }else if (e.getSource() == this.timerNotteGiorno){
+        } else if (e.getSource() == this.timerNotteGiorno) {
             //Timer gestione Notte e Giorno
             if (isGiorno) {
                 isGiorno = false;
                 setGiorno(isGiorno);
-            }else{
+            } else {
                 isGiorno = true;
                 setGiorno(isGiorno);
             }
-            //Verifico se qualche Thread sta renderizzando
-            if (!isRendering()) {
-                //Nessuno sta renderizzando
-                repaint();
-        }
         }
 
     }//end actionPerformed()
-    
-    public void setGiorno(boolean isGiorno){
-        
-            if (isGiorno) {
-                coloreCielo = cieloGiorno;
-                //Sole
-                setSfondo(4);
-            }else{
-                coloreCielo = cieloNotte;
-                //Luna
-                setSfondo(5);
-            }
+
+    public void setGiorno(boolean isGiorno) {
+
+        if (isGiorno) {
+            coloreCielo = cieloGiorno;
+            //Sole
+            setSfondo(4);
+        } else {
+            coloreCielo = cieloNotte;
+            //Luna
+            setSfondo(5);
+        }
     }
 
     //Metodo per sincronizzare il rendering tra i diversi Thread
@@ -307,7 +302,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 1) {
-            
+
             int matricePixelX = -matrice.getX() * TEXTUREHEIGHTWIDHT - (stepX * cicleCount); //Calcolo la posizione della matrice in pixel
             int matricePixelY = -matrice.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount); //Calcolo la posizione della matrice in pixel
 
@@ -329,7 +324,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private void renderStructure(Graphics2D g2d) {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrice.getY() < 1) {
-            
+
             int originalXStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXShop = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXUpgradeStation = ((Matrice.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare

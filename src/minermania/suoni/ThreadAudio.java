@@ -26,7 +26,6 @@ public class ThreadAudio extends Thread implements ActionListener {
         audioPlayer = new AudioPlayer(audioPathName);
         audioPlayer.setVolume(Homepage.getVolume());
         audioPlayer.start();
-        System.out.println(Homepage.getVolume());
         timerSuoni.start();
     }
 
