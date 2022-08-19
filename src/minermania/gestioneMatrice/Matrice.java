@@ -82,6 +82,9 @@ public class Matrice {
             case Bomba.ID:
                 setElemento(new Bomba(row, column));
                 break;
+            case Neve.ID:
+                setElemento(new Neve(row, column));
+                break;
 
             default:
                 setElemento(new Vuoto(row, column));
@@ -101,6 +104,7 @@ public class Matrice {
                 createElemento(getRandomID(), i, j);
             }
         }
+        setNeve();
     } //end method createMatrix()
 
     //Metodo per gestire le esplosioni.
@@ -224,6 +228,15 @@ public class Matrice {
 
     public int getTargetY() {
         return targetY;
+    }
+    
+    //Metodo per 
+    public void setNeve(){
+        for (int i = 0; i < 1; i++) {
+            for (int j = 0; j < COLUMNS; j++) {
+                createElemento(Neve.ID, i, j);
+            }
+        }
     }
 
 }//end class

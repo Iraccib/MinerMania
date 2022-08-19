@@ -52,7 +52,7 @@ public class Homepage extends JPanel implements ChangeListener {
     private JButton newGame = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/newGame.png")));
     private JButton resumeGame = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/resume.png")));
     private JButton impostazioni = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/options.png")));
-    private JButton back = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/back.png")));
+    private JButton back = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/stone.png")));
 
     private Inventario inventario;
     private Matrice matrice;

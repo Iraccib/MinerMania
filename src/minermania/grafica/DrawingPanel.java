@@ -101,8 +101,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
             if (cicleCount == TOTALCICLECOUNT) {
                 //L'animazione della matrice è completa, stoppo il timer
                 matrice.setXY(targetMatriceX, targetMatriceY);
-                rendering = false;
                 timerAnimazioni.stop();
+                rendering = false;
             } else {
                 cicleCount++;
                 repaint();
@@ -115,6 +115,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
             }else{
                 isGiorno = true;
                 setGiorno(isGiorno);
+            }
+            //Verifico se qualche Thread sta renderizzando
+            if (!isRendering()) {
+                //Nessuno sta renderizzando
+                repaint();
             }
         }
 
