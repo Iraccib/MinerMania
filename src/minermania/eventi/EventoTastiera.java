@@ -47,6 +47,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
     private Timer timerHitElemento = new Timer(MILLIS_HIT_DELAY, this);
 
     private Gameplay gameplay;
+    
 
     @Override
     public void actionPerformed(ActionEvent e) {
