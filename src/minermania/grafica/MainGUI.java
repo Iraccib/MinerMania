@@ -82,6 +82,9 @@ public class MainGUI extends JFrame {
         contPane.add(topPanel);
         contPane.add(drawingPanel);
         
+        //Porto il focus sulla schermata del gioco
+        requestFocusInWindow();
+        
         addKeyListener(new EventoTastiera(gameplay));
     }
 
