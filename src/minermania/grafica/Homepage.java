@@ -1,16 +1,11 @@
 package minermania.grafica;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import static java.awt.event.KeyEvent.VK_CAPS_LOCK;
-import static java.awt.event.KeyEvent.VK_ESCAPE;
-import java.awt.event.KeyListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -22,7 +17,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JSlider;
-import javax.swing.KeyStroke;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
@@ -35,10 +29,13 @@ import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
 import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import static minermania.grafica.DrawingPanel.resizeImage;
 import minermania.json.ReadJSON;
+import minermania.suoni.ThreadAudio;
 
 public class Homepage extends JPanel implements ChangeListener {
 
-    private int volume = 50;
+    private static int volume = 4;
+    
+    ThreadAudio audioTest = new ThreadAudio("./src/minermania/suoni/tracce/sound_test.wav", 10000);
 
     private JButton btnNewGame = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/newGame.png")));
     private JButton btnResumeGame = new JButton(new ImageIcon(EventoTastiera.class.getResource("../grafica/texture/icone/resume.png")));
@@ -54,15 +51,15 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private static BufferedImage textureSfondo;
 
-    private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, 0, 100, 50);
-    private JLabel labelVolume = new JLabel("Volume : " + volume);
+    private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, -40, 6, volume);
+    private JLabel labelVolume = new JLabel("Imposta il volume");
 
     JPanel jpanel = new JPanel();
 
     JPanel jpanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
     JPanel jpanelImpostazioni = new JPanel(new GridLayout(0, 1, 20, 1));
     JPanel jpanelImmagineImpostazioni = new JPanel(new GridLayout(0, 1, 1, 1));
-    JPanel jpanelVolume = new JPanel(new GridLayout(1, 0, 1, 1));
+    JPanel jpanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
     JPanel jpanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
 
     public Homepage(Gameplay gameplay) {
@@ -95,6 +92,13 @@ public class Homepage extends JPanel implements ChangeListener {
         add(jpanel);
 
         settingsImpostazioni();
+
+        settingJPanel(jpanel);
+        settingJPanel(jpanelButton);
+        settingJPanel(jpanelImpostazioni);
+        
+        //jpanel.setBackground(new Color(0,0,0,255));
+        //jpanelImpostazioni.setBackground(new Color(0,0,0,255));
     }//end constructor
 
     private void setAttributi(Gameplay gameplay) {
@@ -109,6 +113,10 @@ public class Homepage extends JPanel implements ChangeListener {
         button.setOpaque(false);
         button.setContentAreaFilled(false);
     }//end method settingsPulsante()
+
+    private void settingJPanel(JPanel jpanel) {
+        jpanel.setOpaque(false);
+    }
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -140,7 +148,7 @@ public class Homepage extends JPanel implements ChangeListener {
 
         //Impostazioni dello slider
         sliderVolumeAudio.addChangeListener(this);
-        sliderVolumeAudio.setMajorTickSpacing(25);
+        //sliderVolumeAudio.setMajorTickSpacing(25);
         sliderVolumeAudio.setPaintLabels(true);
         sliderVolumeAudio.setPaintTicks(true);
 
@@ -203,14 +211,18 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private void impostazioniHandler() {
         jpanelButton.setVisible(false);
-
+        //Apro il file e lo stream audio (ma non lo avvio)
+        audioTest.setTestAudio();
+        
         jpanelImpostazioni.setVisible(true);
         btnBack.grabFocus();
     }//end method impostazioniHandler()
 
     private void backHandler() {
         jpanelImpostazioni.setVisible(false);
-
+        //Chiudo il file e lo stream audio
+        audioTest.testAudioStop();
+                
         jpanelButton.setVisible(true);
         btnNewGame.grabFocus();
     }//end method backHandler()
@@ -223,7 +235,12 @@ public class Homepage extends JPanel implements ChangeListener {
     @Override
     public void stateChanged(ChangeEvent e) {
         volume = sliderVolumeAudio.getValue();
-        labelVolume.setText("Volume: " + volume);
+        //Avvio l'audio in loop
+        audioTest.testAudioLoop();
     }//end method stateChanged()
+    
+    public static float getVolume(){
+        return (float)volume;
+    }//end method getVolume()
 
 }//end class
