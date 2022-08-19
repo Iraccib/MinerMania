@@ -120,7 +120,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             if (!isRendering()) {
                 //Nessuno sta renderizzando
                 repaint();
-            }
+        }
         }
 
     }//end actionPerformed()
