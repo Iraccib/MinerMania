@@ -32,7 +32,7 @@ public class WriteJSON {
             //To do
         }
 
-    }
+    }//End constructor
 
     //Restituisce il JSON contenente gli attributi matrice/inventario
     private JSONObject createJSON(Matrix matrix, Inventory inventory, Player player) {
