@@ -26,8 +26,8 @@ public class TopPanel extends JPanel {
     private static final int ICONHEIGHTWIDHT = 30;
 
     private JLabel iconaPietre = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    private JLabel iconaMonete = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/wallet.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    private JLabel iconaDiamanti = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/diamante.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel iconaMonete = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel iconaDiamanti = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     
     private JLabel pietre = new JLabel("0");
     private JLabel monete = new JLabel("0");

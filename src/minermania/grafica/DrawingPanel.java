@@ -25,6 +25,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     public static final int HEIGHT = 960;
 
     public static final int TEXTUREHEIGHTWIDHT = 48;//x48
+    public static final int SUNMOONHEIGHTWIDHT = 100;
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
     public static final int DEFAULTTEXTURE = 1;
     public static final int UNITDIMENSIONXGAS = 2;
@@ -283,7 +284,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
         String sfondo_texturePath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "/sfondo" + sfondoID + ".png";
         try { //Gestione delle texture
-            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 150, 150);
+            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
         }
     }//end method setSfondo()

@@ -102,7 +102,7 @@ public class PopUp {
         message = "Decidi cosa convertire in oro";
         title = "Shop";
 
-        int conversione = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("wallet.png"), elementiDaConvertire, elementiDaConvertire[0]);
+        int conversione = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("coins.png"), elementiDaConvertire, elementiDaConvertire[0]);
         if (conversione == 0) {//Pietre selezionate
             int quantita = showPopUpPietreInsertValue(setIconPopUp("stone.png"));
             if (!inventario.detractPietre(quantita)) {
@@ -112,7 +112,7 @@ public class PopUp {
                 inventario.addStackMoneta(quantita / Pietra.VALORE);
             }
         } else if (conversione == 1) {//Diamanti selezionati
-            int quantita = showPopUpDiamantiInsertValue(setIconPopUp("diamante.png"));
+            int quantita = showPopUpDiamantiInsertValue(setIconPopUp("diamond.png"));
             if (!inventario.detractDiamanti(quantita)) {
                 message = "NON hai abbastanza diamanti";
                 showPopUpErrorMessage(message, title, setIconPopUp("noDiamanti.png"));
