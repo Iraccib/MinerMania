@@ -93,7 +93,7 @@ public class ReadJSON {
 
                 JSONObject elements = (JSONObject) columnsArray.get(j);
                 int id = ((Long) elements.get("id")).intValue();
-                int hardness = (int) elements.get("h");
+                int hardness = ((Long) elements.get("h")).intValue();
 
                 matrix.createElement(id, i, j);
                 matrix.getPlaceable(i, j).setHardness(hardness);

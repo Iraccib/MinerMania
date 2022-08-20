@@ -16,7 +16,7 @@ public class Gold extends Placeable {
     //Rappresenta il valore della conversione (1)Oro -> (5)Monete
     public static final int VALUE = 5;
     
-    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
+    private static String AUDIOPATHNAME = "./src/minermania/sounds/clip/stone.wav";
     //-----------------------------------
 
     //Metodi:

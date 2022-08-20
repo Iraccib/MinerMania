@@ -51,7 +51,7 @@ public class TopPanel extends JPanel {
         this.hardness.setMaximum(durezzaMax);
         this.hardness.setValue(durezza);
         if (durezzaMax != 0) {
-            this.hardness.setString("Durezza: " + (durezza * 100 / durezzaMax));
+            this.hardness.setString("Durezza: " + (durezza * 100 / durezzaMax) + "%");
         }
     }
 

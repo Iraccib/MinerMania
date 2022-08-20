@@ -13,7 +13,7 @@ public class Dirt extends Placeable {
     
     public static final int ID = 1;
     
-    private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/terra.wav";
+    private static String AUDIOPATHNAME = "./src/minermania/sounds/clip/dirt.wav";
     //-----------------------------------
 
     //Metodi:

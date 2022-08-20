@@ -65,7 +65,7 @@ public class Homepage extends JPanel implements ChangeListener {
     public Homepage(Gameplay gameplay) {
         setGameplay(gameplay);
 
-        setBackgroundTexture(1);
+        setBackgroundTexture(3);
 
         buttonSettings(btnNewGame);
         buttonSettings(btnResumeGame);
@@ -125,7 +125,7 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method paintComponent()
 
     public void setBackgroundTexture(int sfondoID) {
-        String backgroundTexturePath = "./src/minermania/graphics/textures/background/background" + 1 + ".png";
+        String backgroundTexturePath = "./src/minermania/graphics/textures/background/background" + sfondoID + ".png";
         try { //Gestione delle img_templateTasti
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), 1060, 960);
         } catch (IOException e) {
