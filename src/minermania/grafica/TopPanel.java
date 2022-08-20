@@ -1,6 +1,14 @@
 package minermania.grafica;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
@@ -14,18 +22,27 @@ public class TopPanel extends JPanel {
     private final String PIETRE = "Pietre: ";
     private final String MONETE = "Monete: ";
     private final String DIAMANTI = "Diamanti: ";
+    
+    private static final int ICONHEIGHTWIDHT = 30;
 
-    private JLabel pietre = new JLabel(PIETRE + "0");
-    private JLabel monete = new JLabel(MONETE + "0");
-    private JLabel diamanti = new JLabel(DIAMANTI + "0");
+    private JLabel iconaPietre = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel iconaMonete = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/wallet.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel iconaDiamanti = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/diamante.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    
+    private JLabel pietre = new JLabel("0");
+    private JLabel monete = new JLabel("0");
+    private JLabel diamanti = new JLabel("0");
     
     public TopPanel() {
+        
         add(durezza);
         add(carburante);
+        add(iconaPietre);
         add(pietre);
+        add(iconaMonete);
         add(monete);
+        add(iconaDiamanti);
         add(diamanti);
-        
         setUIProgressBar();
     }
 
@@ -77,6 +94,14 @@ public class TopPanel extends JPanel {
             }
         };
         durezza.setUI(uiDurezza);
+    }
+    
+    private ImageIcon getImageIcon(String path, int width, int height){
+        BufferedImage bImage = new BufferedImage(width, height, BufferedImage.TRANSLUCENT);
+        try {
+            bImage = DrawingPanel.resizeImage(ImageIO.read(new File(path)), width, height);
+        } catch (IOException ex) {}
+        return new ImageIcon(bImage);
     }
 
 }

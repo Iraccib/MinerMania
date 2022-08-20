@@ -117,7 +117,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 setGiorno(isGiorno);
             }
         }
-
+        
     }//end actionPerformed()
 
     public void setGiorno(boolean isGiorno) {
@@ -283,7 +283,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
         String sfondo_texturePath = TEXTUREFOLDERPATH + SFONDOFOLDERPATH + "/sfondo" + sfondoID + ".png";
         try { //Gestione delle texture
-            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 200, 200);
+            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 150, 150);
         } catch (IOException e) {
         }
     }//end method setSfondo()
