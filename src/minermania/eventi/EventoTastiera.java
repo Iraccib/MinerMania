@@ -90,7 +90,7 @@ public class EventoTastiera implements KeyListener, ActionListener {
         setAttributi();
     }//End constructor
 
-    private void setAttributi() {
+    public void setAttributi() {
         matrice = gameplay.getMatrice();
         inventario = gameplay.getInventario();
         giocatore = gameplay.getGiocatore();

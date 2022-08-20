@@ -45,7 +45,7 @@ public class ThreadEsplosione extends Thread implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        matrice.esplosione(bomba, inventario, giocatore);
+        boolean isDead = matrice.esplosione(bomba, giocatore, inventario);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
         new ThreadAudio(Bomba.AUDIOESPLOSIONEPATHNAME, MILLISEXPLOSION).start();
         gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
@@ -59,6 +59,18 @@ public class ThreadEsplosione extends Thread implements ActionListener {
         timerEsplosione.stop();
         //Imposto lo spegnimento della bomba
         bomba.setStatusBomba(false);
+
+        //Controllo se è morto il player
+        if (isDead) {
+            new PopUp().showPopUpMorte("Sei stato colpito dal raggio della bomba \n "
+                    + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "seiMorto.png");
+            //Controllo se non ha diamanti
+            if (!inventario.detractDiamanti(1)) {
+                //Ripristino il gioco
+                gameplay.resetGame();
+            }
+        }
+
     }
 
 }

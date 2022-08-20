@@ -1,5 +1,7 @@
 package minermania.gestioneMatrice;
 
+import minermania.Gameplay;
+import minermania.eventi.PopUp;
 import minermania.giocatore.Giocatore;
 import minermania.giocatore.Inventario;
 import minermania.oggettiPosizionabili.OggettoPosizionabile;
@@ -108,7 +110,9 @@ public class Matrice {
     } //end method createMatrix()
 
     //Metodo per gestire le esplosioni.
-    public void esplosione(OggettoPosizionabile elemento, Inventario inventario, Giocatore giocatore) {
+    //Restituisce true se muore il personaggio
+    public boolean esplosione(OggettoPosizionabile elemento, Giocatore giocatore, Inventario inventario) {
+        boolean isDead = false;
         int row = elemento.getRow();
         int column = elemento.getColumn();
 
@@ -122,8 +126,8 @@ public class Matrice {
 
                 //Controllo se il giocatore è dentro il raggio d'azione della bomba
                 if (i == giocatore.getY() && j == giocatore.getX()) {
-                    //Muore il giocatore (finisce il carburante)
-                    giocatore.detractCarburante(giocatore.getCarburante());
+                    //Muore il giocatore
+                    isDead = true;
                 }
 
                 //Controllo se l'elemento ha un'ID valido
@@ -131,7 +135,7 @@ public class Matrice {
                     //Controllo la presenza di ulteriori bombe (escludendo quella appena accesa)
                     if (tempID == Bomba.ID && (temp.getRow() != row || temp.getColumn() != column)) {
                         //Gestione più bombe vicino
-                        esplosione(temp, inventario, giocatore);
+                        esplosione(temp, giocatore, inventario);
                     }
                     //Aggiungo all'inventario i blocchi rotti dall'esplosione
                     switch (tempID) {
@@ -151,6 +155,7 @@ public class Matrice {
             }
         }
         createElemento(0, elemento.getRow(), elemento.getColumn());
+        return isDead;
     } //End method esplosione()
 
     //Il metodo colpisce a livello logico il blocco
@@ -229,9 +234,9 @@ public class Matrice {
     public int getTargetY() {
         return targetY;
     }
-    
+
     //Metodo per 
-    public void setNeve(){
+    public void setNeve() {
         for (int i = 0; i < 1; i++) {
             for (int j = 0; j < COLUMNS; j++) {
                 createElemento(Neve.ID, i, j);

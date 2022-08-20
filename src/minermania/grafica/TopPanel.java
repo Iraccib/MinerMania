@@ -54,6 +54,9 @@ public class TopPanel extends JPanel {
     public void updateDurezza(int durezza, int durezzaMax) {
         this.durezza.setMaximum(durezzaMax);
         this.durezza.setValue(durezza);
+        if (durezzaMax != 0) {
+            this.durezza.setString("Durezza: " + (durezza * 100 / durezzaMax));
+        }
     }
 
     public void updateInventario(int pietre, int monete, int diamanti) {
@@ -93,6 +96,8 @@ public class TopPanel extends JPanel {
                 return Color.BLACK; // string color over the foreground
             }
         };
+        durezza.setStringPainted(true);
+        durezza.setString("Durezza: 0");
         durezza.setUI(uiDurezza);
     }
     
