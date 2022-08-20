@@ -3,13 +3,13 @@ package minermania.json;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
-import static minermania.eventi.PopUp.CHOICESTEXTURE;
+import static minermania.events.PopUp.CHOICESTEXTURE;
 import org.json.simple.*;
 import org.json.simple.parser.JSONParser;
 
-import minermania.gestioneMatrice.Matrice;
-import minermania.giocatore.Giocatore;
-import minermania.giocatore.Inventario;
+import minermania.matrix.Matrix;
+import minermania.player.Player;
+import minermania.player.Inventory;
 import org.json.simple.parser.ParseException;
 
 public class ReadJSON {
@@ -17,9 +17,9 @@ public class ReadJSON {
     public final static String FILENAME = "./src/minermania/salvataggi/salvataggio.json";
     public final static String FILENAME_DEFAULTVALUE = "./src/minermania/salvataggi/default_value.json";
 
-    private Matrice matrice = new Matrice();
-    private Inventario inventario;
-    private Giocatore giocatore;
+    private Matrix matrice = new Matrix();
+    private Inventory inventario;
+    private Player giocatore;
 
     private JSONParser parser = new JSONParser();
     private JSONObject jsonObject;
@@ -69,16 +69,16 @@ public class ReadJSON {
     }
 
     //Restituisce un oggetto Matrice
-    public Matrice getMatrice() {
+    public Matrix getMatrice() {
         return matrice;
     }
 
     //Restituisce un oggetto Inventario
-    public Inventario getInventario() {
+    public Inventory getInventario() {
         return inventario;
     }
 
-    public Giocatore getGiocatore() {
+    public Player getGiocatore() {
         return giocatore;
     }
 
@@ -87,9 +87,9 @@ public class ReadJSON {
         JSONArray rowsArray = new JSONArray();
         rowsArray = (JSONArray) jsonObject.get("matrice");
 
-        for (int i = 0; i < Matrice.ROWS; i++) {
+        for (int i = 0; i < Matrix.ROWS; i++) {
             JSONArray columnsArray = (JSONArray) rowsArray.get(i);
-            for (int j = 0; j < Matrice.COLUMNS; j++) {
+            for (int j = 0; j < Matrix.COLUMNS; j++) {
 
                 JSONObject elemento = (JSONObject) columnsArray.get(j);
                 int id = ((Long) elemento.get("id")).intValue();
@@ -111,7 +111,7 @@ public class ReadJSON {
         int monete = ((Long) elemento.get("monete")).intValue();
         int diamanti = ((Long) elemento.get("diamanti")).intValue();
 
-        inventario = new Inventario(pietre, monete, diamanti);
+        inventario = new Inventory(pietre, monete, diamanti);
 
     }//End method readJSONInventario()
 
@@ -131,7 +131,7 @@ public class ReadJSON {
             textureSbloccate[i] = ((Long) texture.get(i)).intValue();
         }
 
-        giocatore = new Giocatore(carburante, potenza, carburanteMax, textureSbloccate);
+        giocatore = new Player(carburante, potenza, carburanteMax, textureSbloccate);
     }//End method readJSONGiocatore()
 
 }

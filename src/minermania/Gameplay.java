@@ -1,49 +1,49 @@
 package minermania;
 
-import minermania.gestioneMatrice.Matrice;
-import minermania.giocatore.Giocatore;
-import minermania.giocatore.Inventario;
-import minermania.grafica.DrawingPanel;
-import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
-import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
-import minermania.grafica.MainGUI;
+import minermania.matrix.Matrix;
+import minermania.player.Player;
+import minermania.player.Inventory;
+import minermania.graphics.DrawingPanel;
+import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
+import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
+import minermania.graphics.MainGUI;
 import minermania.json.ReadJSON;
 
 public class Gameplay {
 
-    private Matrice matrice;
-    private Giocatore giocatore;
-    private Inventario inventario;
+    private Matrix matrice;
+    private Player giocatore;
+    private Inventory inventario;
     private MainGUI gui;
 
-    public Gameplay(Matrice matrice, Giocatore giocatore, Inventario inventario, MainGUI gui) {
+    public Gameplay(Matrix matrice, Player giocatore, Inventory inventario, MainGUI gui) {
         this.matrice = matrice;
         this.giocatore = giocatore;
         this.inventario = inventario;
         this.gui = gui;
     }
 
-    public Matrice getMatrice() {
+    public Matrix getMatrice() {
         return matrice;
     }
 
-    public void setMatrice(Matrice matrice) {
+    public void setMatrice(Matrix matrice) {
         this.matrice = matrice;
     }
 
-    public Giocatore getGiocatore() {
+    public Player getGiocatore() {
         return giocatore;
     }
 
-    public void setGiocatore(Giocatore giocatore) {
+    public void setGiocatore(Player giocatore) {
         this.giocatore = giocatore;
     }
 
-    public Inventario getInventario() {
+    public Inventory getInventario() {
         return inventario;
     }
 
-    public void setInventario(Inventario inventario) {
+    public void setInventario(Inventory inventario) {
         this.inventario = inventario;
     }
 
@@ -51,7 +51,7 @@ public class Gameplay {
         return gui;
     }
 
-    public void refreshGUI(Matrice matrice, Giocatore giocatore) {
+    public void refreshGUI(Matrix matrice, Player giocatore) {
         gui.updateGUI(matrice, giocatore);
     }
 
@@ -85,8 +85,8 @@ public class Gameplay {
         matrice.createMatrix();
 
         //Centratura
-        matrice.setXY((int) (Matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        giocatore.setXY(Matrice.COLUMNS / 2, -1);
+        matrice.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        giocatore.setXY(Matrix.COLUMNS / 2, -1);
         
         //Ripristino i parametri
         gui.resetParameter();

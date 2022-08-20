@@ -2,10 +2,10 @@ package minermania.json;
 
 import java.io.IOException;
 import java.nio.file.*;
-import static minermania.eventi.PopUp.CHOICESTEXTURE;
-import minermania.gestioneMatrice.Matrice;
-import minermania.giocatore.Giocatore;
-import minermania.giocatore.Inventario;
+import static minermania.events.PopUp.CHOICESTEXTURE;
+import minermania.matrix.Matrix;
+import minermania.player.Player;
+import minermania.player.Inventory;
 import org.json.simple.*;
 
 public class WriteJSON {
@@ -16,7 +16,7 @@ public class WriteJSON {
 
     //Metodo per creare un file contenente stato del gioco (per ora solo la matrice)
     //Bisogna gestire l'eccezione
-    public void writeFile(Matrice matrice, Inventario inventario, Giocatore giocatore) throws IOException {
+    public void writeFile(Matrix matrice, Inventory inventario, Player giocatore) throws IOException {
 
         //Creo il JSON
         jsonObject = createJSON(matrice, inventario, giocatore);
@@ -35,7 +35,7 @@ public class WriteJSON {
     }
 
     //Restituisce il JSON contenente gli attributi matrice/inventario
-    private JSONObject createJSON(Matrice matrice, Inventario inventario, Giocatore giocatore) {
+    private JSONObject createJSON(Matrix matrice, Inventory inventario, Player giocatore) {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
 
@@ -50,15 +50,15 @@ public class WriteJSON {
     }
 
     //Restituisce sotto formato JSONArray la matrice
-    private JSONArray createJSONMatrice(Matrice matrice) {
+    private JSONArray createJSONMatrice(Matrix matrice) {
 
         //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
 
-        for (int i = 0; i < Matrice.ROWS; i++) {
+        for (int i = 0; i < Matrix.ROWS; i++) {
             //Creo un secondo array basato sulle colonne della matrice
             JSONArray columnsArray = new JSONArray();
-            for (int j = 0; j < Matrice.COLUMNS; j++) {
+            for (int j = 0; j < Matrix.COLUMNS; j++) {
 
                 //Creo un oggetto materale per distinguere gli attributi id e dur (durezza)
                 JSONObject materiale = new JSONObject();
@@ -79,7 +79,7 @@ public class WriteJSON {
     }
 
     //Restituisce sotto formato JSONArray l'inventario
-    private JSONArray createJSONInventario(Inventario inventario) {
+    private JSONArray createJSONInventario(Inventory inventario) {
 
         JSONArray inventarioArray = new JSONArray();
         //Oggetto per identificare i materiali
@@ -95,7 +95,7 @@ public class WriteJSON {
         return inventarioArray;
     }
 
-    private JSONArray createJSONGiocatore(Giocatore giocatore) {
+    private JSONArray createJSONGiocatore(Player giocatore) {
 
         JSONArray giocatoreArray = new JSONArray();
         //Oggetto per identificare le statistiche

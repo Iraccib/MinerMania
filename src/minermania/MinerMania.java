@@ -1,28 +1,28 @@
 package minermania;
 
+import minermania.player.Player;
 import java.io.IOException;
-import minermania.gestioneMatrice.Matrice;
-import minermania.giocatore.Inventario;
+import minermania.matrix.Matrix;
+import minermania.player.Inventory;
 import minermania.json.ReadJSON;
-import minermania.grafica.MainGUI;
-import minermania.giocatore.*;
-import minermania.grafica.DrawingPanel;
-import static minermania.grafica.DrawingPanel.ELEMENTSONSCREEN;
-import static minermania.grafica.DrawingPanel.TEXTUREHEIGHTWIDHT;
+import minermania.graphics.MainGUI;
+import minermania.graphics.DrawingPanel;
+import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
+import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 
 public class MinerMania {
 
     public static void main(String[] args) throws IOException {
 
         //Test salvataggio matrice con metodo saveJSON
-        Matrice matrice = new Matrice();
+        Matrix matrice = new Matrix();
         matrice.createMatrix();
 
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
         readJSON.readDefaultValue();
-        Giocatore giocatore = readJSON.getGiocatore();
-        Inventario inventario = readJSON.getInventario();
+        Player giocatore = readJSON.getGiocatore();
+        Inventory inventario = readJSON.getInventario();
 
         MainGUI gui = new MainGUI(matrice, giocatore, inventario);
 
