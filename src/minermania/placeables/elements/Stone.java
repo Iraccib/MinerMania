@@ -6,22 +6,22 @@ public class Stone extends Placeable {
 
     //Parametri materiale:
     //-----------------------------------
-    public static int DUREZZA = 40;
+    public static int HARDNESS = 40;
     
     //Espressa in percentuale
-    public static int PROBABILITA = 21;
+    public static int PROBABILITY = 21;
     
     public static final int ID = 2;
     
-    //Rappresenta il valore della conversione (20)Pietra -> Monete(1)
-    public static final int VALORE = 20;
+    //Rappresenta il valore della conversione (20)Pietra -> (1)Monete
+    public static final int VALUE = 20;
     
     private static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/pietra.wav";
     //-----------------------------------
 
     //Metodi:
     public Stone(int row, int column) {
-        super(row, column, DUREZZA, ID, AUDIOPATHNAME);
+        super(row, column, HARDNESS, ID, AUDIOPATHNAME);
     }
 
 }//end class

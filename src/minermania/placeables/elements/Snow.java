@@ -6,10 +6,10 @@ public class Snow extends Placeable {
 
     //Parametri materiale:
     //-----------------------------------
-    public static final int DUREZZA = 10;
+    public static final int HARDNESS = 10;
     
     //Espressa in percentuale
-    public static final int PROBABILITA = 0;
+    public static final int PROBABILITY = 0;
     
     public static final int ID = 6;
     
@@ -18,7 +18,7 @@ public class Snow extends Placeable {
 
     //Metodi:
     public Snow(int row, int column) {
-        super(row, column, DUREZZA, ID, AUDIOPATHNAME);
+        super(row, column, HARDNESS, ID, AUDIOPATHNAME);
     }
 
 }//end class

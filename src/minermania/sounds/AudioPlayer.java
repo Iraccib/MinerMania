@@ -57,7 +57,7 @@ public class AudioPlayer {
         boolean running = audioClip.isRunning();
 
         //Controllo se sto riproducendo l'audio di una bomba
-        if (checkAudioPathName.equals(Bomb.AUDIOPATHNAME) || checkAudioPathName.equals(Bomb.AUDIOESPLOSIONEPATHNAME)) {
+        if (checkAudioPathName.equals(Bomb.AUDIOPATHNAME) || checkAudioPathName.equals(Bomb.AUDIOEXPLOSIONPATHNAME)) {
             running = false; //Voglio che finisce prima (i file durano più di 2 secondi)
         }
 

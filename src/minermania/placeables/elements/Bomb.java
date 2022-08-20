@@ -6,31 +6,31 @@ public class Bomb extends Placeable {
 
     //Parametri materiale:
     //-----------------------------------
-    public static final int DUREZZA = 1;
+    public static final int HARDNESS = 1;
     
     //Espressa in percentuale
-    public static final int PROBABILITA = 2;
+    public static final int PROBABILITY = 2;
     
     public static final int ID = 5;
     
-    public static String AUDIOPATHNAME = "./src/minermania/suoni/tracce/accensioneBomba.wav";
+    public static String AUDIOPATHNAME = "./src/minermania/sounds/clip/ignition.wav";
     
-    public static String AUDIOESPLOSIONEPATHNAME = "./src/minermania/suoni/tracce/esplosioneBomba.wav";
+    public static String AUDIOEXPLOSIONPATHNAME = "./src/minermania/sounds/clip/explosion.wav";
     //-----------------------------------
     
-    private boolean acceso = false;
+    private boolean status = false;
     
     //Metodi:
     public Bomb(int row, int column) {
-        super(row, column, DUREZZA, ID, AUDIOPATHNAME);
+        super(row, column, HARDNESS, ID, AUDIOPATHNAME);
     }
     
-    public void setStatusBomba(boolean status){
-        acceso = status;
+    public void setBombStatus(boolean status){
+        status = status;
     }
     
-    public boolean getStatusBomba(){
-        return acceso;
+    public boolean getBombStatus(){
+        return status;
     }
 
 }//end class

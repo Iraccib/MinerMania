@@ -1,6 +1,6 @@
 package minermania;
 
-import minermania.matrix.Matrix;
+import minermania.Matrix;
 import minermania.player.Player;
 import minermania.player.Inventory;
 import minermania.graphics.DrawingPanel;
@@ -11,65 +11,65 @@ import minermania.json.ReadJSON;
 
 public class Gameplay {
 
-    private Matrix matrice;
-    private Player giocatore;
-    private Inventory inventario;
+    private Matrix matrix;
+    private Player player;
+    private Inventory inventory;
     private MainGUI gui;
 
-    public Gameplay(Matrix matrice, Player giocatore, Inventory inventario, MainGUI gui) {
-        this.matrice = matrice;
-        this.giocatore = giocatore;
-        this.inventario = inventario;
+    public Gameplay(Matrix matrix, Player player, Inventory inventory, MainGUI gui) {
+        this.matrix = matrix;
+        this.player = player;
+        this.inventory = inventory;
         this.gui = gui;
     }
 
-    public Matrix getMatrice() {
-        return matrice;
+    public Matrix getMatrix() {
+        return matrix;
     }
 
-    public void setMatrice(Matrix matrice) {
-        this.matrice = matrice;
+    public void setMatrix(Matrix matrix ){
+        this.matrix = matrix;
     }
 
-    public Player getGiocatore() {
-        return giocatore;
+    public Player getPlayer() {
+        return player;
     }
 
-    public void setGiocatore(Player giocatore) {
-        this.giocatore = giocatore;
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 
-    public Inventory getInventario() {
-        return inventario;
+    public Inventory getInventory() {
+        return inventory;
     }
 
-    public void setInventario(Inventory inventario) {
-        this.inventario = inventario;
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
     }
 
     public MainGUI getGUI() {
         return gui;
     }
 
-    public void refreshGUI(Matrix matrice, Player giocatore) {
-        gui.updateGUI(matrice, giocatore);
+    public void refreshGUI(Matrix matrix, Player player) {
+        gui.updateGUI(matrix, player);
     }
 
-    public void refreshCarburante(int carburante, int carburanteMax) {
-        gui.updateTopPanelCarburante(carburante, carburanteMax);
+    public void refreshFuel(int fuel, int fuelMax) {
+        gui.updateTopPanelFuel(fuel, fuelMax);
     }
     
-    public void refreshDurezza(int durezza, int durezzaMax) {
-        gui.updateTopPanelDurezza(durezza, durezzaMax);
+    public void refreshHardness(int hardness, int hardnessMax) {
+        gui.updateTopPanelHardness(hardness, hardnessMax);
     }
 
-    public void refreshInventario(int pietre, int monete, int diamanti) {
-        gui.updateTopPanelInventario(pietre, monete, diamanti);
+    public void refreshInventory(int stones, int coins, int diamonds) {
+        gui.updateTopPanelInventory(stones, coins, diamonds);
     }
     
-    public void refreshTexturePack(int id){
+    public void refreshTexturesPack(int id){
         gui.setTexturePack(id);
-        giocatore.setTextureSelected(id);
+        player.selectTexture(id);
     }
 
     //Metodo per resettare il gioco (solo) quando si finisce il carburante
@@ -78,21 +78,21 @@ public class Gameplay {
 
         //Leggo i valori di default
         readJSON.readDefaultValue();
-        setGiocatore(readJSON.getGiocatore());
-        setInventario(readJSON.getInventario());
+        setPlayer(readJSON.getPlayer());
+        setInventory(readJSON.getInventory());
 
         //Creo una nuova matrice
-        matrice.createMatrix();
+        matrix.createMatrix();
 
         //Centratura
-        matrice.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        giocatore.setXY(Matrix.COLUMNS / 2, -1);
+        matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        player.setXY(Matrix.COLUMNS / 2, -1);
         
         //Ripristino i parametri
         gui.resetParameter();
         
         //Aggiorno la GUI
-        refreshGUI(matrice, giocatore);
+        refreshGUI(matrix, player);
     }
     
     //Metodo per sincronizzare il rendering tra i diversi Thread

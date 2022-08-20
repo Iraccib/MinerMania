@@ -1,4 +1,4 @@
-package minermania.matrix;
+package minermania;
 
 import minermania.placeables.elements.Gold;
 import minermania.placeables.elements.Diamond;
@@ -20,15 +20,15 @@ public class Matrix {
     //----------------------------------------------
     public final static int ROWS = 50;
     public final static int COLUMNS = 100;
-    public static final int[] PDFarray = {Empty.PROBABILITA,
-        Dirt.PROBABILITA,
-        Stone.PROBABILITA,
-        Gold.PROBABILITA,
-        Diamond.PROBABILITA,
-        Bomb.PROBABILITA};
+    public static final int[] PDFarray = {Empty.PROBABILITY,
+        Dirt.PROBABILITY,
+        Stone.PROBABILITY,
+        Gold.PROBABILITY,
+        Diamond.PROBABILITY,
+        Bomb.PROBABILITY};
     //----------------------------------------------
 
-    private Placeable[][] matriceOggettiPosizionabili;
+    private Placeable[][] placeablesMatrix;
     private int[] CDFarray;
 
     private int x;
@@ -38,7 +38,7 @@ public class Matrix {
     private int targetY;
 
     public Matrix() {
-        matriceOggettiPosizionabili = new Placeable[ROWS][COLUMNS]; //Inizializzazione Matrice
+        placeablesMatrix = new Placeable[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDFarray();
         x = 0;
         y = 0;
@@ -71,45 +71,45 @@ public class Matrix {
     }// end method getRandomID()
 
     //Crea un elemento specificato da id in una precisa posizione all'interno della matriceOggettiPosizionabili
-    public void createElemento(int id, int row, int column) {
+    public void createElement(int id, int row, int column) {
 
         //Scelgo un elemento in base al suo ID
         switch (id) {
             case Dirt.ID:
-                setElemento(new Dirt(row, column));
+                setElement(new Dirt(row, column));
                 break;
             case Stone.ID:
-                setElemento(new Stone(row, column));
+                setElement(new Stone(row, column));
                 break;
             case Gold.ID:
-                setElemento(new Gold(row, column));
+                setElement(new Gold(row, column));
                 break;
             case Diamond.ID:
-                setElemento(new Diamond(row, column));
+                setElement(new Diamond(row, column));
                 break;
             case Bomb.ID:
-                setElemento(new Bomb(row, column));
+                setElement(new Bomb(row, column));
                 break;
             case Snow.ID:
-                setElemento(new Snow(row, column));
+                setElement(new Snow(row, column));
                 break;
 
             default:
-                setElemento(new Empty(row, column));
+                setElement(new Empty(row, column));
                 break;
         }
     }
 
     //Inserisce un elemento all'interno della matrice
-    public void setElemento(Placeable elemento) {
-        matriceOggettiPosizionabili[elemento.getRow()][elemento.getColumn()] = elemento;
+    public void setElement(Placeable element) {
+        placeablesMatrix[element.getRow()][element.getColumn()] = element;
     }
 
     //Creazione elementi nella matrice
     public void createMatrix() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLUMNS; j++) {
-                createElemento(getRandomID(), i, j);
+                createElement(getRandomID(), i, j);
             }
         }
         setNeve();
@@ -117,21 +117,21 @@ public class Matrix {
 
     //Metodo per gestire le esplosioni.
     //Restituisce true se muore il personaggio
-    public boolean esplosione(Placeable elemento, Player giocatore, Inventory inventario) {
+    public boolean explosion(Placeable element, Player player, Inventory inventory) {
         boolean isDead = false;
-        int row = elemento.getRow();
-        int column = elemento.getColumn();
+        int row = element.getRow();
+        int column = element.getColumn();
 
         //Scandisce la matrice intorno alla bomba
         for (int i = row - 1; i <= row + 1; i++) {
             for (int j = column - 1; j <= column + 1; j++) {
 
                 //Salvo l'elemento che si trova nella posizione (i, j).
-                Placeable temp = getOggettoPosizionabile(i, j);
+                Placeable temp = getPlaceable(i, j);
                 int tempID = temp.getID();
 
                 //Controllo se il giocatore è dentro il raggio d'azione della bomba
-                if (i == giocatore.getY() && j == giocatore.getX()) {
+                if (i == player.getY() && j == player.getX()) {
                     //Muore il giocatore
                     isDead = true;
                 }
@@ -141,54 +141,54 @@ public class Matrix {
                     //Controllo la presenza di ulteriori bombe (escludendo quella appena accesa)
                     if (tempID == Bomb.ID && (temp.getRow() != row || temp.getColumn() != column)) {
                         //Gestione più bombe vicino
-                        esplosione(temp, giocatore, inventario);
+                        explosion(temp, player, inventory);
                     }
                     //Aggiungo all'inventario i blocchi rotti dall'esplosione
                     switch (tempID) {
                         case Stone.ID:
-                            inventario.addPietra();
+                            inventory.addStone();
                             break;
                         case Gold.ID:
-                            inventario.addStackMoneta(Gold.VALORE);
+                            inventory.addMultipleCoins(Gold.VALUE);
                             break;
                         case Diamond.ID:
-                            inventario.addDiamante();
+                            inventory.addDiamonds();
                             break;
                     }
                     //L'esplosione trasforma ogni elemento in vuoto
-                    setElemento(new Empty(i, j));
+                    setElement(new Empty(i, j));
                 }
             }
         }
-        createElemento(0, elemento.getRow(), elemento.getColumn());
+        createElement(0, element.getRow(), element.getColumn());
         return isDead;
     } //End method esplosione()
 
     //Il metodo colpisce a livello logico il blocco
     //Restituisce true se il giocatore sta colpendo un blocco vuoto o se lo distrugge, (true -> viene spostata la matrice)
-    public boolean hitElemento(Placeable elemento, int potenzaGiocatore, Inventory inventario) {
+    public boolean hitElement(Placeable element, int playerPower, Inventory inventory) {
 
         //Controllo se sto colpendo un blocco vuoto/bomba già accesa
-        if (elemento.getDurezza() == 0) {
+        if (element.getHardness() == 0) {
             return true;
         }
 
         //Calcolo la durezza residua dell'elemento
-        if (elemento.detractDurezza(potenzaGiocatore) == 0) {
+        if (element.detractHardness(playerPower) == 0) {
             //Aggiungo l'elemento scavato nell'inventario
-            switch (elemento.getID()) {
+            switch (element.getID()) {
                 case Stone.ID:
-                    inventario.addPietra();
+                    inventory.addStone();
                     break;
                 case Gold.ID:
-                    inventario.addStackMoneta(Gold.VALORE);
+                    inventory.addMultipleCoins(Gold.VALUE);
                     break;
                 case Diamond.ID:
-                    inventario.addDiamante();
+                    inventory.addDiamonds();
                     break;
             }
             //Sostituisco il blocco con l'elemento vuoto
-            createElemento(0, elemento.getRow(), elemento.getColumn());
+            createElement(0, element.getRow(), element.getColumn());
             return true; //blocco rotto
         }
 
@@ -197,12 +197,12 @@ public class Matrix {
 
     //Se le coordinate sono valide ritorna l'elemento situato nella posizione (row, column).
     //Altrimenti ritorna un nuovo OggettoPosizionabile con ID = -1
-    public Placeable getOggettoPosizionabile(int row, int column) {
+    public Placeable getPlaceable(int row, int column) {
 
         //Controllo se 0<=row<ROWS e se 0<=column<COLUMNS
         if (((0 <= row) && (row < ROWS)) && ((0 <= column) && (column < COLUMNS))) {
             //Le coordinate sono valide
-            return matriceOggettiPosizionabili[row][column];
+            return placeablesMatrix[row][column];
         }
 
         //Le coordinate non sono valide, ritorno un elemento fittizio con id = -1
@@ -210,7 +210,7 @@ public class Matrix {
     }//end method getOggettoPosizionabile()
 
     public Placeable[][] getMatriceOggettiPosizionabili() {
-        return matriceOggettiPosizionabili;
+        return placeablesMatrix;
     }
 
     public void setXY(int x, int y) {
@@ -245,7 +245,7 @@ public class Matrix {
     public void setNeve() {
         for (int i = 0; i < 1; i++) {
             for (int j = 0; j < COLUMNS; j++) {
-                createElemento(Snow.ID, i, j);
+                createElement(Snow.ID, i, j);
             }
         }
     }

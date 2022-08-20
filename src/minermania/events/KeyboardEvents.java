@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import minermania.matrix.Matrix;
+import minermania.Matrix;
 import minermania.player.Player;
 import minermania.player.Inventory;
 import minermania.graphics.DrawingPanel;
@@ -23,20 +23,20 @@ import minermania.sounds.ThreadAudio;
 public class KeyboardEvents implements KeyListener, ActionListener {
 
     public static final int MILLIS_HIT_AUDIO = 1000;
-    public static final int COSTORIFORNIMENTO = 5;
+    public static final int FUELCOST = 5;
     public static final int MILLIS_HIT_DELAY = 150;
 
-    private Matrix matrice;
+    private Matrix matrix;
     private MainGUI gui;
-    private Player giocatore;
-    private Inventory inventario;
+    private Player player;
+    private Inventory inventory;
     public static final int STEP = 1;
-    private int elementoRiga;
-    private int elementoColonna;
-    private int matriceX;
-    private int matriceY;
-    private Placeable elemento;
-    private Bomb bomba;
+    private int elementRow;
+    private int elementColumn;
+    private int Xmatrix;
+    private int Ymatrix;
+    private Placeable element;
+    private Bomb bomb;
     private int interationTimerHit = 2;
     private boolean ableToHit = true;
 
@@ -44,8 +44,8 @@ public class KeyboardEvents implements KeyListener, ActionListener {
 
     private static boolean isPressed = false;
 
-    private Timer timerCarburante = new Timer(5, this);
-    private Timer timerHitElemento = new Timer(MILLIS_HIT_DELAY, this);
+    private Timer fuelTimer = new Timer(5, this);
+    private Timer elementHitTimer = new Timer(MILLIS_HIT_DELAY, this);
 
     private Gameplay gameplay;
     
@@ -53,50 +53,50 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
 
-        if (e.getSource() == this.timerCarburante) {
+        if (e.getSource() == this.fuelTimer) {
             //Timer carburante
-            if (giocatore.detractCarburante(1)) {
-                gameplay.refreshCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+            if (player.detractFuel(1)) {
+                gameplay.refreshFuel(player.getFuel(), player.getFuelMax());
             } else {
                 //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
-                stopTimer(timerCarburante);
+                stopTimer(fuelTimer);
                 popUp.showPopUpErrorMessage("Carburante finito \n Verrà sottratto un diamante per continuare a giocare", "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
-                if (inventario.detractDiamanti(1)) {
-                    giocatore.setCarburante(giocatore.getCarburanteMax());
-                    startTimer(timerCarburante);
+                if (inventory.detractDiamonds(1)) {
+                    player.setFuel(player.getFuelMax());
+                    startTimer(fuelTimer);
                 } else {
                     //Ripristino il gioco
                     gameplay.resetGame();
-                    setAttributi();
+                    setGameplay();
                 }
             }
         }
         
         //Utilità: sincronizza le hit ai blocchi con il clock del timer
         //Dopo due cicli di clock il timer viene spento.
-        if (e.getSource() == this.timerHitElemento) {
+        if (e.getSource() == this.elementHitTimer) {
             if (interationTimerHit-- == 0) {
                 interationTimerHit = 2;
                 ableToHit = true;
-                stopTimer(timerHitElemento);
+                stopTimer(elementHitTimer);
             }
         }
 
-        giocatore.detractCarburante(1);
-        gameplay.refreshCarburante(giocatore.getCarburante(), giocatore.getCarburanteMax());
+        player.detractFuel(1);
+        gameplay.refreshFuel(player.getFuel(), player.getFuelMax());
     }//end actionPerformed()
 
     public KeyboardEvents(Gameplay gameplay) {
         this.gameplay = gameplay;
-        setAttributi();
+        setGameplay();
     }//End constructor
 
-    public void setAttributi() {
-        matrice = gameplay.getMatrice();
-        inventario = gameplay.getInventario();
-        giocatore = gameplay.getGiocatore();
-        popUp.setAttributi(gameplay);
-        startTimer(timerCarburante);
+    public void setGameplay() {
+        matrix = gameplay.getMatrix();
+        inventory = gameplay.getInventory();
+        player = gameplay.getPlayer();
+        popUp.setGameplay(gameplay);
+        startTimer(fuelTimer);
     }//End method setAttributi()
 
     @Override
@@ -110,14 +110,14 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 //Debugging
                 switch (e.getKeyCode()) {
                     case KeyEvent.VK_E:
-                        stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
+                        stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
                         actionGasStationShopUpgradeStation();
-                        startTimer(timerCarburante);
+                        startTimer(fuelTimer);
                         break;
                     case KeyEvent.VK_ESCAPE:
-                        stopTimer(timerCarburante);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
+                        stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
                         actionSaveGameExit();
-                        startTimer(timerCarburante);
+                        startTimer(fuelTimer);
                         break;
                 }
             }
@@ -135,91 +135,91 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     //Si occupa di avviare l'audio del blocco (NON vuoto) toccato
     private void audioStart() {
         //Controllo se NON è un elemento vuoto e se ha durezza >0
-        if ((elemento.getID() > Empty.ID && elemento.getDurezza() > 0)) {
+        if ((element.getID() > Empty.ID && element.getHardness() > 0)) {
             //Produco il suono dell'elelemento toccato
-            new ThreadAudio(elemento.getAudioPathName(), MILLIS_HIT_AUDIO).start();
+            new ThreadAudio(element.getAudioPathName(), MILLIS_HIT_AUDIO).start();
         }
     }
 
     private void actionMatrixPlayer(KeyEvent e) {
 
-        elementoRiga = giocatore.getY(); //Numero della riga dell'elemento sulla matrice
-        elementoColonna = giocatore.getX(); //Numero della colonna dell'elemento sulla matrice
-        matriceX = matrice.getX();
-        matriceY = matrice.getY();
+        elementRow = player.getY(); //Numero della riga dell'elemento sulla matrice
+        elementColumn = player.getX(); //Numero della colonna dell'elemento sulla matrice
+        Xmatrix = matrix.getX();
+        Ymatrix = matrix.getY();
         
-        controlloKeyTastiera(e);
+        keyCheck(e);
 
         //Ricavo l'elemento che sto colpendo
-        elemento = matrice.getOggettoPosizionabile(elementoRiga, elementoColonna);
+        element = matrix.getPlaceable(elementRow, elementColumn);
 
         //Controllo se è una bomba e se è spenta (!accesa = true)
-        if (elemento.getID() == Bomb.ID && !((Bomb) elemento).getStatusBomba()) {
+        if (element.getID() == Bomb.ID && !((Bomb) element).getBombStatus()) {
             audioStart();
             //Imposto la durezza della bomba uguale a 0, così "non" la posso più colpire    
-            elemento.setDurezza(0);
+            element.setHardness(0);
             //Imposto la bomba come accesa
-            ((Bomb) elemento).setStatusBomba(true);
+            ((Bomb) element).setBombStatus(true);
             //Avvio il Thread per gestire l'esplosione
-            new ThreadExplosion((Bomb) elemento, gameplay).start();
+            new ThreadExplosion((Bomb) element, gameplay).start();
 
         } else if (ableToHit) {
             ableToHit = false;
             audioStart();
-            startTimer(timerHitElemento);
-            if (matrice.hitElemento(elemento, giocatore.getPotenza(), inventario)) {
+            startTimer(elementHitTimer);
+            if (matrix.hitElement(element, player.getPower(), inventory)) {
                 //Sposto il giocatore in modo tale che rimane sempre al centro
-                giocatore.setXY(elementoColonna, elementoRiga);
-                matrice.setTargetXY(matriceX, matriceY);
-                stopTimer(timerHitElemento);
+                player.setXY(elementColumn, elementRow);
+                matrix.setTargetXY(Xmatrix, Ymatrix);
+                stopTimer(elementHitTimer);
                 ableToHit = true;
             }
         }
         
-        gameplay.refreshDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
-        gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
-        gameplay.refreshGUI(matrice, giocatore);
+        gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
+        gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+        gameplay.refreshGUI(matrix, player);
         isPressed = false;
     }//end method actionMatrixPlayer()
 
-    private void controlloKeyTastiera(KeyEvent e) {
-        int statusGiocatore = 0;
+    private void keyCheck(KeyEvent e) {
+        int playerStatus = 0;
         switch (e.getKeyCode()) {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
                 //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (matriceX < (Matrix.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
-                    matriceX = matriceX + STEP;
-                    elementoColonna = elementoColonna + STEP;
-                    statusGiocatore = 1;
+                if (Xmatrix < (Matrix.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
+                    Xmatrix = Xmatrix + STEP;
+                    elementColumn = elementColumn + STEP;
+                    playerStatus = 1;
                 }
                 break;
 
             case KeyEvent.VK_A:
-                if (matriceX > (-ELEMENTSONSCREEN / 2)) {
-                    matriceX = matriceX - STEP;
-                    elementoColonna = elementoColonna - STEP;
-                    statusGiocatore = 2;
+                if (Xmatrix > (-ELEMENTSONSCREEN / 2)) {
+                    Xmatrix = Xmatrix - STEP;
+                    elementColumn = elementColumn - STEP;
+                    playerStatus = 2;
                 }
                 break;
 
             case KeyEvent.VK_W: //Da sistemare
-                if (matriceY > -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
-                    elementoRiga = elementoRiga - STEP;
-                    matriceY = matriceY - STEP;
-                    statusGiocatore = 3;
+                if (Ymatrix > -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
+                    elementRow = elementRow - STEP;
+                    Ymatrix = Ymatrix - STEP;
+                    playerStatus = 3;
                 }
                 break;
 
             case KeyEvent.VK_S:
-                if (matriceY < Matrix.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
-                    matriceY = matriceY + STEP;
-                    elementoRiga = elementoRiga + STEP;
-                    statusGiocatore = 4;
+                if (Ymatrix < Matrix.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
+                    Ymatrix = Ymatrix + STEP;
+                    elementRow = elementRow + STEP;
+                    playerStatus = 4;
                 }
                 break;
         }
-        giocatore.setDirectionGiocatore(statusGiocatore);
+        player.setPlayerDirection(playerStatus);
     }//end method controlloKeyTastiera()
 
     private void actionGasStationShopUpgradeStation() {
@@ -227,30 +227,30 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         int originalXShop = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
         int originalXUpgradeStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
-        int giocatoreX = giocatore.getX();
-        int giocatoreY = giocatore.getY();
+        int giocatoreX = player.getX();
+        int giocatoreY = player.getY();
 
         //Controllo interazione con Gas Station
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
-            popUp.interazioneGasStation();
+            popUp.gasStationAction();
         }
         //Controllo interazione con lo Shop
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
-            popUp.interazioneShop();
+            popUp.shopAction();
         }
 
         //Controllo interazione con Upgrade Station
         if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
             //popUp.interazioneUpgradeStation(giocatore, inventario, matrice, gui);
-            popUp.interazioneUpgradeStation();
+            popUp.upgradeStationAction();
         }
 
-        gameplay.refreshDurezza(elemento.getDurezza(), elemento.getDurezzaMax());
-        gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
+        gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
+        gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
     }//end method actionGasStationShopUpgradeStation()
 
     public void actionSaveGameExit() {
-        popUp.interazioneESC();
+        popUp.ESCPressed();
     }//end method actionSaveGameExit()
 
     @Override

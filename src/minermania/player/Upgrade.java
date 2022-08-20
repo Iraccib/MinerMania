@@ -3,65 +3,65 @@ package minermania.player;
 public class Upgrade {
 
     //STATIC FIELD
-    public static final int[] UPGRADEPOTENZACARBURANTE = {10, 15, 20, 25, 35, 50};
-    public static final int[] COSTOUPGRADE = {20, 30, 40, 50, 70, 100};
-    public static final int COSTOTEXTURE = 20;
+    public static final int[] FUELPOWERUPGRADE = {10, 15, 20, 25, 35, 50};
+    public static final int[] UPGRADECOST = {20, 30, 40, 50, 70, 100};
+    public static final int TEXTURECOST = 20;
 
-    private Player giocatore;
-    private Inventory inventario;
+    private Player player;
+    private Inventory inventory;
 
-    public Upgrade(Player giocatore, Inventory inventario) {
-        this.giocatore = giocatore;
-        this.inventario = inventario;
+    public Upgrade(Player player, Inventory inventory) {
+        this.player = player;
+        this.inventory = inventory;
     }
 
-    public int getUpgradePotenza() {
-        for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length - 1; i++) {
-            if (giocatore.getPotenza() == UPGRADEPOTENZACARBURANTE[i]) {
-                return UPGRADEPOTENZACARBURANTE[i + 1];
+    public int getPowerStatus() {
+        for (int i = 0; i < FUELPOWERUPGRADE.length - 1; i++) {
+            if (player.getPower() == FUELPOWERUPGRADE[i]) {
+                return FUELPOWERUPGRADE[i + 1];
             }
         }
         return -1; //Sei già al livello massimo
     }
 
-    public int getUpgradeCarburante() {
-        for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length - 1; i++) {
-            if (giocatore.getCarburanteMax() == UPGRADEPOTENZACARBURANTE[i] * 1000) {
-                return UPGRADEPOTENZACARBURANTE[i + 1] * 1000;
+    public int getFuelUpgrade() {
+        for (int i = 0; i < FUELPOWERUPGRADE.length - 1; i++) {
+            if (player.getFuelMax() == FUELPOWERUPGRADE[i] * 1000) {
+                return FUELPOWERUPGRADE[i + 1] * 1000;
             }
         }
         return -1; //Sei già al livello massimo
     }
 
-    public boolean upgradeCarburante() {
-        if (inventario.detractMonete(COSTOUPGRADE[getIDCarburante()])) {
-            giocatore.setCarburanteMax(getUpgradeCarburante());
-            giocatore.setCarburante(giocatore.getCarburanteMax());
+    public boolean fuelUpgrade() {
+        if (inventory.detractCoins(UPGRADECOST[getFuelID()])) {
+            player.setFuelMax(getFuelUpgrade());
+            player.setFuel(player.getFuelMax());
             return true;
         }
         return false;
     }
 
-    public boolean upgradePotenza() {
-        if (inventario.detractMonete(COSTOUPGRADE[getIDPotenza()])) {
-            giocatore.setPotenza(getUpgradePotenza());
+    public boolean powerUpgrade() {
+        if (inventory.detractCoins(UPGRADECOST[getPowerID()])) {
+            player.setPower(getPowerStatus());
             return true;
         }
         return false;
     }
 
-    public int getIDCarburante() {
-        for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length; i++) {
-            if (getUpgradeCarburante() == UPGRADEPOTENZACARBURANTE[i] * 1000) {
+    public int getFuelID() {
+        for (int i = 0; i < FUELPOWERUPGRADE.length; i++) {
+            if (getFuelUpgrade() == FUELPOWERUPGRADE[i] * 1000) {
                 return i - 1;
             }
         }
         return 0;
     }
 
-    public int getIDPotenza() {
-        for (int i = 0; i < UPGRADEPOTENZACARBURANTE.length; i++) {
-            if (getUpgradePotenza() == UPGRADEPOTENZACARBURANTE[i]) {
+    public int getPowerID() {
+        for (int i = 0; i < FUELPOWERUPGRADE.length; i++) {
+            if (getPowerStatus() == FUELPOWERUPGRADE[i]) {
                 return i - 1;
             }
         }
@@ -69,12 +69,12 @@ public class Upgrade {
     }
 
     //Controllo se la texture richiesta è sbloccata
-    public boolean checkTexture(int id) {
-        return giocatore.getTexture(id) == 1;
+    public boolean isTextureUnlocked(int id) {
+        return player.isTextureUnlocked(id) == 1;
     }
 
-    public boolean shopTexture() {
-        return inventario.detractMonete(COSTOTEXTURE);
+    public boolean buyTexture() {
+        return inventory.detractCoins(TEXTURECOST);
     }
 
 }//End class

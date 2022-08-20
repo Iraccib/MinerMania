@@ -2,7 +2,7 @@ package minermania;
 
 import minermania.player.Player;
 import java.io.IOException;
-import minermania.matrix.Matrix;
+import minermania.Matrix;
 import minermania.player.Inventory;
 import minermania.json.ReadJSON;
 import minermania.graphics.MainGUI;
@@ -15,22 +15,22 @@ public class MinerMania {
     public static void main(String[] args) throws IOException {
 
         //Test salvataggio matrice con metodo saveJSON
-        Matrix matrice = new Matrix();
-        matrice.createMatrix();
+        Matrix matrix = new Matrix();
+        matrix.createMatrix();
 
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
         readJSON.readDefaultValue();
-        Player giocatore = readJSON.getGiocatore();
-        Inventory inventario = readJSON.getInventario();
+        Player player = readJSON.getPlayer();
+        Inventory inventory = readJSON.getInventory();
 
-        MainGUI gui = new MainGUI(matrice, giocatore, inventario);
+        MainGUI gui = new MainGUI(matrix, player, inventory);
 
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
-        matrice.setXY((int) (matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        gui.updateGUI(matrice, giocatore);
+        matrix.setXY((int) (matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        gui.updateGUI(matrix, player);
 
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
-        giocatore.setXY(matrice.COLUMNS / 2, -1);
+        player.setXY(matrix.COLUMNS / 2, -1);
     }
 }//End class

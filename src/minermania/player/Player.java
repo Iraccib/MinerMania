@@ -5,34 +5,34 @@ public class Player {
     //Attributi:
     private int x;
     private int y;
-    private int carburante;
-    private int carburanteMax;
-    private static int statusGiocatore;
+    private int fuel;
+    private int fuelMax;
+    private static int playerStatus;
     private int textureSelected = 1;
-    private static int oldStatusGiocatore = 0;
+    private static int oldPlayerStatus = 0;
 
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
-    private int potenza;
+    private int power;
 
     //public static final String TEXTUREPATH = "./src/minermania/grafica/texture/giocatore.gif";
-    public static final String TEXTUREPATH = "./src/minermania/grafica/texture/textureGiocatore/giocatore";
-    public static final String STATUSGIOCATORE[] = {
-        "/giocatoreStart.png",
-        "/giocatoreRight.png",
-        "/giocatoreLeft.png",
-        "/giocatoreUp.png",
-        "/giocatoreDown.png"};
+    public static final String TEXTUREPATH = "./src/minermania/graphics/textures/texturePlayer/player";
+    public static final String[] PLAYERSTATUSARRAY = {
+        "/playerStart.png",
+        "/playerRight.png",
+        "/playerLeft.png",
+        "/playerUp.png",
+        "/playerDown.png"};
 
-    private int textureSbloccate[]; //Da aggiungere nel costruttore
+    private int[] unlockedTexturesArray; //Da aggiungere nel costruttore
 
     //Metodi:
-    public Player(int carburante, int potenza, int carburanteMax, int[] textureSbloccate) {
+    public Player(int fuel, int power, int fuelMax, int[] unlockedTexturesArray) {
         this.x = 0;
         this.y = 0;
-        this.carburante = carburante;
-        this.potenza = potenza;
-        this.carburanteMax = carburanteMax;
-        this.textureSbloccate = textureSbloccate;
+        this.fuel = fuel;
+        this.power = power;
+        this.fuelMax = fuelMax;
+        this.unlockedTexturesArray = unlockedTexturesArray;
     }
 
     public void setXY(int x, int y) {
@@ -48,36 +48,36 @@ public class Player {
         return y;
     }
 
-    public void setCarburante(int carburante) {
-        this.carburante = carburante;
+    public void setFuel(int fuel) {
+        this.fuel = fuel;
     }
 
-    public void setCarburanteMax(int carburante) {
-        this.carburanteMax = carburante;
+    public void setFuelMax(int fuelMax) {
+        this.fuelMax = fuelMax;
     }
 
-    public int getCarburanteMax() {
-        return carburanteMax;
+    public int getFuelMax() {
+        return fuelMax;
     }
 
-    public void setDirectionGiocatore(int status) {
-        statusGiocatore = status;
+    public void setPlayerDirection(int status) {
+        playerStatus = status;
     }
 
-    public static int getDirectionGiocatore() {
-        return statusGiocatore;
+    public static int getPlayerDirection() {
+        return playerStatus;
     }
     
-    public void setOldDirectionGiocatore(int status) {
-        oldStatusGiocatore = status;
+    public void setOldPlayerDirection(int status) {
+        oldPlayerStatus = status;
     }
 
-    public static int getOldDirectionGiocatore() {
-        return oldStatusGiocatore;
+    public static int getOldPlayerDirection() {
+        return oldPlayerStatus;
     }
 
-    public void setTextureSelected(int number) {
-        textureSelected = number;
+    public void selectTexture(int textureNumber) {
+        textureSelected = textureNumber;
     }
 
     public int getTextureSelected() {
@@ -88,40 +88,40 @@ public class Player {
     Metodo per detrarre carburante. 
     Se il carburante da sottrarre è superiore a quello posseduto il metodo ritorna 0, altrimenti 1.
      */
-    public boolean detractCarburante(int carb) {
-        if (carb <= this.carburante) {
-            this.carburante = this.carburante - carb;
+    public boolean detractFuel(int fuel) {
+        if (fuel <= this.fuel) {
+            this.fuel = this.fuel - fuel;
             return true;
         } else {
             return false;
         }
     }
 
-    public int getCarburante() {
-        return carburante;
+    public int getFuel() {
+        return fuel;
     }
 
     //Metodo per settare la potenza con gli upgrade (forse)
-    public void setPotenza(int pot) {
-        this.potenza = pot;
+    public void setPower(int power) {
+        this.power = power;
     }
 
-    public int getPotenza() {
-        return potenza;
+    public int getPower() {
+        return power;
     }
 
     //Restituisce l'intero array
-    public int[] getTextureSbloccate() {
-        return textureSbloccate;
+    public int[] getUnlockedTexturesArray() {
+        return unlockedTexturesArray;
     }
 
     //Restituisce il valore della texture selezionata
-    public int getTexture(int id) {
-        return textureSbloccate[id];
+    public int isTextureUnlocked(int id) {
+        return unlockedTexturesArray[id];
     }
 
-    public void setTextureSbloccate(int id) {
-        textureSbloccate[id] = 1;
+    public void unlockTexture(int id) {
+        unlockedTexturesArray[id] = 1;
     }
 
 }//end class

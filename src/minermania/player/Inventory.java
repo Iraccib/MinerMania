@@ -3,58 +3,54 @@ package minermania.player;
 public class Inventory {
 
     //Attributi:
-    private int pietre;
-    private int monete;
-    private int diamanti;
+    private int stones;
+    private int coins;
+    private int diamonds;
 
     //Metodi:
     //Costruttore 1 per inizializzare un inventario vuoto
     public Inventory() {
-        pietre = 0;
-        monete = 0;
-        diamanti = 0;
+        stones = 0;
+        coins = 0;
+        diamonds = 0;
     }
 
     //Costruttore 2 per ripristinare lo stato di un inventario
-    public Inventory(int pietre, int monete, int diamanti) {
-        this.pietre = pietre;
-        this.monete = monete;
-        this.diamanti = diamanti;
+    public Inventory(int stones, int coins, int diamonds) {
+        this.stones = stones;
+        this.coins = coins;
+        this.diamonds = diamonds;
     }
 
     //_____________________________________________
     //Metodi per incrementare i singoli valori:
-    public void addPietra() {
-        pietre++;
+    public void addStone() {
+        stones++;
     }
 
-    public void addMoneta() {
-        monete++;
+    public void addDiamonds() {
+        diamonds++;
     }
 
-    public void addDiamante() {
-        diamanti++;
-    }
-
-    public void addStackMoneta(int stack) {
-        monete += stack;
+    public void addMultipleCoins(int coins) {
+        coins += coins;
     }
     //_____________________________________________
 
     //Azzeramento inventario
     public void reset() {
-        pietre = 0;
-        monete = 0;
-        diamanti = 0;
+        stones = 0;
+        coins = 0;
+        diamonds = 0;
     }
 
     /*
     Metodo per sottrarre pietre dall'inventario. 
     Se le pietre da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
      */
-    public boolean detractPietre(int pietre) {
-        if (pietre <= this.pietre) {
-            this.pietre = this.pietre - pietre;
+    public boolean detractStones(int stones) {
+        if (stones <= this.stones) {
+            this.stones = this.stones - stones;
             return true;
         } else {
             return false;
@@ -65,9 +61,9 @@ public class Inventory {
     Metodo per sottrarre monete dall'inventario. 
     Se le monete da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
      */
-    public boolean detractMonete(int monete) {
-        if (monete <= this.monete) {
-            this.monete = this.monete - monete;
+    public boolean detractCoins(int coins) {
+        if (coins <= this.coins) {
+            this.coins = this.coins - coins;
             return true;
         } else {
             return false;
@@ -78,25 +74,25 @@ public class Inventory {
     Metodo per sottrarre diamanti dall'inventario. 
     Se i diamanti da sottrarre sono superiori a quelli posseduti il metodo ritorna 0, altrimenti 1.
      */
-    public boolean detractDiamanti(int diamanti) {
-        if (diamanti <= this.diamanti) {
-            this.diamanti = this.diamanti - diamanti;
+    public boolean detractDiamonds(int diamonds) {
+        if (diamonds <= this.diamonds) {
+            this.diamonds = this.diamonds - diamonds;
             return true;
         } else {
             return false;
         }
     }
 
-    public int getPietre() {
-        return pietre;
+    public int getStones() {
+        return stones;
     }
 
-    public int getMonete() {
-        return monete;
+    public int getCoins() {
+        return coins;
     }
 
-    public int getDiamanti() {
-        return diamanti;
+    public int getDiamonds() {
+        return diamonds;
     }
 
 }//Fine Classe

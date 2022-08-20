@@ -3,23 +3,23 @@ package minermania.json;
 import java.io.IOException;
 import java.nio.file.*;
 import static minermania.events.PopUp.CHOICESTEXTURE;
-import minermania.matrix.Matrix;
+import minermania.Matrix;
 import minermania.player.Player;
 import minermania.player.Inventory;
 import org.json.simple.*;
 
 public class WriteJSON {
 
-    private final static String FILENAME = "./src/minermania/salvataggi/salvataggio.json";
+    private final static String FILENAME = "./src/minermania/savegame/savegame.json";
 
     private JSONObject jsonObject;
 
     //Metodo per creare un file contenente stato del gioco (per ora solo la matrice)
     //Bisogna gestire l'eccezione
-    public void writeFile(Matrix matrice, Inventory inventario, Player giocatore) throws IOException {
+    public void writeFile(Matrix matrix, Inventory inventory, Player player) throws IOException {
 
         //Creo il JSON
-        jsonObject = createJSON(matrice, inventario, giocatore);
+        jsonObject = createJSON(matrix, inventory, player);
 
         //Converto il JSON in String
         String jsonString = JSONtoString(jsonObject);
@@ -35,22 +35,22 @@ public class WriteJSON {
     }
 
     //Restituisce il JSON contenente gli attributi matrice/inventario
-    private JSONObject createJSON(Matrix matrice, Inventory inventario, Player giocatore) {
+    private JSONObject createJSON(Matrix matrix, Inventory inventory, Player player) {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
 
         //Aggiungo l'attributo array matrice
-        jsonObject.put("matrice", createJSONMatrice(matrice));
+        jsonObject.put("matrix", createMatrixJSON(matrix));
         //Aggiungo l'attributo array inventario
-        jsonObject.put("inventario", createJSONInventario(inventario));
+        jsonObject.put("inventory", createInventoryJSON(inventory));
         //Aggiungo l'attributo array giocatore
-        jsonObject.put("giocatore", createJSONGiocatore(giocatore));
+        jsonObject.put("player", createPlayerJSON(player));
 
         return jsonObject;
     }
 
     //Restituisce sotto formato JSONArray la matrice
-    private JSONArray createJSONMatrice(Matrix matrice) {
+    private JSONArray createMatrixJSON(Matrix matrix) {
 
         //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
@@ -61,14 +61,16 @@ public class WriteJSON {
             for (int j = 0; j < Matrix.COLUMNS; j++) {
 
                 //Creo un oggetto materale per distinguere gli attributi id e dur (durezza)
-                JSONObject materiale = new JSONObject();
+                JSONObject placeableJSONObject = new JSONObject();
 
                 //Inserisco nell'oggetto i due attributi
-                materiale.put("id", matrice.getOggettoPosizionabile(i, j).getID());
-                //materiale.put("dur", matrice.getOggettoPosizionabile(i, j).getDurezza());
+                placeableJSONObject.put("id", matrix.getPlaceable(i, j).getID());
+                
+                //Durezza
+                placeableJSONObject.put("h", matrix.getPlaceable(i, j).getHardness());
 
                 //Aggiungo l'oggetto "materiale" nell'array colonna j
-                columnsArray.add(materiale);
+                columnsArray.add(placeableJSONObject);
             }
             //Ho scorso tutte le colonne della matrice
             //Allora aggiungo tutto l'array delle colonne sulla riga di indice i
@@ -79,43 +81,43 @@ public class WriteJSON {
     }
 
     //Restituisce sotto formato JSONArray l'inventario
-    private JSONArray createJSONInventario(Inventory inventario) {
+    private JSONArray createInventoryJSON(Inventory inventory) {
 
-        JSONArray inventarioArray = new JSONArray();
+        JSONArray inventoryJSONArray = new JSONArray();
         //Oggetto per identificare i materiali
-        JSONObject materiale = new JSONObject();
+        JSONObject inventoryJSONObject = new JSONObject();
         /*DA SISTEMARE, troppo manuale*/
-        materiale.put("pietre", inventario.getPietre());
-        materiale.put("monete", inventario.getMonete());
-        materiale.put("diamanti", inventario.getDiamanti());
+        inventoryJSONObject.put("stones", inventory.getStones());
+        inventoryJSONObject.put("coins", inventory.getCoins());
+        inventoryJSONObject.put("diamonds", inventory.getDiamonds());
 
         //Aggiungo l'oggetto all'array dell'inventario
-        inventarioArray.add(materiale);
+        inventoryJSONArray.add(inventoryJSONObject);
 
-        return inventarioArray;
+        return inventoryJSONArray;
     }
 
-    private JSONArray createJSONGiocatore(Player giocatore) {
+    private JSONArray createPlayerJSON(Player player) {
 
-        JSONArray giocatoreArray = new JSONArray();
+        JSONArray playerJSONArray = new JSONArray();
         //Oggetto per identificare le statistiche
-        JSONObject statistiche = new JSONObject();
+        JSONObject playerJSONObject = new JSONObject();
 
-        statistiche.put("carburante", giocatore.getCarburante());
-        statistiche.put("potenza", giocatore.getPotenza());
-        statistiche.put("carburanteMax", giocatore.getCarburanteMax());
+        playerJSONObject.put("fuel", player.getFuel());
+        playerJSONObject.put("power", player.getPower());
+        playerJSONObject.put("fuelMax", player.getFuelMax());
 
         //Mi salvo le texture sbloccate dal giocatore
-        JSONArray texture = new JSONArray();
-        statistiche.put("texture", texture);
+        JSONArray unlockedTextures = new JSONArray();
+        playerJSONObject.put("unlockedTextures", unlockedTextures);
         for (int i = 0; i < CHOICESTEXTURE.length; i++) {
-            texture.add(giocatore.getTexture(i));
+            unlockedTextures.add(player.isTextureUnlocked(i));
         }
 
         //Aggiungo l'oggetto all'array giocatore
-        giocatoreArray.add(statistiche);
+        playerJSONArray.add(playerJSONObject);
 
-        return giocatoreArray;
+        return playerJSONArray;
     }
 
     //Converto l'oggetto JSON in String

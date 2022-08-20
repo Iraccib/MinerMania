@@ -22,7 +22,7 @@ import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
 import minermania.events.KeyboardEvents;
 import minermania.events.PopUp;
-import minermania.matrix.Matrix;
+import minermania.Matrix;
 import minermania.player.Player;
 import minermania.player.Inventory;
 import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
@@ -35,112 +35,112 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private static int volume = 4;
     
-    ThreadAudio audioTest = new ThreadAudio("./src/minermania/suoni/tracce/sound_test.wav", 10000);
+    ThreadAudio audioTest = new ThreadAudio("./src/minermania/sounds/clip/sound_test.wav", 10000);
 
-    private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/newGame.png"));
-    private JButton btnResumeGame = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/resume.png"));
-    private JButton btnOptions = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/options.png"));
-    private JButton btnQuit = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/quit.png"));
-    private JButton btnQuitOptions = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/quit.png"));
-    private JButton btnBack = new JButton(new ImageIcon("./src/minermania/grafica/texture/icone/back.png"));
+    private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/newGame.png"));
+    private JButton btnResumeGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/resume.png"));
+    private JButton btnOptions = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/options.png"));
+    private JButton btnQuit = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
+    private JButton btnQuitOptions = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
+    private JButton btnBack = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/back.png"));
 
-    private Inventory inventario;
-    private Matrix matrice;
-    private Player giocatore;
+    private Inventory inventory;
+    private Matrix matrix;
+    private Player player;
     private Gameplay gameplay;
 
-    private static BufferedImage textureSfondo;
+    private static BufferedImage backgroundTexture;
 
     private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, -40, 6, volume);
     private JLabel labelVolume = new JLabel("Imposta il volume");
 
     JPanel jpanel = new JPanel();
 
-    JPanel jpanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
-    JPanel jpanelImpostazioni = new JPanel(new GridLayout(0, 1, 20, 1));
-    JPanel jpanelImmagineImpostazioni = new JPanel(new GridLayout(0, 1, 1, 1));
-    JPanel jpanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
-    JPanel jpanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
+    JPanel jPanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
+    JPanel jPanelOptions = new JPanel(new GridLayout(0, 1, 20, 1));
+    JPanel jPanelOptionsImage = new JPanel(new GridLayout(0, 1, 1, 1));
+    JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
+    JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
 
     public Homepage(Gameplay gameplay) {
-        setAttributi(gameplay);
+        setGameplay(gameplay);
 
-        setSfondo(1);
+        setBackgroundTexture(1);
 
-        settingsPulsante(btnNewGame);
-        settingsPulsante(btnResumeGame);
-        settingsPulsante(btnOptions);
-        settingsPulsante(btnBack);
-        settingsPulsante(btnQuit);
-        settingsPulsante(btnQuitOptions);
+        buttonSettings(btnNewGame);
+        buttonSettings(btnResumeGame);
+        buttonSettings(btnOptions);
+        buttonSettings(btnBack);
+        buttonSettings(btnQuit);
+        buttonSettings(btnQuitOptions);
         //back.setBorderPainted(false);
 
         btnNewGame.addActionListener(e -> newGameHandler());
         btnResumeGame.addActionListener(e -> resumeGameHandler());
-        btnOptions.addActionListener(e -> impostazioniHandler());
+        btnOptions.addActionListener(e -> optionsHandler());
         btnBack.addActionListener(e -> backHandler());
         btnQuit.addActionListener(e -> quitHandler());
         btnQuitOptions.addActionListener(e -> quitHandler());
 
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
-        jpanelButton.add(btnNewGame);
-        jpanelButton.add(btnResumeGame);
-        jpanelButton.add(btnOptions);
-        jpanelButton.add(btnQuit);
+        jPanelButton.add(btnNewGame);
+        jPanelButton.add(btnResumeGame);
+        jPanelButton.add(btnOptions);
+        jPanelButton.add(btnQuit);
 
-        jpanel.add(jpanelButton);
+        jpanel.add(jPanelButton);
         add(jpanel);
 
-        settingsImpostazioni();
+        optionsAspect();
 
-        settingJPanel(jpanel);
-        settingJPanel(jpanelButton);
-        settingJPanel(jpanelImpostazioni);
+        jPanelSettings(jpanel);
+        jPanelSettings(jPanelButton);
+        jPanelSettings(jPanelOptions);
         
         //jpanel.setBackground(new Color(0,0,0,255));
         //jpanelImpostazioni.setBackground(new Color(0,0,0,255));
     }//end constructor
 
-    private void setAttributi(Gameplay gameplay) {
-        matrice = gameplay.getMatrice();
-        inventario = gameplay.getInventario();
-        giocatore = gameplay.getGiocatore();
+    private void setGameplay(Gameplay gameplay) {
+        matrix = gameplay.getMatrix();
+        inventory = gameplay.getInventory();
+        player = gameplay.getPlayer();
         this.gameplay = gameplay;
     }//end method setAttributi()
 
     //Rimuove tutte le parti decorative del pulsante
-    private void settingsPulsante(JButton button) {
+    private void buttonSettings(JButton button) {
         button.setOpaque(false);
         button.setContentAreaFilled(false);
     }//end method settingsPulsante()
 
-    private void settingJPanel(JPanel jpanel) {
+    private void jPanelSettings(JPanel jpanel) {
         jpanel.setOpaque(false);
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawImage(textureSfondo, 0, 0, null);
+        g.drawImage(backgroundTexture, 0, 0, null);
     }//end method paintComponent()
 
-    public void setSfondo(int sfondoID) {
-        String sfondo_texturePath = "./src/minermania/grafica/texture/sfondo/sfondo" + 1 + ".png";
+    public void setBackgroundTexture(int sfondoID) {
+        String backgroundTexturePath = "./src/minermania/graphics/textures/background/background" + 1 + ".png";
         try { //Gestione delle img_templateTasti
-            textureSfondo = resizeImage(ImageIO.read(new File(sfondo_texturePath)), 1060, 960);
+            backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), 1060, 960);
         } catch (IOException e) {
         }
     }//end method setSfondo()
 
-    private void settingsImpostazioni() {
-        String img_templateTasti = "./src/minermania/grafica/texture/sfondo/template_opzioni.png";
-        JLabel picLabel;
+    private void optionsAspect() {
+        String optionsTemplatePath = "./src/minermania/graphics/textures/background/optionsTemplate.png";
+        JLabel optionsTemplateImage;
         try {
             //Inserisco l'immagine nella JLabel
-            picLabel = new JLabel(new ImageIcon(resizeImage(ImageIO.read(new File(img_templateTasti)), 320, 140)));
-            jpanelImmagineImpostazioni.add(picLabel);
+            optionsTemplateImage = new JLabel(new ImageIcon(resizeImage(ImageIO.read(new File(optionsTemplatePath)), 320, 140)));
+            jPanelOptionsImage.add(optionsTemplateImage);
 
-            picLabel.setBorder(BorderFactory.createEmptyBorder());
+            optionsTemplateImage.setBorder(BorderFactory.createEmptyBorder());
 
         } catch (IOException ex) {
             Logger.getLogger(Homepage.class.getName()).log(Level.SEVERE, null, ex);
@@ -158,24 +158,24 @@ public class Homepage extends JPanel implements ChangeListener {
         labelVolume.setBorder(BorderFactory.createEmptyBorder());
         sliderVolumeAudio.setBorder(BorderFactory.createEmptyBorder());
 
-        jpanelVolume.add(labelVolume);
-        jpanelVolume.add(sliderVolumeAudio);
+        jPanelVolume.add(labelVolume);
+        jPanelVolume.add(sliderVolumeAudio);
 
         btnBack.setPreferredSize(new Dimension(20, 20));
-        jpanelBack.add(btnBack);
-        jpanelBack.add(btnQuitOptions);
+        jPanelBack.add(btnBack);
+        jPanelBack.add(btnQuitOptions);
 
-        jpanelImpostazioni.add(jpanelImmagineImpostazioni);
-        jpanelImpostazioni.add(jpanelVolume);
-        jpanelImpostazioni.add(jpanelBack);
+        jPanelOptions.add(jPanelOptionsImage);
+        jPanelOptions.add(jPanelVolume);
+        jPanelOptions.add(jPanelBack);
 
-        jpanel.add(jpanelImpostazioni);
+        jpanel.add(jPanelOptions);
 
-        jpanelImpostazioni.setVisible(false);
+        jPanelOptions.setVisible(false);
     }//end method settingsImpostazioni()
 
     private void newGameHandler() {
-        jpanel.remove(jpanelButton);
+        jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
         //Avvio la schermata del gioco
         gameplay.setVisible();
@@ -188,41 +188,41 @@ public class Homepage extends JPanel implements ChangeListener {
         if (!readJSON.readFile()) {
             popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
         } else {
-            matrice = readJSON.getMatrice();
-            giocatore = readJSON.getGiocatore();
-            inventario = readJSON.getInventario();
+            matrix = readJSON.getMatrix();
+            player = readJSON.getPlayer();
+            inventory = readJSON.getInventory();
 
-            matrice.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+            matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
 
             //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
-            giocatore.setXY(Matrix.COLUMNS / 2, -1);
+            player.setXY(Matrix.COLUMNS / 2, -1);
 
-            gameplay.setMatrice(matrice);
-            gameplay.setGiocatore(giocatore);
-            gameplay.setInventario(inventario);
+            gameplay.setMatrix(matrix);
+            gameplay.setPlayer(player);
+            gameplay.setInventory(inventory);
 
-            gameplay.refreshGUI(matrice, giocatore);
+            gameplay.refreshGUI(matrix, player);
         }
-        jpanel.remove(jpanelButton);
+        jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
         gameplay.setVisible();
     }//end method resumeGameHandler()
 
-    private void impostazioniHandler() {
-        jpanelButton.setVisible(false);
+    private void optionsHandler() {
+        jPanelButton.setVisible(false);
         //Apro il file e lo stream audio (ma non lo avvio)
         audioTest.setTestAudio();
         
-        jpanelImpostazioni.setVisible(true);
+        jPanelOptions.setVisible(true);
         btnBack.grabFocus();
     }//end method impostazioniHandler()
 
     private void backHandler() {
-        jpanelImpostazioni.setVisible(false);
+        jPanelOptions.setVisible(false);
         //Chiudo il file e lo stream audio
         audioTest.testAudioStop();
                 
-        jpanelButton.setVisible(true);
+        jPanelButton.setVisible(true);
         btnNewGame.grabFocus();
     }//end method backHandler()
 

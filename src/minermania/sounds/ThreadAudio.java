@@ -12,13 +12,13 @@ public class ThreadAudio extends Thread implements ActionListener {
     private String audioPathName;
     private AudioPlayer audioPlayer;
 
-    private Timer timerSuoni;
+    private Timer timerSounds;
 
-    public ThreadAudio(String audioPathName, int durataSuono) {
+    public ThreadAudio(String audioPathName, int soundLength) {
         String timestamp = new Timestamp(System.currentTimeMillis()).toString();
         this.setName("Thread Audio " + timestamp);
         this.audioPathName = audioPathName;
-        timerSuoni = new Timer(durataSuono, this);
+        timerSounds = new Timer(soundLength, this);
     }
 
     @Override
@@ -26,14 +26,14 @@ public class ThreadAudio extends Thread implements ActionListener {
         audioPlayer = new AudioPlayer(audioPathName);
         audioPlayer.setVolume(Homepage.getVolume());
         audioPlayer.start();
-        timerSuoni.start();
+        timerSounds.start();
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
         //Stoppo l'audio in riproduzione
         audioPlayer.stop();
-        timerSuoni.stop();
+        timerSounds.stop();
     }
     //--------------------------------------------------------------------------
     //Metodi per testare l'audio nella schermata options

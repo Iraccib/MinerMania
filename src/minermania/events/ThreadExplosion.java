@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.Timer;
 import minermania.Gameplay;
-import minermania.matrix.Matrix;
+import minermania.Matrix;
 import minermania.player.Player;
 import minermania.player.Inventory;
 import minermania.graphics.MainGUI;
@@ -16,56 +16,56 @@ public class ThreadExplosion extends Thread implements ActionListener {
 
     public static final int MILLISEXPLOSION = 2000;
 
-    private Timer timerEsplosione = new Timer(MILLISEXPLOSION, this);
+    private Timer explosionTimer = new Timer(MILLISEXPLOSION, this);
 
-    private Bomb bomba;
-    private Matrix matrice;
-    private Inventory inventario;
-    private Player giocatore;
+    private Bomb bomb;
+    private Matrix matrix;
+    private Inventory inventory;
+    private Player player;
     private Gameplay gameplay;
 
     public ThreadExplosion(Bomb bomba, Gameplay gameplay) {
-        this.bomba = bomba;
+        this.bomb = bomba;
         this.gameplay = gameplay;
         String timestamp = new Timestamp(System.currentTimeMillis()).toString();
-        this.setName("Thread Esplosione " + timestamp);
-        setAttributi();
+        this.setName("Thread Explosion " + timestamp);
+        setGameplay();
     }//end constructor
 
-    private void setAttributi() {
-        matrice = gameplay.getMatrice();
-        inventario = gameplay.getInventario();
-        giocatore = gameplay.getGiocatore();
+    private void setGameplay() {
+        matrix = gameplay.getMatrix();
+        inventory = gameplay.getInventory();
+        player = gameplay.getPlayer();
     }//end method setAttributi()
 
     @Override
     public void run() { //Metodo richiamato con il .start()
-        timerEsplosione.start();
+        explosionTimer.start();
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        boolean isDead = matrice.esplosione(bomba, giocatore, inventario);
+        boolean isDead = matrix.explosion(bomb, player, inventory);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
-        new ThreadAudio(Bomb.AUDIOESPLOSIONEPATHNAME, MILLISEXPLOSION).start();
-        gameplay.refreshInventario(inventario.getPietre(), inventario.getMonete(), inventario.getDiamanti());
+        new ThreadAudio(Bomb.AUDIOEXPLOSIONPATHNAME, MILLISEXPLOSION).start();
+        gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
 
         //Verifico se qualche Thread sta renderizzando
         if (!MainGUI.isRendering()) {
             //Nessuno sta renderizzando
-            gameplay.refreshGUI(matrice, giocatore);
+            gameplay.refreshGUI(matrix, player);
         }
 
-        timerEsplosione.stop();
+        explosionTimer.stop();
         //Imposto lo spegnimento della bomba
-        bomba.setStatusBomba(false);
+        bomb.setBombStatus(false);
 
         //Controllo se è morto il player
         if (isDead) {
-            new PopUp().showPopUpMorte("Sei stato colpito dal raggio della bomba \n "
+            new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
                     + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "seiMorto.png");
             //Controllo se non ha diamanti
-            if (!inventario.detractDiamanti(1)) {
+            if (!inventory.detractDiamonds(1)) {
                 //Ripristino il gioco
                 gameplay.resetGame();
             }

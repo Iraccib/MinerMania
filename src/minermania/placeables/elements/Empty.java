@@ -6,17 +6,17 @@ public class Empty extends Placeable {
 
     //Parametri materiale:
     //-----------------------------------
-    public static int DUREZZA = 0;
+    public static int HARDNESS = 0;
     
     //Espressa in percentuale
-    public static int PROBABILITA = 2;
+    public static int PROBABILITY = 2;
     
     public static int ID = 0;
     //-----------------------------------
 
     //Metodi:
     public Empty(int row, int column) {
-        super(row, column, DUREZZA, ID, "");
+        super(row, column, HARDNESS, ID, "");
     }
 
 }//end class

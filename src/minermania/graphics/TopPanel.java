@@ -16,65 +16,61 @@ import javax.swing.plaf.basic.BasicProgressBarUI;
 
 public class TopPanel extends JPanel {
 
-    private JProgressBar durezza = new JProgressBar(0, 100);
-    private JProgressBar carburante = new JProgressBar(0, 100);
-
-    private final String PIETRE = "Pietre: ";
-    private final String MONETE = "Monete: ";
-    private final String DIAMANTI = "Diamanti: ";
+    private JProgressBar hardness = new JProgressBar(0, 100);
+    private JProgressBar fuel = new JProgressBar(0, 100);
     
     private static final int ICONHEIGHTWIDHT = 30;
 
-    private JLabel iconaPietre = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    private JLabel iconaMonete = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    private JLabel iconaDiamanti = new JLabel(getImageIcon("./src/minermania/grafica/texture/icone/diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel stonesIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel coinsIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel diamondsIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     
-    private JLabel pietre = new JLabel("0");
-    private JLabel monete = new JLabel("0");
-    private JLabel diamanti = new JLabel("0");
+    private JLabel stonesJLabel = new JLabel("0");
+    private JLabel coinsJLabel = new JLabel("0");
+    private JLabel diamondsJLabel = new JLabel("0");
     
     public TopPanel() {
         
-        add(durezza);
-        add(carburante);
-        add(iconaPietre);
-        add(pietre);
-        add(iconaMonete);
-        add(monete);
-        add(iconaDiamanti);
-        add(diamanti);
+        add(hardness);
+        add(fuel);
+        add(stonesIcon);
+        add(stonesJLabel);
+        add(coinsIcon);
+        add(coinsJLabel);
+        add(diamondsIcon);
+        add(diamondsJLabel);
         setUIProgressBar();
     }
 
     public void updateCarburante(int carburante, int carburanteMax) {
-        this.carburante.setMaximum(carburanteMax);
-        this.carburante.setValue(carburante);
+        this.fuel.setMaximum(carburanteMax);
+        this.fuel.setValue(carburante);
     }
 
     public void updateDurezza(int durezza, int durezzaMax) {
-        this.durezza.setMaximum(durezzaMax);
-        this.durezza.setValue(durezza);
+        this.hardness.setMaximum(durezzaMax);
+        this.hardness.setValue(durezza);
         if (durezzaMax != 0) {
-            this.durezza.setString("Durezza: " + (durezza * 100 / durezzaMax));
+            this.hardness.setString("Durezza: " + (durezza * 100 / durezzaMax));
         }
     }
 
-    public void updateInventario(int pietre, int monete, int diamanti) {
-        this.pietre.setText(PIETRE + pietre);
-        this.monete.setText(MONETE + monete);
-        this.diamanti.setText(DIAMANTI + diamanti);
+    public void updateInventario(int stones, int coins, int diamonds) {
+        this.stonesJLabel.setText(String.valueOf(stones));
+        this.coinsJLabel.setText(String.valueOf(coins));
+        this.diamondsJLabel.setText(String.valueOf(diamonds));
     }
 
     private void setUIProgressBar() {
-        durezza.setStringPainted(true);
-        durezza.setBackground(Color.RED);
-        durezza.setForeground(Color.GREEN);
+        hardness.setStringPainted(true);
+        hardness.setBackground(Color.RED);
+        hardness.setForeground(Color.GREEN);
 
-        carburante.setString("Carburante");
-        carburante.setStringPainted(true);
-        carburante.setForeground(Color.ORANGE);
+        fuel.setString("Carburante");
+        fuel.setStringPainted(true);
+        fuel.setForeground(Color.ORANGE);
 
-        BasicProgressBarUI uiCarborante = new BasicProgressBarUI() {
+        BasicProgressBarUI uiFuel = new BasicProgressBarUI() {
             protected Color getSelectionBackground() {
                 // string color over the background "return Color.green;" 
                 return Color.BLACK;
@@ -84,9 +80,9 @@ public class TopPanel extends JPanel {
                 return Color.BLACK; // string color over the foreground
             }
         };
-        carburante.setUI(uiCarborante);
+        fuel.setUI(uiFuel);
 
-        BasicProgressBarUI uiDurezza = new BasicProgressBarUI() {
+        BasicProgressBarUI uiHardness = new BasicProgressBarUI() {
             protected Color getSelectionBackground() {
                 // string color over the background "return Color.green;" 
                 return Color.BLACK;
@@ -96,9 +92,9 @@ public class TopPanel extends JPanel {
                 return Color.BLACK; // string color over the foreground
             }
         };
-        durezza.setStringPainted(true);
-        durezza.setString("Durezza: 0");
-        durezza.setUI(uiDurezza);
+        hardness.setStringPainted(true);
+        hardness.setString("Durezza: 0");
+        hardness.setUI(uiHardness);
     }
     
     private ImageIcon getImageIcon(String path, int width, int height){
