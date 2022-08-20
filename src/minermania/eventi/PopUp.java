@@ -78,6 +78,10 @@ public class PopUp {
         Object initialSelectionValue = 1;
         return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, CHOICESTEXTURE, CHOICESTEXTURE[0]));
     }
+    
+    public void showPopUpMorte(String message, String titolo, String pathIcon) {
+        JOptionPane.showMessageDialog(null, message, titolo, JOptionPane.ERROR_MESSAGE, setIconPopUp(pathIcon));
+    }//end method showPopUpMorte()
 
     public void interazioneGasStation() {
         message = "Vuoi fare rifornimento? \n Costo: 5 monete";

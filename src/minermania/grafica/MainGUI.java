@@ -20,10 +20,10 @@ public class MainGUI extends JFrame {
     private DrawingPanel drawingPanel = new DrawingPanel();
     private TopPanel topPanel = new TopPanel();
     private Homepage homepage;
-    EventoTastiera tastiera;
+    private EventoTastiera tastiera;
     private Container contPane;
     private Gameplay gameplay;
-
+    
     //Costruttore inizializza la GUI
     public MainGUI(Matrice matrice, Giocatore giocatore, Inventario inventario) {
         super("MinerMania");
@@ -73,7 +73,6 @@ public class MainGUI extends JFrame {
     }
     
     public void setVisibleGame(){
-        
         contPane.remove(homepage);
         
         drawingPanel.setBackground(Color.DARK_GRAY);
@@ -84,8 +83,13 @@ public class MainGUI extends JFrame {
         
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
-        
-        addKeyListener(new EventoTastiera(gameplay));
+        tastiera = new EventoTastiera(gameplay);
+        addKeyListener(tastiera);
+    }
+    
+    //Ripristino i parametri contenuti nella classe EventoTastiera.java
+    public void resetParameter(){
+        tastiera.setAttributi();
     }
 
 }//end class

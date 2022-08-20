@@ -87,6 +87,10 @@ public class Gameplay {
         //Centratura
         matrice.setXY((int) (Matrice.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
         giocatore.setXY(Matrice.COLUMNS / 2, -1);
+        
+        //Ripristino i parametri
+        gui.resetParameter();
+        
         //Aggiorno la GUI
         refreshGUI(matrice, giocatore);
     }
