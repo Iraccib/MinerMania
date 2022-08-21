@@ -3,18 +3,24 @@ package minermania.player;
 public class Player {
 
     //Attributi:
+    
+    //Indicano rispettivamente colonna e riga della matrice Matrix in cui si trova il giocatore
     private int x;
     private int y;
+    
     private int fuel;
     private int fuelMax;
+    
+    //Orientamento/direzione del giocatore
     private static int playerStatus;
-    private int textureSelected = 1;
     private static int oldPlayerStatus = 0;
-
+    
+    private int textureSelected = 1;
+    
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
     private int power;
 
-    //public static final String TEXTUREPATH = "./src/minermania/grafica/texture/giocatore.gif";
+    //Texture del giocatore
     public static final String TEXTUREPATH = "./src/minermania/graphics/textures/texturePlayer/player";
     public static final String[] PLAYERSTATUSARRAY = {
         "/playerStart.png",
@@ -23,7 +29,8 @@ public class Player {
         "/playerUp.png",
         "/playerDown.png"};
 
-    private int[] unlockedTexturesArray; //Da aggiungere nel costruttore
+    //Array che memorizza le texture bloccate/sbloccate
+    private int[] unlockedTexturesArray;
 
     //Metodi:
     public Player(int fuel, int power, int fuelMax, int[] unlockedTexturesArray) {
@@ -38,6 +45,7 @@ public class Player {
     public void setXY(int x, int y) {
         this.x = x;
         this.y = y;
+        //System.out.println(x + ", " + y);
     }
 
     public int getX() {
@@ -101,7 +109,7 @@ public class Player {
         return fuel;
     }
 
-    //Metodo per settare la potenza con gli upgrade (forse)
+    //Metodo per settare la potenza con gli upgrade
     public void setPower(int power) {
         this.power = power;
     }
@@ -115,11 +123,12 @@ public class Player {
         return unlockedTexturesArray;
     }
 
-    //Restituisce il valore della texture selezionata
+    //Verifica se la texture indicata da id è sbloccata
     public int isTextureUnlocked(int id) {
         return unlockedTexturesArray[id];
     }
 
+    //Sblocca una determinata texture
     public void unlockTexture(int id) {
         unlockedTexturesArray[id] = 1;
     }

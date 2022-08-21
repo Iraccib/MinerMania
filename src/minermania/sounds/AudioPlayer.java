@@ -4,16 +4,12 @@ import java.io.File;
 import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.sound.sampled.AudioInputStream;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.Clip;
-import javax.sound.sampled.DataLine;
-import javax.sound.sampled.FloatControl;
-import javax.sound.sampled.LineUnavailableException;
-import javax.sound.sampled.UnsupportedAudioFileException;
+import javax.sound.sampled.*;
 import minermania.placeables.elements.Bomb;
 
 public class AudioPlayer {
+    
+    //Attributi:
 
     private Clip audioClip;
     private AudioInputStream ais;
@@ -23,6 +19,8 @@ public class AudioPlayer {
     private FloatControl gainControl;
     private float previousVolume = 0;
     private float currentVolume = 0;
+    
+    //Metodi:
 
     //Costruttore classe AudioPlayer per riprodurre un file audio .wav, prende in ingresso il pathName
     public AudioPlayer(String audioPathName) {

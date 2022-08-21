@@ -33,7 +33,7 @@ public class Inventory {
     }
 
     public void addMultipleCoins(int coins) {
-        coins += coins;
+        this.coins += coins;
     }
     //_____________________________________________
 
