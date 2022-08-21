@@ -1,20 +1,21 @@
 package minermania;
 
-import minermania.Matrix;
-import minermania.player.Player;
-import minermania.player.Inventory;
-import minermania.graphics.DrawingPanel;
+import minermania.player.*;
+import minermania.graphics.*;
 import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
-import minermania.graphics.MainGUI;
 import minermania.json.ReadJSON;
 
 public class Gameplay {
 
+    //Attributi:
+    
     private Matrix matrix;
     private Player player;
     private Inventory inventory;
     private MainGUI gui;
+    
+    //Metodi:
 
     public Gameplay(Matrix matrix, Player player, Inventory inventory, MainGUI gui) {
         this.matrix = matrix;

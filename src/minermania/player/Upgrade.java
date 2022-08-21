@@ -1,6 +1,8 @@
 package minermania.player;
 
 public class Upgrade {
+    
+    //Attributi:
 
     //STATIC FIELD
     public static final int[] FUELPOWERUPGRADE = {10, 15, 20, 25, 35, 50};
@@ -9,6 +11,8 @@ public class Upgrade {
 
     private Player player;
     private Inventory inventory;
+    
+    //Metodi:
 
     public Upgrade(Player player, Inventory inventory) {
         this.player = player;

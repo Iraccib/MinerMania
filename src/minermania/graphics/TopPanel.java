@@ -1,24 +1,16 @@
 package minermania.graphics;
 
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
-import javax.swing.UIManager;
-import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.plaf.basic.BasicProgressBarUI;
-import static minermania.graphics.DrawingPanel.HEIGHT;
-import static minermania.graphics.DrawingPanel.WIDTH;
-import static minermania.graphics.DrawingPanel.resizeImage;
 
 public class TopPanel extends JPanel {
 
