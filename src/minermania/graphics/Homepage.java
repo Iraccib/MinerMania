@@ -19,15 +19,7 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
-import minermania.events.PopUp;
-import minermania.Matrix;
-import minermania.player.Player;
-import minermania.player.Inventory;
-import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
-import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import static minermania.graphics.DrawingPanel.resizeImage;
-import minermania.json.ReadJSON;
-import minermania.json.WriteJSON;
 import minermania.sounds.ThreadAudio;
 
 public class Homepage extends JPanel implements ChangeListener {
@@ -47,9 +39,6 @@ public class Homepage extends JPanel implements ChangeListener {
     private JButton btnSaveGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/save.png"));
     private JButton btnPlay = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/play.png"));
 
-    private Inventory inventory;
-    private Matrix matrix;
-    private Player player;
     private Gameplay gameplay;
 
     private static BufferedImage backgroundTexture;
@@ -64,9 +53,12 @@ public class Homepage extends JPanel implements ChangeListener {
     private JPanel jPanelOptionsImage = new JPanel(new GridLayout(0, 1, 1, 1));
     private JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
     private JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
+    
+    MainGUI gui;
 
-    public Homepage(Gameplay gameplay) {
-        setGameplay(gameplay);
+    public Homepage(Gameplay gameplay, MainGUI gui) {
+        this.gameplay = gameplay;
+        this.gui = gui;
 
         setBackgroundTexture(3);
 
@@ -105,13 +97,6 @@ public class Homepage extends JPanel implements ChangeListener {
         //jpanel.setBackground(new Color(0,0,0,255));
         //jpanelImpostazioni.setBackground(new Color(0,0,0,255));
     }//end constructor
-
-    private void setGameplay(Gameplay gameplay) {
-        matrix = gameplay.getMatrix();
-        inventory = gameplay.getInventory();
-        player = gameplay.getPlayer();
-        this.gameplay = gameplay;
-    }//end method setAttributi()
 
     //Rimuove tutte le parti decorative del pulsante
     private void buttonSettings(JButton button) {
@@ -183,39 +168,20 @@ public class Homepage extends JPanel implements ChangeListener {
         jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
         inOptions = false;
+        gameplay.newGame();
         //Avvio la schermata del gioco
-        gameplay.setVisibleGame();
+        gui.setVisibleDrawingPanel();
     }//end method newGameHandler()
 
-    private void resumeGameHandler() {
-        PopUp popUp = new PopUp();
-        ReadJSON readJSON = new ReadJSON();
-
-        if (!readJSON.readFile()) {
-            popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
-        } else {
-            matrix = readJSON.getMatrix();
-            player = readJSON.getPlayer();
-            inventory = readJSON.getInventory();
-
-            matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-
-            //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
-            player.setXY(Matrix.COLUMNS / 2, -1);
-
-            gameplay.setMatrix(matrix);
-            gameplay.setPlayer(player);
-            gameplay.setInventory(inventory);
-
-            gameplay.refreshGUI(matrix, player);
-            gameplay.refreshTopPanel();
+    private void resumeGameHandler(){
+        
+        if (gameplay.resumeGame()){
+            jpanel.remove(jPanelButton);
+            jpanel.setVisible(false);
+            inOptions = false;
+            gui.setVisibleDrawingPanel();
         }
-        jpanel.remove(jPanelButton);
-        jpanel.setVisible(false);
-        inOptions = false;
-
-        gameplay.setVisibleGame();
-    }//end method resumeGameHandler()
+    }
 
     private void optionsHandler() {
         jPanelButton.setVisible(false);
@@ -253,9 +219,8 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method getVolume()
 
     //--------------------------------------------------------------------------
-    // Sezione Homepage di quando si preme esce in game
+    // Sezione Homepage di quando si preme esc in game
     public void setVisibleOptionsESC(Gameplay gameplay) {
-        setGameplay(gameplay);
         jpanel.setVisible(true);
         setOptionESC();
         repaint();
@@ -293,24 +258,25 @@ public class Homepage extends JPanel implements ChangeListener {
         inOptions = false;
 
         //Avvio la schermata del gioco
-        gameplay.setVisibleGame();
+        gui.setVisibleDrawingPanel();
     }
 
     private void saveHandler() {
-        try {
-            new WriteJSON().writeFile(matrix, inventory, player);
-        } catch (IOException ex) {
-            String message = "Errore nel salvataggio del gioco";
-            //showPopUpErrorMessage(message, title, setIconPopUp("noSavedGame.png"));
+        
+        if (gameplay.saveGame()){
+            
+            //Salvataggio eseguito con successo
+            jpanel.remove(jPanelButton);
+            jPanelButton.setVisible(false);
+            jpanel.setVisible(false);
+            inOptions = false;
+
+            //Avvio la schermata del gioco
+            gui.setVisibleDrawingPanel();
+        }else{
+            //Salvataggio non eseguito
         }
 
-        jpanel.remove(jPanelButton);
-        jPanelButton.setVisible(false);
-        jpanel.setVisible(false);
-        inOptions = false;
-
-        //Avvio la schermata del gioco
-        gameplay.setVisibleGame();
     }
     //--------------------------------------------------------------------------
     

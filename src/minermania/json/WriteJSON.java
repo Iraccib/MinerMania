@@ -19,7 +19,7 @@ public class WriteJSON {
     //Metodi:
 
     //Metodo per creare un file contenente stato del gioco
-    public void writeFile(Matrix matrix, Inventory inventory, Player player) throws IOException {
+    public boolean writeFile(Matrix matrix, Inventory inventory, Player player) {
 
         //Creo il JSON
         jsonObject = createJSON(matrix, inventory, player);
@@ -32,7 +32,10 @@ public class WriteJSON {
             Path path = Paths.get(PATHNAME);
             Files.writeString(path, jsonString);
         } catch (IOException e) {
+            return false;
         }
+        
+        return true;
 
     }//End constructor
 

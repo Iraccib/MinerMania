@@ -1,18 +1,14 @@
 package minermania.graphics;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Component;
 import java.awt.Container;
 import java.awt.Dimension;
-import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
 import minermania.Gameplay;
 import minermania.events.KeyboardEvents;
 import minermania.Matrix;
 import minermania.player.Player;
-import minermania.player.Inventory;
 
 public class MainGUI extends JFrame {
 
@@ -20,31 +16,28 @@ public class MainGUI extends JFrame {
     private DrawingPanel drawingPanel = new DrawingPanel();
     private TopPanel topPanel = new TopPanel();
     private Homepage homepage;
-    private KeyboardEvents keyboardEvents;
     private Container contPane;
     private Gameplay gameplay;
     
     //Costruttore inizializza la GUI
-    public MainGUI(Matrix matrix, Player player, Inventory inventory) {
+    public MainGUI(KeyboardEvents keyboardEvents, Gameplay gameplay) {
         super("MinerMania");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
 
         contPane = getContentPane();
         contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
-
-        gameplay = new Gameplay(matrix, player, inventory, this);
         
-        homepage = new Homepage(gameplay);
+        this.gameplay = gameplay;
+        
+        homepage = new Homepage(gameplay, this);
         homepage.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
-        
         
         drawingPanel.setBackground(Color.DARK_GRAY);
         drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
         
         contPane.add(homepage);
         
-        keyboardEvents = new KeyboardEvents(gameplay);
         addKeyListener(keyboardEvents);
         
         pack();
@@ -89,7 +82,8 @@ public class MainGUI extends JFrame {
         
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
-        resetParameter();
+        
+        updateGUI(gameplay.getMatrix(), gameplay.getPlayer());
     }
     
     public void setVisibleHomepage(Gameplay gameplay){
@@ -99,10 +93,4 @@ public class MainGUI extends JFrame {
         contPane.add(homepage);
         homepage.setVisibleOptionsESC(gameplay);
     }
-    
-    //Ripristino i parametri contenuti nella classe keyboardEvents.java
-    public void resetParameter(){
-        keyboardEvents.setGameplay(gameplay);
-    }
-
 }//end class

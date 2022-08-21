@@ -1,10 +1,13 @@
 package minermania;
 
+import minermania.events.KeyboardEvents;
+import minermania.events.PopUp;
 import minermania.player.*;
 import minermania.graphics.*;
 import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import minermania.json.ReadJSON;
+import minermania.json.WriteJSON;
 
 public class Gameplay {
 
@@ -14,14 +17,74 @@ public class Gameplay {
     private Player player;
     private Inventory inventory;
     private MainGUI gui;
+    KeyboardEvents keyboardEvents;
     
     //Metodi:
+    
+    //Costruttore 1, utile per creare un nuovo gameplay
+    public Gameplay(){
+        keyboardEvents = new KeyboardEvents(this);
+        gui = new MainGUI(keyboardEvents, this);
+    }
 
+    //Costruttore 2, utile per ripristinare lo stato di un gameplay già esistente
     public Gameplay(Matrix matrix, Player player, Inventory inventory, MainGUI gui) {
         this.matrix = matrix;
         this.player = player;
         this.inventory = inventory;
         this.gui = gui;
+    }
+    
+    public void newGame(){
+        matrix = new Matrix();
+        matrix.createMatrix();
+        
+        ReadJSON readJSON = new ReadJSON();
+        //leggo i valori di default
+        readJSON.readDefaultValue();
+        player = readJSON.getPlayer();
+        inventory = readJSON.getInventory();
+
+        //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
+        matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        refreshGUI(matrix, player);
+        refreshTopPanel();
+
+        //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
+        player.setXY(Matrix.COLUMNS / 2, -1);
+        
+        keyboardEvents.setGameplay(this);
+    }
+    
+    public boolean resumeGame() {
+        PopUp popUp = new PopUp();
+        ReadJSON readJSON = new ReadJSON();
+
+        if (readJSON.readFile()) {
+            matrix = readJSON.getMatrix();
+            player = readJSON.getPlayer();
+            inventory = readJSON.getInventory();
+
+            matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+
+            //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
+            player.setXY(Matrix.COLUMNS / 2, -1);
+
+            refreshGUI(matrix, player);
+            refreshTopPanel();
+            
+            keyboardEvents.setGameplay(this);
+            
+            return true;
+        } else {
+            popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
+            return false;
+        }
+    }//end method resumeGameHandler()
+    
+    public boolean saveGame(){
+        WriteJSON writeJSON = new WriteJSON();
+        return writeJSON.writeFile(matrix, inventory, player);
     }
 
     public Matrix getMatrix() {
@@ -56,8 +119,8 @@ public class Gameplay {
         gui.updateGUI(matrix, player);
     }
 
-    public void refreshFuel(int fuel, int fuelMax) {
-        gui.updateTopPanelFuel(fuel, fuelMax);
+    public void refreshFuel() {
+        gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
     }
     
     public void refreshHardness(int hardness, int hardnessMax) {
@@ -95,9 +158,6 @@ public class Gameplay {
         matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
         player.setXY(Matrix.COLUMNS / 2, -1);
         
-        //Ripristino i parametri
-        gui.resetParameter();
-        
         //Aggiorno la GUI
         refreshGUI(matrix, player);
         refreshTopPanel();
@@ -106,10 +166,6 @@ public class Gameplay {
     //Metodo per sincronizzare il rendering tra i diversi Thread
     public boolean isRendering(){
         return MainGUI.isRendering();
-    }
-    
-    public void setVisibleGame(){
-        gui.setVisibleDrawingPanel();
     }
     
     public void setVisibleOptions(){

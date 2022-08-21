@@ -1,11 +1,6 @@
 package minermania.graphics;
 
-import minermania.placeables.elements.Gold;
-import minermania.placeables.elements.Diamond;
-import minermania.placeables.elements.Dirt;
-import minermania.placeables.elements.Stone;
-import minermania.placeables.elements.Snow;
-import minermania.placeables.elements.Bomb;
+import minermania.placeables.elements.*;
 import java.awt.Color;
 import java.awt.Graphics;
 import javax.swing.JPanel;

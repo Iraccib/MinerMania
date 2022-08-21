@@ -1,14 +1,12 @@
 package minermania.events;
 
-import minermania.placeables.elements.Empty;
-import minermania.placeables.elements.Bomb;
+import minermania.placeables.elements.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import minermania.Matrix;
-import minermania.player.Player;
-import minermania.player.Inventory;
+import minermania.player.*;
 import minermania.graphics.DrawingPanel;
 import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
 import minermania.placeables.Placeable;
@@ -58,15 +56,14 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         if (e.getSource() == this.fuelTimer) {
             //Timer carburante
             if (player.detractFuel(1)) {
-                gameplay.refreshFuel(player.getFuel(), player.getFuelMax());
+                gameplay.refreshFuel();
             } else {
                 //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
                 stopTimer(fuelTimer);
                 popUp.showPopUpErrorMessage("Carburante finito \n Verrà sottratto un diamante per continuare a giocare", "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
                 if (inventory.detractDiamonds(1)) {
                     player.setFuel(player.getFuelMax());
-                    startTimer(fuelTimer);
-                    gameplay.refreshTopPanel();
+                    startTimer(fuelTimer); 
                 } else {
                     //Ripristino il gioco
                     gameplay.resetGame();
@@ -84,13 +81,14 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 stopTimer(elementHitTimer);
             }
         }
-
-        player.detractFuel(1);
-        gameplay.refreshFuel(player.getFuel(), player.getFuelMax());
     }//end actionPerformed()
 
     public KeyboardEvents(Gameplay gameplay) {
-        setGameplay(gameplay);
+        this.gameplay = gameplay;
+        matrix = gameplay.getMatrix();
+        inventory = gameplay.getInventory();
+        player = gameplay.getPlayer();
+        popUp.setGameplay(gameplay);
     }//End constructor
 
     public void setGameplay(Gameplay gameplay) {
