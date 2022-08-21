@@ -2,6 +2,7 @@ package minermania.graphics;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.Graphics;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -12,25 +13,30 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
+import javax.swing.UIManager;
+import javax.swing.UnsupportedLookAndFeelException;
 import javax.swing.plaf.basic.BasicProgressBarUI;
+import static minermania.graphics.DrawingPanel.HEIGHT;
+import static minermania.graphics.DrawingPanel.WIDTH;
+import static minermania.graphics.DrawingPanel.resizeImage;
 
 public class TopPanel extends JPanel {
 
     private JProgressBar hardness = new JProgressBar(0, 100);
     private JProgressBar fuel = new JProgressBar(0, 100);
-    
+
     private static final int ICONHEIGHTWIDHT = 30;
 
     private JLabel stonesIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     private JLabel coinsIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     private JLabel diamondsIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    
+
     private JLabel stonesJLabel = new JLabel("0");
     private JLabel coinsJLabel = new JLabel("0");
     private JLabel diamondsJLabel = new JLabel("0");
-    
+    private BufferedImage backgroundTopPanel;
+
     public TopPanel() {
-        
         add(hardness);
         add(fuel);
         add(stonesIcon);
@@ -96,13 +102,25 @@ public class TopPanel extends JPanel {
         hardness.setString("Durezza: 0");
         hardness.setUI(uiHardness);
     }
-    
-    private ImageIcon getImageIcon(String path, int width, int height){
-        BufferedImage bImage = new BufferedImage(width, height, BufferedImage.TRANSLUCENT);
+
+    private ImageIcon getImageIcon(String path, int width, int height) {
+        BufferedImage bImage = new BufferedImage(width, height, BufferedImage.OPAQUE);
         try {
             bImage = DrawingPanel.resizeImage(ImageIO.read(new File(path)), width, height);
-        } catch (IOException ex) {}
+        } catch (IOException ex) {
+        }
         return new ImageIcon(bImage);
     }
 
-}
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.setColor(new Color(255, 255, 255));
+        g.fillRect(0, 0, 1060, 44);
+    }//end method paintComponent()
+
+    public void resetUI() {
+        repaint();
+    }
+
+}//end class

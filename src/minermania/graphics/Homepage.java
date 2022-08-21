@@ -1,6 +1,5 @@
 package minermania.graphics;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -20,7 +19,6 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
-import minermania.events.KeyboardEvents;
 import minermania.events.PopUp;
 import minermania.Matrix;
 import minermania.player.Player;
@@ -29,13 +27,15 @@ import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import minermania.json.ReadJSON;
+import minermania.json.WriteJSON;
 import minermania.sounds.ThreadAudio;
 
 public class Homepage extends JPanel implements ChangeListener {
 
     private static int volume = 4;
-    
-    ThreadAudio audioTest = new ThreadAudio("./src/minermania/sounds/clip/sound_test.wav", 10000);
+    public static boolean inOptions = true;
+
+    private ThreadAudio audioTest = new ThreadAudio("./src/minermania/sounds/clip/sound_test.wav", 10000);
 
     private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/newGame.png"));
     private JButton btnResumeGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/resume.png"));
@@ -43,6 +43,9 @@ public class Homepage extends JPanel implements ChangeListener {
     private JButton btnQuit = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
     private JButton btnQuitOptions = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
     private JButton btnBack = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/back.png"));
+
+    private JButton btnSaveGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/save.png"));
+    private JButton btnPlay = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/play.png"));
 
     private Inventory inventory;
     private Matrix matrix;
@@ -54,13 +57,13 @@ public class Homepage extends JPanel implements ChangeListener {
     private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, -40, 6, volume);
     private JLabel labelVolume = new JLabel("Imposta il volume");
 
-    JPanel jpanel = new JPanel();
+    private JPanel jpanel = new JPanel();
 
-    JPanel jPanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
-    JPanel jPanelOptions = new JPanel(new GridLayout(0, 1, 20, 1));
-    JPanel jPanelOptionsImage = new JPanel(new GridLayout(0, 1, 1, 1));
-    JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
-    JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
+    private JPanel jPanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
+    private JPanel jPanelOptions = new JPanel(new GridLayout(0, 1, 20, 1));
+    private JPanel jPanelOptionsImage = new JPanel(new GridLayout(0, 1, 1, 1));
+    private JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
+    private JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
 
     public Homepage(Gameplay gameplay) {
         setGameplay(gameplay);
@@ -81,6 +84,8 @@ public class Homepage extends JPanel implements ChangeListener {
         btnBack.addActionListener(e -> backHandler());
         btnQuit.addActionListener(e -> quitHandler());
         btnQuitOptions.addActionListener(e -> quitHandler());
+        btnPlay.addActionListener(e -> playHandler());
+        btnSaveGame.addActionListener(e -> saveHandler());
 
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnNewGame);
@@ -96,7 +101,7 @@ public class Homepage extends JPanel implements ChangeListener {
         jPanelSettings(jpanel);
         jPanelSettings(jPanelButton);
         jPanelSettings(jPanelOptions);
-        
+
         //jpanel.setBackground(new Color(0,0,0,255));
         //jpanelImpostazioni.setBackground(new Color(0,0,0,255));
     }//end constructor
@@ -177,8 +182,9 @@ public class Homepage extends JPanel implements ChangeListener {
     private void newGameHandler() {
         jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
+        inOptions = false;
         //Avvio la schermata del gioco
-        gameplay.setVisible();
+        gameplay.setVisibleGame();
     }//end method newGameHandler()
 
     private void resumeGameHandler() {
@@ -205,14 +211,17 @@ public class Homepage extends JPanel implements ChangeListener {
         }
         jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
-        gameplay.setVisible();
+        inOptions = false;
+
+        gameplay.setVisibleGame();
     }//end method resumeGameHandler()
 
     private void optionsHandler() {
         jPanelButton.setVisible(false);
+
         //Apro il file e lo stream audio (ma non lo avvio)
         audioTest.setTestAudio();
-        
+
         jPanelOptions.setVisible(true);
         btnBack.grabFocus();
     }//end method impostazioniHandler()
@@ -221,9 +230,9 @@ public class Homepage extends JPanel implements ChangeListener {
         jPanelOptions.setVisible(false);
         //Chiudo il file e lo stream audio
         audioTest.testAudioStop();
-                
+
         jPanelButton.setVisible(true);
-        btnNewGame.grabFocus();
+        btnOptions.grabFocus();
     }//end method backHandler()
 
     private void quitHandler() {
@@ -237,9 +246,71 @@ public class Homepage extends JPanel implements ChangeListener {
         //Avvio l'audio in loop
         audioTest.testAudioLoop();
     }//end method stateChanged()
-    
-    public static float getVolume(){
-        return (float)volume;
+
+    public static float getVolume() {
+        return (float) volume;
     }//end method getVolume()
 
+    //--------------------------------------------------------------------------
+    // Sezione Homepage di quando si preme esce in game
+    public void setVisibleOptionsESC(Gameplay gameplay) {
+        setGameplay(gameplay);
+        jpanel.setVisible(true);
+        setOptionESC();
+        repaint();
+    }
+
+    private void setOptionESC() {
+        buttonSettings(btnSaveGame);
+        buttonSettings(btnPlay);
+
+        //Ordino e rimuovo i pulsanti non utili
+        //Rimuovo i bottoni al jpanel adibito per i pulsanti
+        jPanelButton.remove(btnNewGame);
+        jPanelButton.remove(btnResumeGame);
+        jPanelButton.remove(btnOptions);
+        jPanelButton.remove(btnQuit);
+
+        //Aggiungo i bottoni al jpanel adibito per i pulsanti
+        jPanelButton.add(btnPlay);
+        jPanelButton.add(btnSaveGame);
+        jPanelButton.add(btnOptions);
+        jPanelButton.add(btnQuit);
+
+        jPanelButton.setVisible(true);
+        
+        jpanel.add(jPanelButton);
+        
+        inOptions = true;
+        btnPlay.grabFocus();
+    }
+
+    private void playHandler() {
+        jpanel.remove(jPanelButton);
+        jPanelButton.setVisible(false);
+        jpanel.setVisible(false);
+        inOptions = false;
+
+        //Avvio la schermata del gioco
+        gameplay.setVisibleGame();
+    }
+
+    private void saveHandler() {
+        try {
+            new WriteJSON().writeFile(matrix, inventory, player);
+        } catch (IOException ex) {
+            String message = "Errore nel salvataggio del gioco";
+            //showPopUpErrorMessage(message, title, setIconPopUp("noSavedGame.png"));
+        }
+
+        jpanel.remove(jPanelButton);
+        jPanelButton.setVisible(false);
+        jpanel.setVisible(false);
+        inOptions = false;
+
+        //Avvio la schermata del gioco
+        gameplay.setVisibleGame();
+    }
+    //--------------------------------------------------------------------------
+    
 }//end class

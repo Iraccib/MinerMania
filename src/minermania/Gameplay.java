@@ -100,8 +100,12 @@ public class Gameplay {
         return MainGUI.isRendering();
     }
     
-    public void setVisible(){
-        gui.setVisibleGame();
+    public void setVisibleGame(){
+        gui.setVisibleDrawingPanel();
+    }
+    
+    public void setVisibleOptions(){
+        gui.setVisibleHomepage(this);
     }
 
-}
+}//end class
