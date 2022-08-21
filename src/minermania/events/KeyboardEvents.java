@@ -11,13 +11,13 @@ import minermania.player.Player;
 import minermania.player.Inventory;
 import minermania.graphics.DrawingPanel;
 import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
-import minermania.graphics.MainGUI;
 import minermania.placeables.Placeable;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import minermania.Gameplay;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXSHOP;
+import minermania.graphics.Homepage;
 import minermania.sounds.ThreadAudio;
 
 public class KeyboardEvents implements KeyListener, ActionListener {
@@ -27,7 +27,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     public static final int MILLIS_HIT_DELAY = 150;
 
     private Matrix matrix;
-    private MainGUI gui;
     private Player player;
     private Inventory inventory;
     public static final int STEP = 1;
@@ -48,10 +47,13 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     private Timer elementHitTimer = new Timer(MILLIS_HIT_DELAY, this);
 
     private Gameplay gameplay;
-    
 
     @Override
     public void actionPerformed(ActionEvent e) {
+
+        if (Homepage.inOptions) {
+            return;
+        }
 
         if (e.getSource() == this.fuelTimer) {
             //Timer carburante
@@ -67,11 +69,11 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 } else {
                     //Ripristino il gioco
                     gameplay.resetGame();
-                    setGameplay();
+                    setGameplay(gameplay);
                 }
             }
         }
-        
+
         //Utilità: sincronizza le hit ai blocchi con il clock del timer
         //Dopo due cicli di clock il timer viene spento.
         if (e.getSource() == this.elementHitTimer) {
@@ -87,22 +89,23 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     }//end actionPerformed()
 
     public KeyboardEvents(Gameplay gameplay) {
-        this.gameplay = gameplay;
-        setGameplay();
+        setGameplay(gameplay);
     }//End constructor
 
-    public void setGameplay() {
+    public void setGameplay(Gameplay gameplay) {
+        this.gameplay = gameplay;
         matrix = gameplay.getMatrix();
         inventory = gameplay.getInventory();
         player = gameplay.getPlayer();
         popUp.setGameplay(gameplay);
+        gameplay.refreshGUI(matrix, player);
         startTimer(fuelTimer);
     }//End method setAttributi()
 
     @Override
     public void keyPressed(KeyEvent e) {
 
-        if (!gameplay.isRendering()) {
+        if (!gameplay.isRendering() && !Homepage.inOptions) {
             //Se eseguo tasti diversi da E ed ESC allora ho un interazione con la matrice
             if ((e.getKeyCode() != KeyEvent.VK_E) && (e.getKeyCode() != KeyEvent.VK_ESCAPE)) {
                 actionMatrixPlayer(e);
@@ -116,8 +119,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                         break;
                     case KeyEvent.VK_ESCAPE:
                         stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
-                        actionSaveGameExit();
-                        startTimer(fuelTimer);
+                        gameplay.setVisibleOptions();
                         break;
                 }
             }
@@ -131,7 +133,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     public void stopTimer(Timer timer) {
         timer.stop();
     }
-    
+
     //Si occupa di avviare l'audio del blocco (NON vuoto) toccato
     private void audioStart() {
         //Controllo se NON è un elemento vuoto e se ha durezza >0
@@ -147,7 +149,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         elementColumn = player.getX(); //Numero della colonna dell'elemento sulla matrice
         Xmatrix = matrix.getX();
         Ymatrix = matrix.getY();
-        
+
         keyCheck(e);
 
         //Ricavo l'elemento che sto colpendo
@@ -175,7 +177,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 ableToHit = true;
             }
         }
-        
+
         gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
         gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
         gameplay.refreshGUI(matrix, player);
@@ -248,10 +250,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
         gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
     }//end method actionGasStationShopUpgradeStation()
-
-    public void actionSaveGameExit() {
-        popUp.ESCPressed();
-    }//end method actionSaveGameExit()
 
     @Override
     public void keyTyped(KeyEvent e) {

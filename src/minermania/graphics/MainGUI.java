@@ -38,7 +38,14 @@ public class MainGUI extends JFrame {
         homepage = new Homepage(gameplay);
         homepage.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
         
+        
+        drawingPanel.setBackground(Color.DARK_GRAY);
+        drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        
         contPane.add(homepage);
+        
+        keyboardEvents = new KeyboardEvents(gameplay);
+        addKeyListener(keyboardEvents);
         
         pack();
 
@@ -72,24 +79,30 @@ public class MainGUI extends JFrame {
         drawingPanel.setTexturesPack(id);
     }
     
-    public void setVisibleGame(){
+    public void setVisibleDrawingPanel(){
         contPane.remove(homepage);
-        
-        drawingPanel.setBackground(Color.DARK_GRAY);
-        drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
         
         contPane.add(topPanel);
         contPane.add(drawingPanel);
         
+        topPanel.resetUI();
+        
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
-        keyboardEvents = new KeyboardEvents(gameplay);
-        addKeyListener(keyboardEvents);
+        resetParameter();
+    }
+    
+    public void setVisibleHomepage(Gameplay gameplay){
+        contPane.remove(drawingPanel);
+        contPane.remove(topPanel);
+        
+        contPane.add(homepage);
+        homepage.setVisibleOptionsESC(gameplay);
     }
     
     //Ripristino i parametri contenuti nella classe keyboardEvents.java
     public void resetParameter(){
-        keyboardEvents.setGameplay();
+        keyboardEvents.setGameplay(gameplay);
     }
 
 }//end class

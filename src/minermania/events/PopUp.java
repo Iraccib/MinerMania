@@ -78,7 +78,7 @@ public class PopUp {
 
     public int showPopUpTextures(Icon icona) {
         Object initialSelectionValue = 1;
-        return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, CHOICESTEXTURE, CHOICESTEXTURE[0]));
+        return Integer.parseInt((String) JOptionPane.showInputDialog(null, "Seleziona la texture dei blocchi e giocatore", "Upgrade Station", JOptionPane.QUESTION_MESSAGE, icona, CHOICESTEXTURE, CHOICESTEXTURE[0]));
     }
     
     public void showPopUpDead(String message, String title, String pathIcon) {
@@ -92,7 +92,7 @@ public class PopUp {
         if (fuel == 0) {
             if (!inventory.detractCoins(FUELCOST)) {
                 message = "Monete NON sufficienti";
-                showPopUpErrorMessage(message, title, setIconPopUp("noMonete.png"));
+                showPopUpErrorMessage(message, title, setIconPopUp("noCoins.png"));
             } else {
                 player.setFuel(player.getFuelMax());
             }
@@ -119,6 +119,7 @@ public class PopUp {
                 message = "NON hai abbastanza diamanti";
                 showPopUpErrorMessage(message, title, setIconPopUp("noDiamond.png"));
             } else {
+                System.out.println("Quantity "+quantity+", diamdond "+ Diamond.VALUE+", il tutto "+quantity * Diamond.VALUE);
                 inventory.addMultipleCoins(quantity * Diamond.VALUE);
             }
         }
@@ -143,7 +144,7 @@ public class PopUp {
                         //Controllo se ha abbastanza monete e faccio in caso l'upgrade
                         if (!upgrade.fuelUpgrade()) {
                             message = "NON hai abbastanza monete";
-                            showPopUpErrorMessage(message, title, setIconPopUp("noMonete.png"));
+                            showPopUpErrorMessage(message, title, setIconPopUp("noCoins.png"));
                         }
                     }
                 } else {
@@ -160,7 +161,7 @@ public class PopUp {
                     if (selectedUpgrade == 0) {
                         if (!upgrade.powerUpgrade()) {
                             message = "NON hai abbastanza monete";
-                            showPopUpErrorMessage(message, title, setIconPopUp("noMonete.png"));
+                            showPopUpErrorMessage(message, title, setIconPopUp("noCoins.png"));
                         }
                     }
                 } else {
@@ -186,34 +187,12 @@ public class PopUp {
                             gameplay.refreshGUI(matrix, player);
                         } else {
                             message = "NON hai abbastanza monete";
-                            showPopUpErrorMessage(message, title, setIconPopUp("noMonete.png"));
+                            showPopUpErrorMessage(message, title, setIconPopUp("noCoins.png"));
                         }
                     }
                 }
                 break;//End case 2 (Acquisto texture)
         }
     }//End method interazioneUpgradeStation()
-
-    public void ESCPressed() {
-        message = "Vuoi salvare il gioco?";
-        title = "MinerMania";
-        int saveGame = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("savedGame.png"), CHOICHES, CHOICHES[0]);
-        //Controllo se l'utente ha scelto di salvare il gioco
-        if (saveGame == 0) {//L'utente ha selezionato di voler salvare il gioco
-            try {
-                new WriteJSON().writeFile(matrix, inventory, player);
-            } catch (IOException ex) {
-                message = "Errore nel salvataggio del gioco";
-                showPopUpErrorMessage(message, title, setIconPopUp("noSavedGame.png"));
-            }
-        }
-        message = "Vuoi chiudere il gioco?";
-        int closeGame = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("closeGame.png"), CHOICHES, CHOICHES[0]);
-        //Controllo se l'utente ha scelto di chiudere il gioco
-        if (closeGame == 0) {//L'utente ha selezionato di voler chiudere il gioco
-            //Chiudio il gioco
-            System.exit(0);
-        }
-    }//end method interazioneESC()
 
 }//end class

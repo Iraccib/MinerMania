@@ -94,6 +94,9 @@ public class Gameplay {
         
         //Aggiorno la GUI
         refreshGUI(matrix, player);
+        gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
+        gui.updateTopPanelHardness(0, 100);
+        gui.updateTopPanelInventory(0, 0, 0);
     }
     
     //Metodo per sincronizzare il rendering tra i diversi Thread
@@ -101,8 +104,12 @@ public class Gameplay {
         return MainGUI.isRendering();
     }
     
-    public void setVisible(){
-        gui.setVisibleGame();
+    public void setVisibleGame(){
+        gui.setVisibleDrawingPanel();
+    }
+    
+    public void setVisibleOptions(){
+        gui.setVisibleHomepage(this);
     }
 
-}
+}//end class

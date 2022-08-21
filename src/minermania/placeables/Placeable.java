@@ -5,8 +5,11 @@ import minermania.placeables.elements.*;
 public class Placeable {
 
     //Attributi:
+    
+    //Posizione (riga, colonna) di un oggetto all'interno della matrice Matrix
     private int row;
     private int column;
+    
     private int hardness;
     private int hardnessMax;
 
@@ -16,6 +19,7 @@ public class Placeable {
     private int id;
 
     private String audioPathName;
+    
     //Metodi:
 
     //Costruttore

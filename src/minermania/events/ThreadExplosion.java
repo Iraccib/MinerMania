@@ -63,7 +63,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
         //Controllo se è morto il player
         if (isDead) {
             new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
-                    + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "dead.png");
+                    + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "gameOver.png");
             //Controllo se non ha diamanti
             if (!inventory.detractDiamonds(1)) {
                 //Ripristino il gioco
