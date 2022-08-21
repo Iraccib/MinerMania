@@ -4,18 +4,21 @@ import java.io.IOException;
 import java.nio.file.*;
 import static minermania.events.PopUp.CHOICESTEXTURE;
 import minermania.Matrix;
-import minermania.player.Player;
-import minermania.player.Inventory;
+import minermania.player.*;
 import org.json.simple.*;
 
 public class WriteJSON {
 
-    private final static String FILENAME = "./src/minermania/savegame/savegame.json";
+    //Attributi:
+    
+    //Pathname in cui si trova il salvataggio
+    private final static String PATHNAME = "./src/minermania/savegame/savegame.json";
 
     private JSONObject jsonObject;
+    
+    //Metodi:
 
-    //Metodo per creare un file contenente stato del gioco (per ora solo la matrice)
-    //Bisogna gestire l'eccezione
+    //Metodo per creare un file contenente stato del gioco
     public void writeFile(Matrix matrix, Inventory inventory, Player player) throws IOException {
 
         //Creo il JSON
@@ -26,10 +29,9 @@ public class WriteJSON {
 
         //Scrivo il file
         try {
-            Path path = Paths.get(FILENAME);
+            Path path = Paths.get(PATHNAME);
             Files.writeString(path, jsonString);
         } catch (IOException e) {
-            //To do
         }
 
     }//End constructor
@@ -39,17 +41,17 @@ public class WriteJSON {
         //Creo l'oggetto JSON
         jsonObject = new JSONObject();
 
-        //Aggiungo l'attributo array matrice
+        //Aggiungo l'attributo array matrix
         jsonObject.put("matrix", createMatrixJSON(matrix));
-        //Aggiungo l'attributo array inventario
+        //Aggiungo l'attributo array inventory
         jsonObject.put("inventory", createInventoryJSON(inventory));
-        //Aggiungo l'attributo array giocatore
+        //Aggiungo l'attributo array player
         jsonObject.put("player", createPlayerJSON(player));
 
         return jsonObject;
     }
 
-    //Restituisce sotto formato JSONArray la matrice
+    //Restituisce sotto formato JSONArray la matrice matrix
     private JSONArray createMatrixJSON(Matrix matrix) {
 
         //Creo un array basato sulle righe della matrice
@@ -80,7 +82,7 @@ public class WriteJSON {
         return rowsArray;
     }
 
-    //Restituisce sotto formato JSONArray l'inventario
+    //Restituisce sotto formato JSONArray l'inventario inventory
     private JSONArray createInventoryJSON(Inventory inventory) {
 
         JSONArray inventoryJSONArray = new JSONArray();
@@ -97,6 +99,7 @@ public class WriteJSON {
         return inventoryJSONArray;
     }
 
+    //Restituisce sotto formato JSONArray il giocatore player
     private JSONArray createPlayerJSON(Player player) {
 
         JSONArray playerJSONArray = new JSONArray();

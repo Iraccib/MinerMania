@@ -10,21 +10,26 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.plaf.basic.BasicProgressBarUI;
+import static minermania.events.PopUp.ICONSPATH;
 
 public class TopPanel extends JPanel {
+    
+    //Attributi:
 
     private JProgressBar hardness = new JProgressBar(0, 100);
     private JProgressBar fuel = new JProgressBar(0, 100);
     
     private static final int ICONHEIGHTWIDHT = 30;
 
-    private JLabel stonesIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    private JLabel coinsIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    private JLabel diamondsIcon = new JLabel(getImageIcon("./src/minermania/graphics/textures/icons/diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel stonesIcon = new JLabel(getImageIcon(ICONSPATH + "stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel coinsIcon = new JLabel(getImageIcon(ICONSPATH + "coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
+    private JLabel diamondsIcon = new JLabel(getImageIcon(ICONSPATH + "diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     
     private JLabel stonesJLabel = new JLabel("0");
     private JLabel coinsJLabel = new JLabel("0");
     private JLabel diamondsJLabel = new JLabel("0");
+    
+    //Metodi:
     
     public TopPanel() {
         

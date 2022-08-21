@@ -22,6 +22,8 @@ import static minermania.events.KeyboardEvents.FUELCOST;
 public class PopUp {
 
     public static final String[] CHOICESTEXTURE = {"1", "2", "3", "4", "5", "6"};
+    
+    public static final String ICONSPATH = "./src/minermania/graphics/textures/icons/";
 
     public static final Object[] CHOICHES = {"Si", "No"};
     private String message;
@@ -59,7 +61,7 @@ public class PopUp {
     }
 
     public ImageIcon setIconPopUp(String path) {
-        return new ImageIcon(KeyboardEvents.class.getResource("../graphics/textures/icons/" + path));
+        return new ImageIcon(ICONSPATH + path);
     }
 
     public int showPopUpStoneInsertValue(Icon icona) {

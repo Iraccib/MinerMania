@@ -18,6 +18,8 @@ public class Bomb extends Placeable {
     public static String AUDIOEXPLOSIONPATHNAME = "./src/minermania/sounds/clip/explosion.wav";
     //-----------------------------------
     
+    //true -> la bomba è accesa e sta per esplodere
+    //false -> la bomba è spenta
     private boolean status = false;
     
     //Metodi:

@@ -6,14 +6,14 @@ import java.io.IOException;
 import static minermania.events.PopUp.CHOICESTEXTURE;
 import org.json.simple.*;
 import org.json.simple.parser.JSONParser;
-
 import minermania.Matrix;
-import minermania.player.Player;
-import minermania.player.Inventory;
+import minermania.player.*;
 import org.json.simple.parser.ParseException;
 
 public class ReadJSON {
 
+    //Attributi:
+    
     public final static String FILENAME = "./src/minermania/savegame/savegame.json";
     public final static String FILENAME_DEFAULTVALUE = "./src/minermania/savegame/default_value.json";
 
@@ -23,10 +23,13 @@ public class ReadJSON {
 
     private JSONParser parser = new JSONParser();
     private JSONObject jsonObject;
+    
+    //Metodi:
 
     //Metodo che legge il contenuto di un salvataggio
     public boolean readFile() {
 
+        //Prelevo il contenuto del file specificato da FILENAME sottoforma di stringa e lo salvo in content
         String content;
         try {
             Path filePath = Path.of(FILENAME);
@@ -52,6 +55,8 @@ public class ReadJSON {
 
     //Leggo i valori di default del giocatore ed inventario
     public void readDefaultValue() {
+        
+        //Prelevo il contenuto del file specificato da FILENAME_DEFAULTVALUE sottoforma di stringa e lo salvo in content
         String content;
         try {
             Path filePath = Path.of(FILENAME_DEFAULTVALUE);
@@ -68,16 +73,17 @@ public class ReadJSON {
         readPlayerJSON();
     }
 
-    //Restituisce un oggetto Matrice
+    //Restituisce un oggetto Matrix
     public Matrix getMatrix() {
         return matrix;
     }
 
-    //Restituisce un oggetto Inventario
+    //Restituisce un oggetto Inventory
     public Inventory getInventory() {
         return inventory;
     }
 
+    //Restituisce un oggetto Player
     public Player getPlayer() {
         return player;
     }
@@ -90,6 +96,8 @@ public class ReadJSON {
         for (int i = 0; i < Matrix.ROWS; i++) {
             JSONArray columnsArray = (JSONArray) rowsArray.get(i);
             for (int j = 0; j < Matrix.COLUMNS; j++) {
+                
+                //Lego lo stato (id, durezza) di ogni elemento salvato e lo inserisco nella matrice Matrix
 
                 JSONObject elements = (JSONObject) columnsArray.get(j);
                 int id = ((Long) elements.get("id")).intValue();
@@ -105,7 +113,6 @@ public class ReadJSON {
     private void readInventoryJSON() {
         JSONArray inventoryJSONArray = new JSONArray();
         inventoryJSONArray = (JSONArray) jsonObject.get("inventory");
-        /*DA SISTEMARE, troppo manuale*/
         JSONObject inventoryJSONObject = (JSONObject) inventoryJSONArray.get(0);
         int stones = ((Long) inventoryJSONObject.get("stones")).intValue();
         int coins = ((Long) inventoryJSONObject.get("coins")).intValue();
@@ -115,6 +122,7 @@ public class ReadJSON {
 
     }//End method readJSONInventario()
 
+    //Leggo  lo stato del giocatore salvato nel file e ci costruisco un nuovo giocatore
     private void readPlayerJSON() {
         JSONArray playerJSONArray = new JSONArray();
         playerJSONArray = (JSONArray) jsonObject.get("player");
