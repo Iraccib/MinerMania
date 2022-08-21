@@ -66,6 +66,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 if (inventory.detractDiamonds(1)) {
                     player.setFuel(player.getFuelMax());
                     startTimer(fuelTimer);
+                    gameplay.refreshTopPanel();
                 } else {
                     //Ripristino il gioco
                     gameplay.resetGame();

@@ -208,6 +208,7 @@ public class Homepage extends JPanel implements ChangeListener {
             gameplay.setInventory(inventory);
 
             gameplay.refreshGUI(matrix, player);
+            gameplay.refreshTopPanel();
         }
         jpanel.remove(jPanelButton);
         jpanel.setVisible(false);

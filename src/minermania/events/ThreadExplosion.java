@@ -69,6 +69,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
                 //Ripristino il gioco
                 gameplay.resetGame();
             }
+            gameplay.refreshTopPanel();
         }
 
     }

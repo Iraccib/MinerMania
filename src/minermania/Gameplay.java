@@ -68,6 +68,12 @@ public class Gameplay {
         gui.updateTopPanelInventory(stones, coins, diamonds);
     }
     
+    public void refreshTopPanel(){
+        gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
+        gui.updateTopPanelInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+        gui.updateTopPanelHardness(0, 100);
+    }
+    
     public void refreshTexturesPack(int id){
         gui.setTexturePack(id);
         player.selectTexture(id);
@@ -94,9 +100,7 @@ public class Gameplay {
         
         //Aggiorno la GUI
         refreshGUI(matrix, player);
-        gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
-        gui.updateTopPanelHardness(0, 100);
-        gui.updateTopPanelInventory(0, 0, 0);
+        refreshTopPanel();
     }
     
     //Metodo per sincronizzare il rendering tra i diversi Thread
