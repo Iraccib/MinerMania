@@ -14,9 +14,8 @@ import javax.swing.plaf.basic.BasicProgressBarUI;
 import static minermania.events.PopUp.ICONSPATH;
 
 public class TopPanel extends JPanel {
-    
-    //Attributi:
 
+    //Attributi:
     private JProgressBar hardness = new JProgressBar(0, 100);
     private JProgressBar fuel = new JProgressBar(0, 100);
 
@@ -25,15 +24,13 @@ public class TopPanel extends JPanel {
     private JLabel stonesIcon = new JLabel(getImageIcon(ICONSPATH + "stone.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     private JLabel coinsIcon = new JLabel(getImageIcon(ICONSPATH + "coins.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
     private JLabel diamondsIcon = new JLabel(getImageIcon(ICONSPATH + "diamond.png", ICONHEIGHTWIDHT, ICONHEIGHTWIDHT));
-    
+
     private JLabel stonesJLabel = new JLabel("0");
     private JLabel coinsJLabel = new JLabel("0");
     private JLabel diamondsJLabel = new JLabel("0");
     private BufferedImage backgroundTopPanel;
 
-    
     //Metodi:
-    
     public TopPanel() {
         add(hardness);
         add(fuel);
@@ -42,29 +39,33 @@ public class TopPanel extends JPanel {
         add(coinsIcon);
         add(coinsJLabel);
         add(diamondsIcon);
-            add(diamondsJLabel);
+        add(diamondsJLabel);
         setUIProgressBar();
-    }
+    }//end constructor
 
-    public void updateCarburante(int carburante, int carburanteMax) {
-        this.fuel.setMaximum(carburanteMax);
-        this.fuel.setValue(carburante);
-    }
+    //Aggiorno il carburante sulla JProgressBar
+    public void updateFuel(int fuel, int fuelMax) {
+        this.fuel.setMaximum(fuelMax);
+        this.fuel.setValue(fuel);
+    }//end method updateFuel()
 
-    public void updateDurezza(int durezza, int durezzaMax) {
-        this.hardness.setMaximum(durezzaMax);
-        this.hardness.setValue(durezza);
-        if (durezzaMax != 0) {
-            this.hardness.setString("Durezza: " + (durezza * 100 / durezzaMax) + "%");
+    //Aggiorno la durezza sulla JProgressBar
+    public void updateHardness(int hardness, int hardnessMax) {
+        this.hardness.setMaximum(hardnessMax);
+        this.hardness.setValue(hardness);
+        if (hardnessMax != 0) {
+            this.hardness.setString("Durezza: " + (hardness * 100 / hardnessMax) + "%");
         }
-    }
+    }//end method updateHardness()
 
-    public void updateInventario(int stones, int coins, int diamonds) {
+    //Aggiorno l'inventario
+    public void updateInventory(int stones, int coins, int diamonds) {
         this.stonesJLabel.setText(String.valueOf(stones));
         this.coinsJLabel.setText(String.valueOf(coins));
         this.diamondsJLabel.setText(String.valueOf(diamonds));
-    }
+    }//end method updateInventory()
 
+    //Modifico l'interfaccia visiva delle JProgressBar
     private void setUIProgressBar() {
         hardness.setStringPainted(true);
         hardness.setBackground(Color.RED);
@@ -99,16 +100,18 @@ public class TopPanel extends JPanel {
         hardness.setStringPainted(true);
         hardness.setString("Durezza: 0");
         hardness.setUI(uiHardness);
-    }
+    }//end method setUIProgressBar()
 
+    //Restituisce un ImageIcon del path ricevuto, con le relative misure
     private ImageIcon getImageIcon(String path, int width, int height) {
         BufferedImage bImage = new BufferedImage(width, height, BufferedImage.OPAQUE);
         try {
             bImage = DrawingPanel.resizeImage(ImageIO.read(new File(path)), width, height);
         } catch (IOException ex) {
+            //to do
         }
         return new ImageIcon(bImage);
-    }
+    }//end method getImageIcon()
 
     @Override
     protected void paintComponent(Graphics g) {
@@ -119,6 +122,6 @@ public class TopPanel extends JPanel {
 
     public void resetUI() {
         repaint();
-    }
+    }//end method resetUI()
 
 }//end class

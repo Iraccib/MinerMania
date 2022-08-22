@@ -19,24 +19,27 @@ public class Upgrade {
         this.inventory = inventory;
     }
 
-    public int getPowerStatus() {
+    //Restituisce il quantitativo di potenza del nuovo upgrade
+    public int getPowerUpgrade() {
         for (int i = 0; i < FUELPOWERUPGRADE.length - 1; i++) {
             if (player.getPower() == FUELPOWERUPGRADE[i]) {
                 return FUELPOWERUPGRADE[i + 1];
             }
         }
         return -1; //Sei già al livello massimo
-    }
-
+    }//end method getPowerUpgrade()
+    
+    //Restituisce il quantitativo di carburante del nuovo upgrade
     public int getFuelUpgrade() {
         for (int i = 0; i < FUELPOWERUPGRADE.length - 1; i++) {
             if (player.getFuelMax() == FUELPOWERUPGRADE[i] * 1000) {
-                return FUELPOWERUPGRADE[i + 1] * 1000;
+                return FUELPOWERUPGRADE[i + 1] * 1000; //*1000 perchè ha una scala differente rispetto alla potenza
             }
         }
         return -1; //Sei già al livello massimo
-    }
+    }//end method getFuelUpgrade()
 
+    //Effettua l'upgrade del carburante, se si hanno abbastanza coins
     public boolean fuelUpgrade() {
         if (inventory.detractCoins(UPGRADECOST[getFuelID()])) {
             player.setFuelMax(getFuelUpgrade());
@@ -44,16 +47,18 @@ public class Upgrade {
             return true;
         }
         return false;
-    }
+    }//end method fuelUpgrade()
 
+    //Effettua l'upgrade della potenza, se si hanno abbastanza coins
     public boolean powerUpgrade() {
         if (inventory.detractCoins(UPGRADECOST[getPowerID()])) {
-            player.setPower(getPowerStatus());
+            player.setPower(getPowerUpgrade());
             return true;
         }
         return false;
-    }
+    }//end method powerUpgrade()
 
+    //Restituisce l'indice (dell'array) del livello attuale 
     public int getFuelID() {
         for (int i = 0; i < FUELPOWERUPGRADE.length; i++) {
             if (getFuelUpgrade() == FUELPOWERUPGRADE[i] * 1000) {
@@ -61,22 +66,24 @@ public class Upgrade {
             }
         }
         return 0;
-    }
+    }//end method getFuelID()
 
+    //Restituisce l'indice (dell'array) del livello attuale 
     public int getPowerID() {
         for (int i = 0; i < FUELPOWERUPGRADE.length; i++) {
-            if (getPowerStatus() == FUELPOWERUPGRADE[i]) {
+            if (getPowerUpgrade() == FUELPOWERUPGRADE[i]) {
                 return i - 1;
             }
         }
         return 0;
-    }
+    }//end method getPowerID()
 
     //Controllo se la texture richiesta è sbloccata
     public boolean isTextureUnlocked(int id) {
         return player.isTextureUnlocked(id) == 1;
     }
 
+    //Acquisto la texture se si hanno abbastanza coins
     public boolean buyTexture() {
         return inventory.detractCoins(TEXTURECOST);
     }

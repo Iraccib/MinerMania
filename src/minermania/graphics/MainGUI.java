@@ -57,15 +57,15 @@ public class MainGUI extends JFrame {
     }
 
     public void updateTopPanelFuel(int fuel, int fuelMax) {
-        this.topPanel.updateCarburante(fuel, fuelMax);
+        this.topPanel.updateFuel(fuel, fuelMax);
     }
 
     public void updateTopPanelHardness(int hardness, int hardnessMax) {
-        this.topPanel.updateDurezza(hardness, hardnessMax);
+        this.topPanel.updateHardness(hardness, hardnessMax);
     }
 
     public void updateTopPanelInventory(int stones, int coins, int diamonds) {
-        this.topPanel.updateInventario(stones, coins, diamonds);
+        this.topPanel.updateInventory(stones, coins, diamonds);
     }
 
     public void setTexturePack(int id) {

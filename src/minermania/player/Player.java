@@ -3,20 +3,19 @@ package minermania.player;
 public class Player {
 
     //Attributi:
-    
     //Indicano rispettivamente colonna e riga della matrice Matrix in cui si trova il giocatore
     private int x;
     private int y;
-    
+
     private int fuel;
     private int fuelMax;
-    
+
     //Orientamento/direzione del giocatore
     private static int playerStatus;
     private static int oldPlayerStatus = 0;
-    
+
     private int textureSelected = 1;
-    
+
     //Potenza di scavo dello strumento utilizzato (danno ai blocchi)
     private int power;
 
@@ -75,7 +74,7 @@ public class Player {
     public static int getPlayerDirection() {
         return playerStatus;
     }
-    
+
     public void setOldPlayerDirection(int status) {
         oldPlayerStatus = status;
     }
@@ -92,10 +91,8 @@ public class Player {
         return textureSelected;
     }
 
-    /*
-    Metodo per detrarre carburante. 
-    Se il carburante da sottrarre è superiore a quello posseduto il metodo ritorna 0, altrimenti 1.
-     */
+    //Metodo per detrarre carburante. 
+    //Se il carburante da sottrarre è superiore a quello posseduto il metodo ritorna false, altrimenti true.
     public boolean detractFuel(int fuel) {
         if (fuel <= this.fuel) {
             this.fuel = this.fuel - fuel;

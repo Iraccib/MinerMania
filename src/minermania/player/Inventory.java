@@ -44,10 +44,8 @@ public class Inventory {
         diamonds = 0;
     }
 
-    /*
-    Metodo per sottrarre pietre dall'inventario. 
-    Se le pietre da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
-     */
+    //Metodo per sottrarre pietre dall'inventario. 
+    //Se le pietre da sottrarre sono superiori a quelle possedute il metodo ritorna false, altrimenti true.
     public boolean detractStones(int stones) {
         if (stones <= this.stones) {
             this.stones = this.stones - stones;
@@ -57,10 +55,6 @@ public class Inventory {
         }
     }
 
-    /*
-    Metodo per sottrarre monete dall'inventario. 
-    Se le monete da sottrarre sono superiori a quelle possedute il metodo ritorna 0, altrimenti 1.
-     */
     public boolean detractCoins(int coins) {
         if (coins <= this.coins) {
             this.coins = this.coins - coins;
@@ -70,10 +64,6 @@ public class Inventory {
         }
     }
 
-    /*
-    Metodo per sottrarre diamanti dall'inventario. 
-    Se i diamanti da sottrarre sono superiori a quelli posseduti il metodo ritorna 0, altrimenti 1.
-     */
     public boolean detractDiamonds(int diamonds) {
         if (diamonds <= this.diamonds) {
             this.diamonds = this.diamonds - diamonds;

@@ -5,11 +5,10 @@ import minermania.placeables.elements.*;
 public class Placeable {
 
     //Attributi:
-    
     //Posizione (riga, colonna) di un oggetto all'interno della matrice Matrix
     private int row;
     private int column;
-    
+
     private int hardness;
     private int hardnessMax;
 
@@ -19,9 +18,8 @@ public class Placeable {
     private int id;
 
     private String audioPathName;
-    
-    //Metodi:
 
+    //Metodi:
     //Costruttore
     public Placeable(int row, int column, int hardness, int id, String audioPathName) {
         this.row = row;
@@ -60,10 +58,8 @@ public class Placeable {
         return hardnessMax;
     }
 
-    /*
-    Metodo per detrarre durezza dai materiali.
-    Ritorna la durezza rimanente
-     */
+    //Metodo per detrarre durezza dai materiali.
+    //Ritorna la durezza rimanente
     public int detractHardness(int power) {
         if (power < hardness) {
             hardness = hardness - power;

@@ -12,17 +12,15 @@ import minermania.json.WriteJSON;
 public class Gameplay {
 
     //Attributi:
-    
     private Matrix matrix;
     private Player player;
     private Inventory inventory;
     private MainGUI gui;
     KeyboardEvents keyboardEvents;
-    
+
     //Metodi:
-    
     //Costruttore 1, utile per creare un nuovo gameplay
-    public Gameplay(){
+    public Gameplay() {
         keyboardEvents = new KeyboardEvents(this);
         gui = new MainGUI(keyboardEvents, this);
     }
@@ -34,11 +32,11 @@ public class Gameplay {
         this.inventory = inventory;
         this.gui = gui;
     }
-    
-    public void newGame(){
+
+    public void newGame() {
         matrix = new Matrix();
         matrix.createMatrix();
-        
+
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
         readJSON.readDefaultValue();
@@ -52,10 +50,11 @@ public class Gameplay {
 
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
         player.setXY(Matrix.COLUMNS / 2, -1);
-        
+
+        //Setto i parametri ed avvio il gioco
         keyboardEvents.setGameplay(this);
-    }
-    
+    }//end method newGame()
+
     public boolean resumeGame() {
         PopUp popUp = new PopUp();
         ReadJSON readJSON = new ReadJSON();
@@ -65,24 +64,24 @@ public class Gameplay {
             player = readJSON.getPlayer();
             inventory = readJSON.getInventory();
 
+            //Centratura
             matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-
-            //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
             player.setXY(Matrix.COLUMNS / 2, -1);
 
+            //Aggiorno l'intera interfaccia
             refreshGUI(matrix, player);
             refreshTopPanel();
-            
+
             keyboardEvents.setGameplay(this);
-            
+
             return true;
         } else {
             popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
             return false;
         }
-    }//end method resumeGameHandler()
-    
-    public boolean saveGame(){
+    }//end method resumeGame()
+
+    public boolean saveGame() {
         WriteJSON writeJSON = new WriteJSON();
         return writeJSON.writeFile(matrix, inventory, player);
     }
@@ -91,7 +90,7 @@ public class Gameplay {
         return matrix;
     }
 
-    public void setMatrix(Matrix matrix ){
+    public void setMatrix(Matrix matrix) {
         this.matrix = matrix;
     }
 
@@ -122,7 +121,7 @@ public class Gameplay {
     public void refreshFuel() {
         gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
     }
-    
+
     public void refreshHardness(int hardness, int hardnessMax) {
         gui.updateTopPanelHardness(hardness, hardnessMax);
     }
@@ -130,14 +129,15 @@ public class Gameplay {
     public void refreshInventory(int stones, int coins, int diamonds) {
         gui.updateTopPanelInventory(stones, coins, diamonds);
     }
-    
-    public void refreshTopPanel(){
+
+    public void refreshTopPanel() {
         gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
         gui.updateTopPanelInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
         gui.updateTopPanelHardness(0, 100);
     }
-    
-    public void refreshTexturesPack(int id){
+
+    //Imposta la texture (materiali/giocatore) selezionata
+    public void refreshTexturesPack(int id) {
         gui.setTexturePack(id);
         player.selectTexture(id);
     }
@@ -157,18 +157,19 @@ public class Gameplay {
         //Centratura
         matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
         player.setXY(Matrix.COLUMNS / 2, -1);
-        
-        //Aggiorno la GUI
+
+        //Aggiorno l'interfaccia
         refreshGUI(matrix, player);
         refreshTopPanel();
     }
-    
+
     //Metodo per sincronizzare il rendering tra i diversi Thread
-    public boolean isRendering(){
+    public boolean isRendering() {
         return MainGUI.isRendering();
     }
-    
-    public void setVisibleOptions(){
+
+    //Rende visibile le impostazioni (in game).
+    public void setVisibleOptions() {
         gui.setVisibleHomepage(this);
     }
 

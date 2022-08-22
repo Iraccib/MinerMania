@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.sound.sampled.*;
+import static minermania.graphics.Homepage.MINIMUM_VOLUME;
 import minermania.placeables.elements.Bomb;
 
 public class AudioPlayer {
@@ -17,7 +18,6 @@ public class AudioPlayer {
     private DataLine.Info dataLineInfo;
     private String checkAudioPathName;
     private FloatControl gainControl;
-    private float previousVolume = 0;
     private float currentVolume = 0;
     
     //Metodi:
@@ -27,6 +27,7 @@ public class AudioPlayer {
         try {
             //Mi salvo il path dell'audio
             checkAudioPathName = audioPathName;
+            //Recupero il file audio
             audioFile = new File(audioPathName);
             //Apro l'InputStream
             ais = AudioSystem.getAudioInputStream(audioFile);
@@ -37,12 +38,12 @@ public class AudioPlayer {
             //Imposto l'inizio dell'audio nel frame 0
             audioClip.setFramePosition(0);
 
+            //Prendo il controllo su gain master
             gainControl = (FloatControl) audioClip.getControl(FloatControl.Type.MASTER_GAIN);
-
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException ex) {
             //TODO
         }
-    }//End class
+    }//end class
 
     //Riproduco l'audio
     public void start() {
@@ -58,8 +59,10 @@ public class AudioPlayer {
         if (checkAudioPathName.equals(Bomb.AUDIOPATHNAME) || checkAudioPathName.equals(Bomb.AUDIOEXPLOSIONPATHNAME)) {
             running = false; //Voglio che finisce prima (i file durano più di 2 secondi)
         }
-
+        
+        //Controllo l'integrità di audioClip e se la traccia è finita
         if (audioClip != null && !running) {
+            //Imposto la clip nel frame 0
             audioClip.setFramePosition(0);
             //Fermo la riproduzione dell'audio
             audioClip.stop();
@@ -86,7 +89,9 @@ public class AudioPlayer {
     //Imposta il volume
     public void setVolume(float volume) {
         currentVolume = volume;
-        if (currentVolume == -40) {
+        //L'audio essendo logaritmico va da una scala da -80 a 6
+        //Controllo se arrivo al valore minimo della JSliderBar
+        if (currentVolume == MINIMUM_VOLUME) {
             currentVolume = -80; //muto l'audio
         }
         gainControl.setValue(currentVolume);

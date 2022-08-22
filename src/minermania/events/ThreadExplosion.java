@@ -14,7 +14,9 @@ import java.sql.Timestamp;
 
 public class ThreadExplosion extends Thread implements ActionListener {
 
-    public static final int MILLISEXPLOSION = 2000;
+    //Attributi:
+    //Costante in ms che quantifica al durata dell'esplosione
+    public static final int MILLISEXPLOSION = 2*1000;
 
     private Timer explosionTimer = new Timer(MILLISEXPLOSION, this);
 
@@ -24,38 +26,45 @@ public class ThreadExplosion extends Thread implements ActionListener {
     private Player player;
     private Gameplay gameplay;
 
+    //Metodi:
     public ThreadExplosion(Bomb bomba, Gameplay gameplay) {
         this.bomb = bomba;
         this.gameplay = gameplay;
+        //Assegno un nome al Thread del tipo: "Thread Explosion 2022-12-31 11:01:13.984"
         String timestamp = new Timestamp(System.currentTimeMillis()).toString();
         this.setName("Thread Explosion " + timestamp);
         setGameplay();
     }//end constructor
 
+    //Metodo per salvare gli attributi
     private void setGameplay() {
         matrix = gameplay.getMatrix();
         inventory = gameplay.getInventory();
         player = gameplay.getPlayer();
-    }//end method setAttributi()
+    }//end method setGameplay()
 
     @Override
-    public void run() { //Metodo richiamato con il .start()
+    public void run() { //Metodo richiamato con il .start() del thread
         explosionTimer.start();
     }
 
+    //Metodo richiamato dal timer
     @Override
     public void actionPerformed(ActionEvent e) {
+        //Faccio esplodere la bomba a livello logico
         boolean isDead = matrix.explosion(bomb, player, inventory);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
         new ThreadAudio(Bomb.AUDIOEXPLOSIONPATHNAME, MILLISEXPLOSION).start();
+        //Aggiorno l'inventario con i blocchi rotti dalla bomba
         gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
 
         //Verifico se qualche Thread sta renderizzando
         if (!MainGUI.isRendering()) {
-            //Nessuno sta renderizzando
+            //Nessuno sta renderizzando, allora avvio il rendering
             gameplay.refreshGUI(matrix, player);
         }
-
+        
+        //Fermo il timer
         explosionTimer.stop();
         //Imposto lo spegnimento della bomba
         bomb.setBombStatus(false);
@@ -69,6 +78,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
                 //Ripristino il gioco
                 gameplay.resetGame();
             }
+            //Aggiorno il topPanel con su scritto i diamanti rimanenti
             gameplay.refreshTopPanel();
         }
 

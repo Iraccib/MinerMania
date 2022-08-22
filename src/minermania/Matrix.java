@@ -21,7 +21,7 @@ public class Matrix {
     //----------------------------------------------
 
     private Placeable[][] placeablesMatrix;
-    
+
     //Array di probabilità comulativa
     private int[] CDFarray;
 
@@ -32,9 +32,8 @@ public class Matrix {
     //Rappresentano rispettivamente il numero di colonna e riga del blocco situato in alto a sinistra dello schermo in cui la matrice dovrà spostarsi (utile per conferire un'animazione alla matrice)
     private int targetX;
     private int targetY;
-    
-    //Metodi:
 
+    //Metodi:
     public Matrix() {
         placeablesMatrix = new Placeable[ROWS][COLUMNS]; //Inizializzazione Matrice
         createCDFarray();
@@ -53,7 +52,7 @@ public class Matrix {
                 CDFarray[0] = PDFarray[i];
             }
         }
-    }
+    }//end method createCDFarray
 
     //Metodo per generare un ID casuale secondo le probabilità dei diversi materiali
     public int getRandomID() {
@@ -61,7 +60,7 @@ public class Matrix {
         int nRandom = ((int) (Math.random() * 100)) % 100;
 
         int id = 0;
-                
+
         for (int i = 0; i < PDFarray.length; i++) {
             //Controllo in quale elemento (di probabilità) entra nRandom
             if (nRandom <= CDFarray[i]) {
@@ -69,7 +68,7 @@ public class Matrix {
                 break;
             }
         }
-        
+
         return id;
     }// end method getRandomID()
 
@@ -80,7 +79,7 @@ public class Matrix {
         switch (id) {
             case Dirt.ID:
                 //Terra selezionata 
-               setElement(new Dirt(row, column));
+                setElement(new Dirt(row, column));
                 break;
             case Stone.ID:
                 //Pietra selezionata
@@ -110,11 +109,6 @@ public class Matrix {
         }
     }
 
-    //Inserisce un elemento all'interno della matrice placeablesMatrix
-    public void setElement(Placeable element) {
-        placeablesMatrix[element.getRow()][element.getColumn()] = element;
-    }
-
     //Dispone gli elementi nella matrice placeablesMatrix secondo le loro probabilità
     public void createMatrix() {
         for (int i = 0; i < ROWS; i++) {
@@ -123,6 +117,11 @@ public class Matrix {
             }
         }
     } //end method createMatrix()
+
+    //Inserisce un elemento all'interno della matrice placeablesMatrix
+    public void setElement(Placeable element) {
+        placeablesMatrix[element.getRow()][element.getColumn()] = element;
+    }
 
     //Metodo per gestire le esplosioni
     //Restituisce true se muore il personaggio
@@ -172,7 +171,7 @@ public class Matrix {
                 }
             }
         }
-        
+
         //Anche la bomba viene trasformata in vuoto
         createElement(0, element.getRow(), element.getColumn());
         return isDead;

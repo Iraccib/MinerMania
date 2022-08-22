@@ -26,6 +26,8 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private static int volume = 4;
     public static boolean inOptions = true;
+    public static final int MINIMUM_VOLUME = -40;
+    public static final int MAXIMUM_VOLUME = 6;
 
     private ThreadAudio audioTest = new ThreadAudio("./src/minermania/sounds/clip/sound_test.wav", 10000);
 
@@ -43,7 +45,7 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private static BufferedImage backgroundTexture;
 
-    private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, -40, 6, volume);
+    private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volume);
     private JLabel labelVolume = new JLabel("Imposta il volume");
 
     private JPanel jpanel = new JPanel();

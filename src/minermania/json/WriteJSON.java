@@ -10,50 +10,12 @@ import org.json.simple.*;
 public class WriteJSON {
 
     //Attributi:
-    
     //Pathname in cui si trova il salvataggio
     private final static String PATHNAME = "./src/minermania/savegame/savegame.json";
 
     private JSONObject jsonObject;
-    
+
     //Metodi:
-
-    //Metodo per creare un file contenente stato del gioco
-    public boolean writeFile(Matrix matrix, Inventory inventory, Player player) {
-
-        //Creo il JSON
-        jsonObject = createJSON(matrix, inventory, player);
-
-        //Converto il JSON in String
-        String jsonString = JSONtoString(jsonObject);
-
-        //Scrivo il file
-        try {
-            Path path = Paths.get(PATHNAME);
-            Files.writeString(path, jsonString);
-        } catch (IOException e) {
-            return false;
-        }
-        
-        return true;
-
-    }//End constructor
-
-    //Restituisce il JSON contenente gli attributi matrice/inventario
-    private JSONObject createJSON(Matrix matrix, Inventory inventory, Player player) {
-        //Creo l'oggetto JSON
-        jsonObject = new JSONObject();
-
-        //Aggiungo l'attributo array matrix
-        jsonObject.put("matrix", createMatrixJSON(matrix));
-        //Aggiungo l'attributo array inventory
-        jsonObject.put("inventory", createInventoryJSON(inventory));
-        //Aggiungo l'attributo array player
-        jsonObject.put("player", createPlayerJSON(player));
-
-        return jsonObject;
-    }
-
     //Restituisce sotto formato JSONArray la matrice matrix
     private JSONArray createMatrixJSON(Matrix matrix) {
 
@@ -70,7 +32,7 @@ public class WriteJSON {
 
                 //Inserisco nell'oggetto i due attributi
                 placeableJSONObject.put("id", matrix.getPlaceable(i, j).getID());
-                
+
                 //Durezza
                 placeableJSONObject.put("h", matrix.getPlaceable(i, j).getHardness());
 
@@ -126,9 +88,44 @@ public class WriteJSON {
         return playerJSONArray;
     }
 
+    //Restituisce il JSON contenente gli attributi matrice/inventario
+    private JSONObject createJSON(Matrix matrix, Inventory inventory, Player player) {
+        //Creo l'oggetto JSON
+        jsonObject = new JSONObject();
+
+        //Aggiungo l'attributo array matrix
+        jsonObject.put("matrix", createMatrixJSON(matrix));
+        //Aggiungo l'attributo array inventory
+        jsonObject.put("inventory", createInventoryJSON(inventory));
+        //Aggiungo l'attributo array player
+        jsonObject.put("player", createPlayerJSON(player));
+
+        return jsonObject;
+    }
+
     //Converto l'oggetto JSON in String
     private String JSONtoString(JSONObject jsonObject) {
         return jsonObject.toJSONString();
     }
 
-}
+    //Metodo per creare un file contenente lo stato del gioco
+    //Restituisce true se la scrittura avviene con successo, sennò restituisce false
+    public boolean writeFile(Matrix matrix, Inventory inventory, Player player) {
+        //Creo il JSON
+        jsonObject = createJSON(matrix, inventory, player);
+
+        //Converto il JSON in String
+        String jsonString = JSONtoString(jsonObject);
+
+        //Scrivo il file
+        try {
+            Path path = Paths.get(PATHNAME);
+            Files.writeString(path, jsonString);
+        } catch (IOException e) {
+            return false;
+        }
+
+        return true;
+    }//end metohd writeFile()
+
+}//end class

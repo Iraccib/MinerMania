@@ -13,7 +13,6 @@ import org.json.simple.parser.ParseException;
 public class ReadJSON {
 
     //Attributi:
-    
     public final static String FILENAME = "./src/minermania/savegame/savegame.json";
     public final static String FILENAME_DEFAULTVALUE = "./src/minermania/savegame/default_value.json";
 
@@ -23,12 +22,63 @@ public class ReadJSON {
 
     private JSONParser parser = new JSONParser();
     private JSONObject jsonObject;
-    
+
     //Metodi:
+    //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
+    private void readMatrixJSON() {
+        JSONArray rowsArray = new JSONArray();
+        rowsArray = (JSONArray) jsonObject.get("matrix");
+
+        for (int i = 0; i < Matrix.ROWS; i++) {
+            JSONArray columnsArray = (JSONArray) rowsArray.get(i);
+            for (int j = 0; j < Matrix.COLUMNS; j++) {
+                //Lego lo stato (id, h) di ogni elemento salvato e lo inserisco nella matrice Matrix
+                JSONObject elements = (JSONObject) columnsArray.get(j);
+                //Leggo lo stato id
+                int id = ((Long) elements.get("id")).intValue();
+                //Leggo lo stato h (che sta per hardness)
+                int hardness = ((Long) elements.get("h")).intValue();
+
+                matrix.createElement(id, i, j);
+                matrix.getPlaceable(i, j).setHardness(hardness);
+            }
+        }
+    }//end method readJSONMatrice()
+
+    //Leggo lo stato dell'Inventario salvato nel file e ci costruisco un nuovo inventario
+    private void readInventoryJSON() {
+        JSONArray inventoryJSONArray = new JSONArray();
+        inventoryJSONArray = (JSONArray) jsonObject.get("inventory");
+        JSONObject inventoryJSONObject = (JSONObject) inventoryJSONArray.get(0);
+        int stones = ((Long) inventoryJSONObject.get("stones")).intValue();
+        int coins = ((Long) inventoryJSONObject.get("coins")).intValue();
+        int diamonds = ((Long) inventoryJSONObject.get("diamonds")).intValue();
+
+        inventory = new Inventory(stones, coins, diamonds);
+    }//end method readJSONInventario()
+
+    //Leggo lo stato del Giocatore salvato nel file e ci costruisco un nuovo giocatore
+    private void readPlayerJSON() {
+        JSONArray playerJSONArray = new JSONArray();
+        playerJSONArray = (JSONArray) jsonObject.get("player");
+
+        JSONObject playerJSONObject = (JSONObject) playerJSONArray.get(0);
+        int fuel = ((Long) playerJSONObject.get("fuel")).intValue();
+        int power = ((Long) playerJSONObject.get("power")).intValue();
+        int fuelMax = ((Long) playerJSONObject.get("fuelMax")).intValue();
+
+        //Leggo le texture sbloccate dal giocatore
+        JSONArray unlockedTextures = (JSONArray) playerJSONObject.get("unlockedTextures");
+        int[] unlockedTexturesArray = new int[CHOICESTEXTURE.length];
+        for (int i = 0; i < unlockedTexturesArray.length; i++) {
+            unlockedTexturesArray[i] = ((Long) unlockedTextures.get(i)).intValue();
+        }
+
+        player = new Player(fuel, power, fuelMax, unlockedTexturesArray);
+    }//end method readJSONGiocatore()
 
     //Metodo che legge il contenuto di un salvataggio
     public boolean readFile() {
-
         //Prelevo il contenuto del file specificato da FILENAME sottoforma di stringa e lo salvo in content
         String content;
         try {
@@ -47,15 +97,12 @@ public class ReadJSON {
 
         //Leggo lo stato del giocatore salvato
         readPlayerJSON();
-        
 
         return true; //Ritorna true se non riscontra errori
-
-    }//End method readFile()
+    }//end method readFile()
 
     //Leggo i valori di default del giocatore ed inventario
     public void readDefaultValue() {
-        
         //Prelevo il contenuto del file specificato da FILENAME_DEFAULTVALUE sottoforma di stringa e lo salvo in content
         String content;
         try {
@@ -71,7 +118,7 @@ public class ReadJSON {
 
         //Leggo lo stato del giocatore salvato
         readPlayerJSON();
-    }
+    }//end method readDefaultValue()
 
     //Restituisce un oggetto Matrix
     public Matrix getMatrix() {
@@ -88,58 +135,4 @@ public class ReadJSON {
         return player;
     }
 
-    //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
-    private void readMatrixJSON() {
-        JSONArray rowsArray = new JSONArray();
-        rowsArray = (JSONArray) jsonObject.get("matrix");
-
-        for (int i = 0; i < Matrix.ROWS; i++) {
-            JSONArray columnsArray = (JSONArray) rowsArray.get(i);
-            for (int j = 0; j < Matrix.COLUMNS; j++) {
-                
-                //Lego lo stato (id, durezza) di ogni elemento salvato e lo inserisco nella matrice Matrix
-
-                JSONObject elements = (JSONObject) columnsArray.get(j);
-                int id = ((Long) elements.get("id")).intValue();
-                int hardness = ((Long) elements.get("h")).intValue();
-
-                matrix.createElement(id, i, j);
-                matrix.getPlaceable(i, j).setHardness(hardness);
-            }
-        }
-    }//End method readJSONMatrice()
-
-    //Leggo  lo stato dell'inventario salvato nel file e ci costruisco un nuovo inventario
-    private void readInventoryJSON() {
-        JSONArray inventoryJSONArray = new JSONArray();
-        inventoryJSONArray = (JSONArray) jsonObject.get("inventory");
-        JSONObject inventoryJSONObject = (JSONObject) inventoryJSONArray.get(0);
-        int stones = ((Long) inventoryJSONObject.get("stones")).intValue();
-        int coins = ((Long) inventoryJSONObject.get("coins")).intValue();
-        int diamonds = ((Long) inventoryJSONObject.get("diamonds")).intValue();
-
-        inventory = new Inventory(stones, coins, diamonds);
-
-    }//End method readJSONInventario()
-
-    //Leggo  lo stato del giocatore salvato nel file e ci costruisco un nuovo giocatore
-    private void readPlayerJSON() {
-        JSONArray playerJSONArray = new JSONArray();
-        playerJSONArray = (JSONArray) jsonObject.get("player");
-
-        JSONObject playerJSONObject = (JSONObject) playerJSONArray.get(0);
-        int fuel = ((Long) playerJSONObject.get("fuel")).intValue();
-        int power = ((Long) playerJSONObject.get("power")).intValue();
-        int fuelMax = ((Long) playerJSONObject.get("fuelMax")).intValue();
-
-        //Leggo le texture sbloccate dal giocatore
-        JSONArray unlockedTextures = (JSONArray) playerJSONObject.get("unlockedTextures");
-        int[] unlockedTexturesArray = new int[CHOICESTEXTURE.length];
-        for (int i = 0; i < unlockedTexturesArray.length; i++) {
-            unlockedTexturesArray[i] = ((Long) unlockedTextures.get(i)).intValue();
-        }
-
-        player = new Player(fuel, power, fuelMax, unlockedTexturesArray);
-    }//End method readJSONGiocatore()
-
-}
+}//end class

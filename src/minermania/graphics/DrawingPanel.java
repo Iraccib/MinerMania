@@ -21,22 +21,31 @@ import minermania.player.Player;
 
 public class DrawingPanel extends JPanel implements ActionListener {
 
+    //Attributi;
+    //Dimensioni interfaccia
     public static final int WIDTH = 1056; //x48 1056
     public static final int HEIGHT = 960;
 
+    //Dimensioni texture blocchi e sole
     public static final int TEXTUREHEIGHTWIDHT = 48;//x48
     public static final int SUNMOONHEIGHTWIDHT = 100;
+
+    //Costanti
     public static final int ELEMENTSONSCREEN = WIDTH / TEXTUREHEIGHTWIDHT;
     public static final int DEFAULTTEXTURE = 1;
+
+    //Dimensioni strutture
     public static final int UNITDIMENSIONXGAS = 2;
     public static final int UNITDIMENSIONYGAS = 3;
     public static final int UNITDIMENSIONXSHOP = 4;
     public static final int UNITDIMENSIONYSHOP = 3;
 
+    //Percorsi relativi noti ricorrenti
     private static final String TEXTURESFOLDERPATH = "./src/minermania/graphics/textures/";
     private static final String BACKGROUNDFOLDERPATH = "background/";
     private static final String ELEMENTSFOLDERPATH = "textureElements/texturePack";
 
+    //Oggetti adibiti all'immagine dei blocchi/sfondo/strutture
     private static BufferedImage emptyTexture = new BufferedImage(TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT, BufferedImage.TRANSLUCENT);
     private static BufferedImage dirtTexture;
     private static BufferedImage stoneTexture;
@@ -45,9 +54,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private static BufferedImage bombTexture;
     private static BufferedImage snowTexture;
     private static BufferedImage playerTexture;
-
     private static BufferedImage backgroundTexture;
-
     private static BufferedImage asStationTexture;
     private static BufferedImage shopTexture;
     private static BufferedImage ugradeStationTexture;
@@ -57,34 +64,27 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
     private String playerTexturePath = Player.TEXTUREPATH + DEFAULTTEXTURE + Player.PLAYERSTATUSARRAY[0];
 
+    //Colori per lo sfondo e atributi per gestire il colore dello sfondo
     private Color skyColor;
-
     private Color dayColor = new Color(1, 170, 255);
-
     private Color nightColor = new Color(0, 51, 102);
-
-    private int XMatrix;
-    private int YMatrix;
-
-    private int targetXMatrice;
-    private int targetYMatrice;
-
-    private int stepX;
-    private int stepY;
-
-    private Timer animationTimer = new Timer(1, this);
     private Timer nightDayTimer = new Timer(60 * 1000, this);
-
-    private static final int TOTALCICLECOUNT = 48;
-
-    private static final int STEP = TEXTUREHEIGHTWIDHT / TOTALCICLECOUNT;
-
-    private int cicleCount;
-
-    private static boolean rendering = false;
-
     private boolean isDay = true;
 
+    //Attributi per gestire le animazioni
+    private Timer animationTimer = new Timer(1, this);
+    private static final int TOTALCICLECOUNT = 48;
+    private static final int STEP = TEXTUREHEIGHTWIDHT / TOTALCICLECOUNT;
+    private int cicleCount;
+    private static boolean rendering = false;
+    private int XMatrix;
+    private int YMatrix;
+    private int targetXMatrice;
+    private int targetYMatrice;
+    private int stepX;
+    private int stepY;
+    
+    //Metodi:
     public DrawingPanel() {
         setTexturesPack(1);
         setBackgroundTexture(4);
@@ -93,11 +93,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
         nightDayTimer.start();
     }//end constructor
 
+    //Metodo richiamato dai timer attivi nella classe
     @Override
     public void actionPerformed(ActionEvent e) {
-
+        //Controllo da chi è stato richiamato il metodo
         if (e.getSource() == this.animationTimer) {
-
             //Timer animazioni
             if (cicleCount == TOTALCICLECOUNT) {
                 //L'animazione della matrice è completa, stoppo il timer
@@ -118,11 +118,10 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 setDay(isDay);
             }
         }
-        
     }//end actionPerformed()
 
+    //Funzione per impostare il giorno o la notte
     public void setDay(boolean isDay) {
-
         if (isDay) {
             skyColor = dayColor;
             //Sole
@@ -132,13 +131,61 @@ public class DrawingPanel extends JPanel implements ActionListener {
             //Luna
             setBackgroundTexture(5);
         }
-    }
+    }//end method setDay()
+
+    //Metodo per impostare la texture del sole/luna
+    public void setBackgroundTexture(int textureID) {
+
+        String backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/background" + textureID + ".png";
+        try { //Gestione delle texture
+            backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
+        } catch (IOException e) {
+        }
+    }//end method setBackgroundTexture()
+
+    //Metodo per impostare la texturePack dei blocchi e giocatore
+    public void setTexturesPack(int texturePackID) {
+
+        String bombTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/bomb.png";
+        String diamondTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/diamond.png";
+        String snowTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/snow.png";
+        String goldTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/gold.png";
+        String stoneTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/stone.png";
+        String dirtTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/dirt.png";
+        playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
+
+        try { //Gestione delle texture
+            dirtTexture = resizeImage(ImageIO.read(new File(dirtTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            stoneTexture = resizeImage(ImageIO.read(new File(stoneTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            goldTexture = resizeImage(ImageIO.read(new File(goldTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            diamondTexture = resizeImage(ImageIO.read(new File(diamondTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            bombTexture = resizeImage(ImageIO.read(new File(bombTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            snowTexture = resizeImage(ImageIO.read(new File(snowTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+            playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
+        } catch (IOException e) {
+        }
+    }//end method setTexturePack()
+
+    //Metodo per impostare le texture delle strutture
+    private void setStructure() {
+        String shopPath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "shop.png";
+        String gasStationPath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "gasStation.png";
+        String upgradeStationPath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "upgradeStation.png";
+        try { //Gestione delle texture
+            asStationTexture = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXGAS, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYGAS);
+            shopTexture = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
+            ugradeStationTexture = resizeImage(ImageIO.read(new File(upgradeStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
+        } catch (IOException e) {
+
+        }
+    }//end method setStructure()
 
     //Metodo per sincronizzare il rendering tra i diversi Thread
     public static boolean isRendering() {
         return rendering;
     }
 
+    //Si occupa di salvare e spostare la matrice, dal suo stato attuale al target (XMatrice -> targetXMatrice)
     public void setMatrix(Matrix matrix) {
         this.matrix = matrix;
         this.targetXMatrice = matrix.getTargetX();
@@ -168,15 +215,16 @@ public class DrawingPanel extends JPanel implements ActionListener {
             rendering = true;
             animationTimer.start();
         } else {
-            //System.out.println(this.matriceX + ", " + this.matriceY);
             repaint();
         }
-    }
+    }//end method setMatrice()
 
+    //Salvo il Player
     public void setPlayer(Player player) {
         this.player = player;
     }
 
+    //Metodo richiamato dai repaint(), si occupa di renderizzare l'interfaccia
     @Override
     public void paint(Graphics g) {
         super.paint(g);
@@ -187,10 +235,9 @@ public class DrawingPanel extends JPanel implements ActionListener {
         structureRendering(g2d);
         matrixRendering(g2d);
         playerRendering(g2d);
-
     }//end paint()
 
-    //Metodo per renderizzare Matrice, è necessario prima invocare il metodo setMatrice
+    //Metodo per renderizzare Matrix, è NECESSARIO prima invocare il metodo setMatrix
     private void matrixRendering(Graphics2D g) {
 
         //Indice i (righe/asseY), scorre solo le righe che entrano nel DrawingPanel
@@ -231,12 +278,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
                         break;
                 }
                 g.drawImage(texture, pixelX, pixelY, null);
-
             }
         }
+    }//end method matrixRendering()
 
-    }//end matrixRendering()
-
+    //Metodo per renderizzare Player, è NECESSARIO prima invocare il metodo setMatrix e setPlayer
     private void playerRendering(Graphics2D g) {
         int pixelX = (player.getX() - targetXMatrice) * TEXTUREHEIGHTWIDHT;
         int pixelY = (player.getY() - targetYMatrice) * TEXTUREHEIGHTWIDHT;
@@ -247,6 +293,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private Image updateImage() {
         //Controllo se il giocatore ha cambiato direzione
         if (Player.getOldPlayerDirection() != Player.getPlayerDirection()) {
+            //Solo se cambia posizione aggiorno l'immagine del giocatore
             try {
                 player.setOldPlayerDirection(Player.getPlayerDirection());
                 playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
@@ -258,39 +305,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
         return playerTexture;
     }//end method updateImage()
 
-    public void setTexturesPack(int texturePackID) {
-
-        String bombTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/bomb.png";
-        String diamondTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/diamond.png";
-        String snowTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/snow.png";
-        String goldTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/gold.png";
-        String stoneTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/stone.png";
-        String dirtTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/dirt.png";
-        playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
-
-        try { //Gestione delle texture
-            dirtTexture = resizeImage(ImageIO.read(new File(dirtTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-            stoneTexture = resizeImage(ImageIO.read(new File(stoneTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-            goldTexture = resizeImage(ImageIO.read(new File(goldTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-            diamondTexture = resizeImage(ImageIO.read(new File(diamondTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-            bombTexture = resizeImage(ImageIO.read(new File(bombTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-            snowTexture = resizeImage(ImageIO.read(new File(snowTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-            playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
-        } catch (IOException e) {
-        }
-    }//end method setTexturePack()
-
-    public void setBackgroundTexture(int textureID) {
-
-        String backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/background" + textureID + ".png";
-        try { //Gestione delle texture
-            backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
-        } catch (IOException e) {
-        }
-    }//end method setSfondo()
-
+    //Metodo che restituisce l'immagine scalata passato per oggetto
     public static BufferedImage resizeImage(BufferedImage originalImage, int width, int height) throws IOException {
-
         BufferedImage resizedImage = new BufferedImage(width, height, BufferedImage.TRANSLUCENT);
         Graphics2D graphics2D = resizedImage.createGraphics();
         graphics2D.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC);
@@ -299,6 +315,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         return resizedImage;
     }//end method resizeImage()
 
+    //Metodo per renderizzare lo sfondo e il sole/luna
     private void backgroundRendering(Graphics2D g2d) {
 
         //Controllo se la matrice non ricopre tutta la schermata
@@ -322,10 +339,10 @@ public class DrawingPanel extends JPanel implements ActionListener {
         }
     }//end method renderBackground()
 
+    //Metodo per renderizzare le strutture
     private void structureRendering(Graphics2D g2d) {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrix.getY() < 1) {
-
             int originalXStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXShop = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
             int originalXUpgradeStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
@@ -343,17 +360,4 @@ public class DrawingPanel extends JPanel implements ActionListener {
         }
     }//end method renderStructure()
 
-    private void setStructure() {
-        String shopPath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "shop.png";
-        String gasStationPath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "gasStation.png";
-        String upgradeStationPath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "upgradeStation.png";
-        try { //Gestione delle texture
-            asStationTexture = resizeImage(ImageIO.read(new File(gasStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXGAS, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYGAS);
-            shopTexture = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
-            ugradeStationTexture = resizeImage(ImageIO.read(new File(upgradeStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
-        } catch (IOException e) {
-
-        }
-    }//end method setStructure()
-
-}
+}//end class
