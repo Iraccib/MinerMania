@@ -62,7 +62,7 @@ public class Homepage extends JPanel implements ChangeListener {
         this.gameplay = gameplay;
         this.gui = gui;
 
-        setBackgroundTexture(3);
+        setBackgroundTexture(6);
 
         buttonSettings(btnNewGame);
         buttonSettings(btnResumeGame);
