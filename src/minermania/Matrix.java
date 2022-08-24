@@ -3,6 +3,7 @@ package minermania;
 import minermania.placeables.elements.*;
 import minermania.player.*;
 import minermania.placeables.Placeable;
+import static minermania.player.GameMode.MULTIPLIER_ELEMENTS_UPGRADE;
 
 public class Matrix {
 
@@ -155,7 +156,7 @@ public class Matrix {
                     switch (tempID) {
                         case Stone.ID:
                             //Pietra colpita
-                            inventory.addStone();
+                            inventory.addStones();
                             break;
                         case Gold.ID:
                             //Oro colpito
@@ -192,7 +193,7 @@ public class Matrix {
             switch (element.getID()) {
                 case Stone.ID:
                     //Pietra distrutta
-                    inventory.addStone();
+                    inventory.addStones();
                     break;
                 case Gold.ID:
                     //Oro distrutto

@@ -1,22 +1,30 @@
 package minermania.player;
 
-public class Upgrade {
-    
-    //Attributi:
+import static minermania.player.GameMode.MULTIPLIER_ELEMENTS_UPGRADE;
 
+public class Upgrade {
+
+    //Attributi:
     //STATIC FIELD
     public static final int[] FUELPOWERUPGRADE = {10, 15, 20, 25, 35, 50};
-    public static final int[] UPGRADECOST = {20, 30, 40, 50, 70, 100};
-    public static final int TEXTURECOST = 20;
+    public static int[] UPGRADECOST = {20, 30, 40, 50, 70, 100};
+    public static final int TEXTURECOST = 20 * MULTIPLIER_ELEMENTS_UPGRADE;
+    public static final int FUELCOST = 5 * MULTIPLIER_ELEMENTS_UPGRADE;
 
     private Player player;
     private Inventory inventory;
-    
-    //Metodi:
 
+    //Metodi:
     public Upgrade(Player player, Inventory inventory) {
         this.player = player;
         this.inventory = inventory;
+        inizializedCost();
+    }
+
+    private void inizializedCost() {
+        for (int i = 0; i < UPGRADECOST.length; i++) {
+            UPGRADECOST[i] *= MULTIPLIER_ELEMENTS_UPGRADE;
+        }
     }
 
     //Restituisce il quantitativo di potenza del nuovo upgrade
@@ -28,7 +36,7 @@ public class Upgrade {
         }
         return -1; //Sei già al livello massimo
     }//end method getPowerUpgrade()
-    
+
     //Restituisce il quantitativo di carburante del nuovo upgrade
     public int getFuelUpgrade() {
         for (int i = 0; i < FUELPOWERUPGRADE.length - 1; i++) {

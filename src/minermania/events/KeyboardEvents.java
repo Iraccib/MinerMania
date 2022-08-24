@@ -16,6 +16,8 @@ import minermania.Gameplay;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXSHOP;
 import minermania.graphics.Homepage;
+import static minermania.player.GameMode.MULTIPLIER_FUEL;
+import static minermania.player.GameMode.REDUCTION_TIMER;
 import minermania.sounds.ThreadAudio;
 
 public class KeyboardEvents implements KeyListener, ActionListener {
@@ -24,12 +26,12 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     //Costanti
     public static final int MILLIS_HIT_AUDIO = 1000;
     public static final int MILLIS_HIT_DELAY = 150;
-    public static final int FUELCOST = 5;
     public static final int STEP = 1;
+    public static final int QUANTITY_DETRACT_FUEL = 1;
 
     //Timer
     private Timer fuelTimer = new Timer(5, this);
-    private Timer elementHitTimer = new Timer(MILLIS_HIT_DELAY, this);
+    private Timer elementHitTimer;
 
     private int elementRow;
     private int elementColumn;
@@ -72,7 +74,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         //Controllo da chi è stato richiamato il metodo
         if (e.getSource() == this.fuelTimer) {
             //Timer carburante, detrae ad ogni clock del timer un certo quantitativo
-            if (player.detractFuel(1)) {
+            if (player.detractFuel(QUANTITY_DETRACT_FUEL*MULTIPLIER_FUEL)) {
                 gameplay.refreshFuel();
             } else {//Ho finito il carburante
                 //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
@@ -110,6 +112,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         player = gameplay.getPlayer();
         popUp.setGameplay(gameplay);
         gameplay.refreshGUI(matrix, player);
+        elementHitTimer = new Timer(MILLIS_HIT_DELAY/REDUCTION_TIMER, this);
         startTimer(fuelTimer);
     }//end method setGameplay()
 

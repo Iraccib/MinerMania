@@ -14,8 +14,8 @@ import minermania.player.Inventory;
 import minermania.player.Upgrade;
 import minermania.placeables.elements.Diamond;
 import minermania.placeables.elements.Stone;
+import static minermania.player.Upgrade.FUELCOST;
 import static minermania.player.Upgrade.UPGRADECOST;
-import static minermania.events.KeyboardEvents.FUELCOST;
 
 public class PopUp {
 
@@ -90,7 +90,7 @@ public class PopUp {
 
     //Metodo che gestisce l'interazione con la Gas Station
     public void gasStationAction() {
-        message = "Vuoi fare rifornimento? \n Costo: 5 monete";
+        message = "Vuoi fare rifornimento? \n Costo: " + FUELCOST + " monete";
         title = "Gas Station";
         int fuel = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("fuelTank.png"), CHOICHES, CHOICHES[0]);
         //Controllo se ha scelto di fare rifornimento (Si = 0, No = 1)

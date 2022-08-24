@@ -1,5 +1,7 @@
 package minermania.player;
 
+import static minermania.player.GameMode.MULTIPLIER_ELEMENTS_UPGRADE;
+
 public class Inventory {
 
     //Attributi:
@@ -24,16 +26,16 @@ public class Inventory {
 
     //_____________________________________________
     //Metodi per incrementare i singoli valori:
-    public void addStone() {
-        stones++;
+    public void addStones() {
+        this.stones += MULTIPLIER_ELEMENTS_UPGRADE;
     }
 
     public void addDiamonds() {
-        diamonds++;
+        this.diamonds += MULTIPLIER_ELEMENTS_UPGRADE;
     }
 
     public void addMultipleCoins(int coins) {
-        this.coins += coins;
+        this.coins += coins*MULTIPLIER_ELEMENTS_UPGRADE;
     }
     //_____________________________________________
 

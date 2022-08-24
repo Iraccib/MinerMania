@@ -20,6 +20,7 @@ import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
 import static minermania.graphics.DrawingPanel.resizeImage;
+import minermania.player.GameMode;
 import minermania.sounds.ThreadAudio;
 
 public class Homepage extends JPanel implements ChangeListener {
@@ -28,10 +29,12 @@ public class Homepage extends JPanel implements ChangeListener {
     public static boolean inOptions = true;
     public static final int MINIMUM_VOLUME = -40;
     public static final int MAXIMUM_VOLUME = 6;
+    public static boolean fastMode = false;
 
     private ThreadAudio audioTest = new ThreadAudio("./src/minermania/sounds/clip/sound_test.wav", 10000);
 
     private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/newGame.png"));
+    private JButton btnFastMode = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_Off.png"));
     private JButton btnResumeGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/resume.png"));
     private JButton btnOptions = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/options.png"));
     private JButton btnQuit = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
@@ -42,6 +45,7 @@ public class Homepage extends JPanel implements ChangeListener {
     private JButton btnPlay = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/play.png"));
 
     private Gameplay gameplay;
+    private GameMode gamemode;
 
     private static BufferedImage backgroundTexture;
 
@@ -55,7 +59,7 @@ public class Homepage extends JPanel implements ChangeListener {
     private JPanel jPanelOptionsImage = new JPanel(new GridLayout(0, 1, 1, 1));
     private JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
     private JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
-    
+
     MainGUI gui;
 
     public Homepage(Gameplay gameplay, MainGUI gui) {
@@ -65,6 +69,7 @@ public class Homepage extends JPanel implements ChangeListener {
         setBackgroundTexture(6);
 
         buttonSettings(btnNewGame);
+        buttonSettings(btnFastMode);
         buttonSettings(btnResumeGame);
         buttonSettings(btnOptions);
         buttonSettings(btnBack);
@@ -73,6 +78,7 @@ public class Homepage extends JPanel implements ChangeListener {
         //back.setBorderPainted(false);
 
         btnNewGame.addActionListener(e -> newGameHandler());
+        btnFastMode.addActionListener(e -> fastModeHandler());
         btnResumeGame.addActionListener(e -> resumeGameHandler());
         btnOptions.addActionListener(e -> optionsHandler());
         btnBack.addActionListener(e -> backHandler());
@@ -83,6 +89,7 @@ public class Homepage extends JPanel implements ChangeListener {
 
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnNewGame);
+        jPanelButton.add(btnFastMode);
         jPanelButton.add(btnResumeGame);
         jPanelButton.add(btnOptions);
         jPanelButton.add(btnQuit);
@@ -167,6 +174,7 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method settingsImpostazioni()
 
     private void newGameHandler() {
+        gamemode = new GameMode(fastMode);
         jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
         inOptions = false;
@@ -175,9 +183,21 @@ public class Homepage extends JPanel implements ChangeListener {
         gui.setVisibleDrawingPanel();
     }//end method newGameHandler()
 
-    private void resumeGameHandler(){
-        
-        if (gameplay.resumeGame()){
+    private void fastModeHandler() {
+        fastMode = !fastMode;
+        if (fastMode) {
+            //disegno immagine Fast Mode: ON
+            btnFastMode.setIcon(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_On.png"));
+        } else {
+            //disegno immagine Fast Mode: OFF
+            btnFastMode.setIcon(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_Off.png"));
+        }
+
+    }//end method fastModeHandler()
+
+    private void resumeGameHandler() {
+        if (gameplay.resumeGame()) {
+            gamemode = new GameMode(fastMode);
             jpanel.remove(jPanelButton);
             jpanel.setVisible(false);
             inOptions = false;
@@ -235,6 +255,7 @@ public class Homepage extends JPanel implements ChangeListener {
         //Ordino e rimuovo i pulsanti non utili
         //Rimuovo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.remove(btnNewGame);
+        jPanelButton.remove(btnFastMode);
         jPanelButton.remove(btnResumeGame);
         jPanelButton.remove(btnOptions);
         jPanelButton.remove(btnQuit);
@@ -246,14 +267,15 @@ public class Homepage extends JPanel implements ChangeListener {
         jPanelButton.add(btnQuit);
 
         jPanelButton.setVisible(true);
-        
+
         jpanel.add(jPanelButton);
-        
+
         inOptions = true;
         btnPlay.grabFocus();
     }
 
     private void playHandler() {
+
         jpanel.remove(jPanelButton);
         jPanelButton.setVisible(false);
         jpanel.setVisible(false);
@@ -264,9 +286,8 @@ public class Homepage extends JPanel implements ChangeListener {
     }
 
     private void saveHandler() {
-        
-        if (gameplay.saveGame()){
-            
+
+        if (gameplay.saveGame()) {
             //Salvataggio eseguito con successo
             jpanel.remove(jPanelButton);
             jPanelButton.setVisible(false);
@@ -275,11 +296,11 @@ public class Homepage extends JPanel implements ChangeListener {
 
             //Avvio la schermata del gioco
             gui.setVisibleDrawingPanel();
-        }else{
+        } else {
             //Salvataggio non eseguito
         }
 
     }
     //--------------------------------------------------------------------------
-    
+
 }//end class

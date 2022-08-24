@@ -11,12 +11,13 @@ import minermania.graphics.MainGUI;
 import minermania.placeables.elements.Bomb;
 import minermania.sounds.ThreadAudio;
 import java.sql.Timestamp;
+import static minermania.player.GameMode.REDUCTION_TIMER;
 
 public class ThreadExplosion extends Thread implements ActionListener {
 
     //Attributi:
     //Costante in ms che quantifica al durata dell'esplosione
-    public static final int MILLISEXPLOSION = 2*1000;
+    public static final int MILLISEXPLOSION = 2*1000/REDUCTION_TIMER;
 
     private Timer explosionTimer = new Timer(MILLISEXPLOSION, this);
 
