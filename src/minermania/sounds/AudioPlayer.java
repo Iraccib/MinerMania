@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.sound.sampled.*;
+import minermania.events.PopUp;
 import static minermania.graphics.Homepage.MINIMUM_VOLUME;
 import minermania.placeables.elements.Bomb;
 
@@ -41,7 +42,7 @@ public class AudioPlayer {
             //Prendo il controllo su gain master
             gainControl = (FloatControl) audioClip.getControl(FloatControl.Type.MASTER_GAIN);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException ex) {
-            //TODO
+            new PopUp().showPopUpException("Si è verificato un errore nella riproduzione degli effetti audio.\nSi prega di contattare gli sviluppatori");
         }
     }//end class
 
@@ -71,7 +72,7 @@ public class AudioPlayer {
                 //Chiudo lo stream
                 ais.close();
             } catch (IOException ex) {
-                Logger.getLogger(AudioPlayer.class.getName()).log(Level.SEVERE, null, ex);
+                new PopUp().showPopUpException("Si è verificato un errore nella riproduzione delle tracce audio.\nSi prega di contattare gli sviluppatori");
             }
             dispose();
         }
@@ -114,7 +115,7 @@ public class AudioPlayer {
             //Chiudo lo stream
             ais.close();
         } catch (IOException ex) {
-            Logger.getLogger(AudioPlayer.class.getName()).log(Level.SEVERE, null, ex);
+            new PopUp().showPopUpException("Si è verificato un errore nella riproduzione delle tracce audio.\nSi prega di contattare gli sviluppatori");
         }
         dispose();
     }

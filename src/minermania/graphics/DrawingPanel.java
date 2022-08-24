@@ -17,6 +17,7 @@ import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.Timer;
 import minermania.Matrix;
+import minermania.events.PopUp;
 import minermania.player.Player;
 
 public class DrawingPanel extends JPanel implements ActionListener {
@@ -140,6 +141,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         try { //Gestione delle texture
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture di sfondo.\nSi prega di contattare gli sviluppatori");
         }
     }//end method setBackgroundTexture()
 
@@ -163,6 +165,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             snowTexture = resizeImage(ImageIO.read(new File(snowTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
+             new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture degli elementi.\nSi prega di contattare gli sviluppatori");
         }
     }//end method setTexturePack()
 
@@ -176,7 +179,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             shopTexture = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
             ugradeStationTexture = resizeImage(ImageIO.read(new File(upgradeStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
         } catch (IOException e) {
-
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture delle strutture.\nSi prega di contattare gli sviluppatori");
         }
     }//end method setStructure()
 
@@ -299,7 +302,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
                 playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             } catch (IOException ex) {
-                Logger.getLogger(DrawingPanel.class.getName()).log(Level.SEVERE, null, ex);
+                new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture del giocatore.\nSi prega di contattare gli sviluppatori");
             }
         }
         return playerTexture;

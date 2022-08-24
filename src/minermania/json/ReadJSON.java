@@ -7,6 +7,7 @@ import static minermania.events.PopUp.CHOICESTEXTURE;
 import org.json.simple.*;
 import org.json.simple.parser.JSONParser;
 import minermania.Matrix;
+import minermania.events.PopUp;
 import minermania.player.*;
 import org.json.simple.parser.ParseException;
 
@@ -26,6 +27,7 @@ public class ReadJSON {
     //Metodi:
     //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
     private void readMatrixJSON() {
+       
         JSONArray rowsArray = new JSONArray();
         rowsArray = (JSONArray) jsonObject.get("matrix");
 
@@ -86,6 +88,7 @@ public class ReadJSON {
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura del salvataggio.\nSi prega di contattare gli sviluppatori");
             return false;
         }
 
@@ -110,7 +113,7 @@ public class ReadJSON {
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {
-            //To do
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura dei parametri di default.\nSi prega di contattare gli sviluppatori");
         }
 
         //Leggo lo stato dell'inventario salvato

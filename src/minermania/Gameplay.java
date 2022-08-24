@@ -1,3 +1,4 @@
+
 package minermania;
 
 import minermania.events.KeyboardEvents;
@@ -115,6 +116,10 @@ public class Gameplay {
     }
 
     public void refreshGUI(Matrix matrix, Player player) {
+        gui.updateGUI(matrix, player);
+    }
+    
+    public void refreshGUI(Player player) {
         gui.updateGUI(matrix, player);
     }
 

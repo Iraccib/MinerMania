@@ -19,6 +19,7 @@ import javax.swing.JSlider;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
+import minermania.events.PopUp;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import minermania.player.GameMode;
 import minermania.sounds.ThreadAudio;
@@ -128,6 +129,7 @@ public class Homepage extends JPanel implements ChangeListener {
         try { //Gestione delle img_templateTasti
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), 1060, 960);
         } catch (IOException e) {
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture di sfondo.\nSi prega di contattare gli sviluppatori");
         }
     }//end method setSfondo()
 
@@ -142,7 +144,7 @@ public class Homepage extends JPanel implements ChangeListener {
             optionsTemplateImage.setBorder(BorderFactory.createEmptyBorder());
 
         } catch (IOException ex) {
-            Logger.getLogger(Homepage.class.getName()).log(Level.SEVERE, null, ex);
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture delle opzioni.\nSi prega di contattare gli sviluppatori");
         }
 
         //Impostazioni dello slider
