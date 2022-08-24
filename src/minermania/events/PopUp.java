@@ -8,12 +8,8 @@ import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
 import minermania.Gameplay;
-import minermania.Matrix;
-import minermania.player.Player;
-import minermania.player.Inventory;
-import minermania.player.Upgrade;
-import minermania.placeables.elements.Diamond;
-import minermania.placeables.elements.Stone;
+import minermania.player.*;
+import minermania.placeables.elements.*;
 import static minermania.player.Upgrade.UPGRADECOST;
 import static minermania.events.KeyboardEvents.FUELCOST;
 
@@ -29,7 +25,6 @@ public class PopUp {
     private String message;
     private String title;
     private Gameplay gameplay;
-    private Matrix matrix;
     private Inventory inventory;
     private Player player;
 
@@ -42,14 +37,13 @@ public class PopUp {
             UIManager.setLookAndFeel("com.sun.java.swing.plaf.motif.MotifLookAndFeel");
             //UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
         } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException ex) {
-            Logger.getLogger(PopUp.class.getName()).log(Level.SEVERE, null, ex);
+            new PopUp().showPopUpException("Si è verificato un errore nella gestione dei PopUp.\nSi prega di contattare gli sviluppatori");
         }
     }//end constructor
 
     //Salvo gli attributi
     public void setGameplay(Gameplay gameplay) {
         this.gameplay = gameplay;
-        matrix = gameplay.getMatrix();
         inventory = gameplay.getInventory();
         player = gameplay.getPlayer();
     }//end method setGameplay()
@@ -86,6 +80,10 @@ public class PopUp {
 
     public void showPopUpDead(String message, String title, String pathIcon) {
         JOptionPane.showMessageDialog(null, message, title, JOptionPane.ERROR_MESSAGE, setIconPopUp(pathIcon));
+    }//end method showPopUpDead()
+    
+    public void showPopUpException(String message) {
+        JOptionPane.showMessageDialog(null, message, "ERROR", JOptionPane.ERROR_MESSAGE, setIconPopUp("error.png"));
     }//end method showPopUpDead()
 
     //Metodo che gestisce l'interazione con la Gas Station
@@ -184,7 +182,7 @@ public class PopUp {
                 //Controllo se è disponibile la texture selezionata
                 if (upgrade.isTextureUnlocked(selectedTextures)) { //Controllo se la texture è già sbloccata
                     gameplay.refreshTexturesPack(selectedTextures + 1);
-                    gameplay.refreshGUI(matrix, player);
+                    gameplay.refreshGUI(player);
                 } else { //La texture non è disponibile
                     message = "Texture NON disponibile \n Il costo è pari a: 20 Monete \n Vuoi comprarla?";
                     selectedUpgrade = showPopUp(message, title, JOptionPane.YES_NO_OPTION, setIconPopUp("texture.png"), CHOICHES, CHOICHES[0]);
@@ -193,7 +191,7 @@ public class PopUp {
                         if (upgrade.buyTexture()) {
                             player.unlockTexture(selectedTextures);
                             gameplay.refreshTexturesPack(selectedTextures + 1);
-                            gameplay.refreshGUI(matrix, player);
+                            gameplay.refreshGUI(player);
                         } else {
                             message = "NON hai abbastanza monete";
                             showPopUpErrorMessage(message, title, setIconPopUp("noCoins.png"));

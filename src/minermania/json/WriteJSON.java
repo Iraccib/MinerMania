@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.*;
 import static minermania.events.PopUp.CHOICESTEXTURE;
 import minermania.Matrix;
+import minermania.events.PopUp;
 import minermania.player.*;
 import org.json.simple.*;
 
@@ -122,7 +123,7 @@ public class WriteJSON {
             Path path = Paths.get(PATHNAME);
             Files.writeString(path, jsonString);
         } catch (IOException e) {
-            return false;
+            new PopUp().showPopUpException("Si è verificato un errore nella scrittura del salvataggio.\nSi prega di contattare gli sviluppatori");
         }
 
         return true;
