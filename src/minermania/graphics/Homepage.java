@@ -8,8 +8,6 @@ import java.awt.GridLayout;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -26,13 +24,12 @@ import minermania.sounds.ThreadAudio;
 
 public class Homepage extends JPanel implements ChangeListener {
 
-    private static int volume = 4;
+    private static int volumeMusic = 4;
+    private static int volumeEffects = 4;
     public static boolean inOptions = true;
     public static final int MINIMUM_VOLUME = -40;
     public static final int MAXIMUM_VOLUME = 6;
     public static boolean fastMode = false;
-
-    private ThreadAudio audioTest = new ThreadAudio("./src/minermania/sounds/clip/sound_test.wav", 10000);
 
     private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/newGame.png"));
     private JButton btnFastMode = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_Off.png"));
@@ -50,8 +47,13 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private static BufferedImage backgroundTexture;
 
-    private JSlider sliderVolumeAudio = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volume);
-    private JLabel labelVolume = new JLabel("Imposta il volume");
+    private ThreadAudio audioMusic = new ThreadAudio("./src/minermania/sounds/clip/soundtrack.wav", 45 * 1000);
+    private JSlider sliderVolumeMusic = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volumeMusic);
+    private JLabel lblVolumeMusic = new JLabel("Volume musica");
+
+    private ThreadAudio audioEffects = new ThreadAudio("./src/minermania/sounds/clip/dirt.wav", 2 * 1000);
+    private JSlider sliderVolumeEffects = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volumeEffects);
+    private JLabel lblVolumeEffects = new JLabel("Volume effetti");
 
     private JPanel jpanel = new JPanel();
 
@@ -64,6 +66,10 @@ public class Homepage extends JPanel implements ChangeListener {
     MainGUI gui;
 
     public Homepage(Gameplay gameplay, MainGUI gui) {
+
+        audioMusic.setAudio();
+        audioMusic.audioLoop(volumeMusic);
+
         this.gameplay = gameplay;
         this.gui = gui;
 
@@ -133,6 +139,14 @@ public class Homepage extends JPanel implements ChangeListener {
         }
     }//end method setSfondo()
 
+    //Rimuove tutte le parti decorative del pulsante
+    private void jSliderSettings(JSlider slider) {
+        slider.addChangeListener(this);
+        slider.setPaintLabels(true);
+        slider.setPaintTicks(true);
+        slider.setBorder(BorderFactory.createEmptyBorder());
+    }//end method settingsPulsante()
+
     private void optionsAspect() {
         String optionsTemplatePath = "./src/minermania/graphics/textures/background/optionsTemplate.png";
         JLabel optionsTemplateImage;
@@ -148,19 +162,19 @@ public class Homepage extends JPanel implements ChangeListener {
         }
 
         //Impostazioni dello slider
-        sliderVolumeAudio.addChangeListener(this);
-        //sliderVolumeAudio.setMajorTickSpacing(25);
-        sliderVolumeAudio.setPaintLabels(true);
-        sliderVolumeAudio.setPaintTicks(true);
+        jSliderSettings(sliderVolumeMusic);
+        jSliderSettings(sliderVolumeEffects);
 
         //Selezione font-text
-        labelVolume.setFont(new Font("Serif", Font.BOLD, 20));
+        lblVolumeMusic.setFont(new Font("Serif", Font.BOLD, 20));
+        lblVolumeMusic.setBorder(BorderFactory.createEmptyBorder());
+        lblVolumeEffects.setFont(new Font("Serif", Font.BOLD, 20));
+        lblVolumeEffects.setBorder(BorderFactory.createEmptyBorder());
 
-        labelVolume.setBorder(BorderFactory.createEmptyBorder());
-        sliderVolumeAudio.setBorder(BorderFactory.createEmptyBorder());
-
-        jPanelVolume.add(labelVolume);
-        jPanelVolume.add(sliderVolumeAudio);
+        jPanelVolume.add(lblVolumeMusic);
+        jPanelVolume.add(sliderVolumeMusic);
+        jPanelVolume.add(lblVolumeEffects);
+        jPanelVolume.add(sliderVolumeEffects);
 
         btnBack.setPreferredSize(new Dimension(20, 20));
         jPanelBack.add(btnBack);
@@ -211,7 +225,7 @@ public class Homepage extends JPanel implements ChangeListener {
         jPanelButton.setVisible(false);
 
         //Apro il file e lo stream audio (ma non lo avvio)
-        audioTest.setTestAudio();
+        audioEffects.setAudio();
 
         jPanelOptions.setVisible(true);
         btnBack.grabFocus();
@@ -220,7 +234,7 @@ public class Homepage extends JPanel implements ChangeListener {
     private void backHandler() {
         jPanelOptions.setVisible(false);
         //Chiudo il file e lo stream audio
-        audioTest.testAudioStop();
+        audioEffects.audioEffectsStop();
 
         jPanelButton.setVisible(true);
         btnOptions.grabFocus();
@@ -233,14 +247,24 @@ public class Homepage extends JPanel implements ChangeListener {
     //Metodo richiamato quando si muove la JSliderBar
     @Override
     public void stateChanged(ChangeEvent e) {
-        volume = sliderVolumeAudio.getValue();
-        //Avvio l'audio in loop
-        audioTest.testAudioLoop();
+        //Controllo la sorgente che ha mosso la JSliderBar
+        if (e.getSource() == sliderVolumeMusic) {
+            volumeMusic = sliderVolumeMusic.getValue();
+            audioMusic.setAudioVolume(volumeMusic);
+        } else if (e.getSource() == sliderVolumeEffects) {
+            volumeEffects = sliderVolumeEffects.getValue();
+            //Avvio l'audio in loop
+            audioEffects.audioLoop(volumeEffects);
+        }
     }//end method stateChanged()
 
-    public static float getVolume() {
-        return (float) volume;
-    }//end method getVolume()
+    public static float getVolumeMusica() {
+        return (float) volumeMusic;
+    }//end method getVolumeMusica()
+
+    public static float getVolumeEffetti() {
+        return (float) volumeEffects;
+    }//end method getVolumeEffetti()
 
     //--------------------------------------------------------------------------
     // Sezione Homepage di quando si preme esc in game
@@ -302,7 +326,7 @@ public class Homepage extends JPanel implements ChangeListener {
             //Salvataggio non eseguito
         }
 
-    }
+    }//end method saveHandler()
     //--------------------------------------------------------------------------
 
 }//end class

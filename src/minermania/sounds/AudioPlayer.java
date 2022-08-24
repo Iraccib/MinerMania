@@ -2,8 +2,6 @@ package minermania.sounds;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.sound.sampled.*;
 import minermania.events.PopUp;
 import static minermania.graphics.Homepage.MINIMUM_VOLUME;
@@ -97,16 +95,13 @@ public class AudioPlayer {
         }
         gainControl.setValue(currentVolume);
     }
-
-    //--------------------------------------------------------------------------
-    //Metodi per testare l'audio nella schermata options
     
     //Manda il loop la clip audio
     public void loop() {
         audioClip.loop(Clip.LOOP_CONTINUOUSLY);
     }
 
-    void testAudioStop() {
+    void audioLoopStop() {
         audioClip.setFramePosition(0);
         //Fermo la riproduzione dell'audio
         audioClip.stop();
@@ -119,6 +114,5 @@ public class AudioPlayer {
         }
         dispose();
     }
-    //--------------------------------------------------------------------------
 
 } // end class
