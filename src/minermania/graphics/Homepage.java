@@ -198,8 +198,8 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method fastModeHandler()
 
     private void resumeGameHandler() {
+        gamemode = new GameMode(fastMode);
         if (gameplay.resumeGame()) {
-            gamemode = new GameMode(fastMode);
             jpanel.remove(jPanelButton);
             jpanel.setVisible(false);
             inOptions = false;
@@ -277,7 +277,7 @@ public class Homepage extends JPanel implements ChangeListener {
     }
 
     private void playHandler() {
-
+        gameplay.playGame();
         jpanel.remove(jPanelButton);
         jPanelButton.setVisible(false);
         jpanel.setVisible(false);

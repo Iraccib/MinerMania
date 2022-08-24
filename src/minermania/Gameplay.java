@@ -1,4 +1,3 @@
-
 package minermania;
 
 import minermania.events.KeyboardEvents;
@@ -56,6 +55,7 @@ public class Gameplay {
         keyboardEvents.setGameplay(this);
     }//end method newGame()
 
+    //Si occupa di leggere il JSON del salvataggio se presente
     public boolean resumeGame() {
         PopUp popUp = new PopUp();
         ReadJSON readJSON = new ReadJSON();
@@ -81,6 +81,10 @@ public class Gameplay {
             return false;
         }
     }//end method resumeGame()
+
+    public void playGame() {
+        keyboardEvents.setGameplay(this);
+    }
 
     public boolean saveGame() {
         WriteJSON writeJSON = new WriteJSON();
@@ -118,7 +122,7 @@ public class Gameplay {
     public void refreshGUI(Matrix matrix, Player player) {
         gui.updateGUI(matrix, player);
     }
-    
+
     public void refreshGUI(Player player) {
         gui.updateGUI(matrix, player);
     }

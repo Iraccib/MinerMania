@@ -52,12 +52,12 @@ public class KeyboardEvents implements KeyListener, ActionListener {
 
     //Metodi:
     public KeyboardEvents(Gameplay gameplay) {
-        this.gameplay = gameplay;
+        //this.gameplay = gameplay;
         //Da vedere se sono utili questi parametri
         //matrix = gameplay.getMatrix();
         //inventory = gameplay.getInventory();
         //player = gameplay.getPlayer();
-        popUp.setGameplay(gameplay);
+        //popUp.setGameplay(gameplay);
     }//end constructor
 
     //Metodo richiamato dai timer
