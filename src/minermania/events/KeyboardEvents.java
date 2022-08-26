@@ -60,7 +60,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         //Controllo se sono nelle impostazioni
         if (Homepage.inOptions) {
             //Se sono nella schermata delle impostazioni non faccio nulla
-            System.out.println("Sono nella schermata impostazioni, devo stoppare il timer");
             return;
         }
 

@@ -95,6 +95,13 @@ public class DrawingPanel extends JPanel implements ActionListener {
     //Metodo richiamato dai timer attivi nella classe
     @Override
     public void actionPerformed(ActionEvent e) {
+
+        //Controllo se sono nelle impostazioni
+        if (Homepage.inOptions) {
+            //Se sono nella schermata delle impostazioni non faccio nulla
+            return;
+        }
+
         //Controllo da chi è stato richiamato il metodo
         if (e.getSource() == this.animationTimer) {
             //Timer animazioni

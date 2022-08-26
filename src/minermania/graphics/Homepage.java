@@ -29,15 +29,14 @@ import minermania.placeables.elements.Dirt;
 
 public class Homepage extends JPanel implements ChangeListener, FocusListener, MouseListener {
 
-    
     private static int volumeMusic = -15;//Volume espresso in dB
     private static int volumeEffects = 4;//Volume espresso in dB
-    
+
     public static boolean inOptions = true;
     public static final int MINIMUM_VOLUME = -40;
     public static final int MAXIMUM_VOLUME = 6;
     public static boolean fastMode = false;
-    
+
     private static final ImageIcon btnNewGameIconNoFocus = new ImageIcon(ICONSPATH + "newGame_noFocus.png");
     private static final ImageIcon btnFastModeOffIconNoFocus = new ImageIcon(ICONSPATH + "fastMode_off_noFocus.png");
     private static final ImageIcon btnFastModeOnIconNoFocus = new ImageIcon(ICONSPATH + "fastMode_on_noFocus.png");
@@ -47,7 +46,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     private static final ImageIcon btnBackIconNoFocus = new ImageIcon(ICONSPATH + "back_noFocus.png");
     private static final ImageIcon btnSaveGameIconNoFocus = new ImageIcon(ICONSPATH + "save_noFocus.png");
     private static final ImageIcon btnPlayIconNoFocus = new ImageIcon(ICONSPATH + "play_noFocus.png");
-    
+
     private static final ImageIcon btnNewGameIconFocus = new ImageIcon(ICONSPATH + "newGame_focus.png");
     private static final ImageIcon btnFastModeOffIconFocus = new ImageIcon(ICONSPATH + "fastMode_off_focus.png");
     private static final ImageIcon btnFastModeOnIconFocus = new ImageIcon(ICONSPATH + "fastMode_on_focus.png");
@@ -119,7 +118,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         btnQuitOptions.addActionListener(e -> quitHandler());
         btnPlay.addActionListener(e -> playHandler());
         btnSaveGame.addActionListener(e -> saveHandler());
-        
+
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnNewGame);
         jPanelButton.add(btnFastMode);
@@ -151,10 +150,6 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     private void jPanelSettings(JPanel jpanel) {
         jpanel.setOpaque(false);
-    }
-    
-    private void buttonFocus(){
-        System.out.println("Focus");
     }
 
     @Override
@@ -234,20 +229,20 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     private void fastModeHandler() {
         fastMode = !fastMode;
-        
+
         if (fastMode) {
             //disegno immagine Fast Mode: ON
-            
-            if(btnFastMode.isFocusOwner()){
+
+            if (btnFastMode.isFocusOwner()) {
                 btnFastMode.setIcon(btnFastModeOnIconFocus);
-            }else{
+            } else {
                 btnFastMode.setIcon(btnFastModeOnIconNoFocus);
             }
         } else {
             //disegno immagine Fast Mode: OFF
-            if(btnFastMode.isFocusOwner()){
+            if (btnFastMode.isFocusOwner()) {
                 btnFastMode.setIcon(btnFastModeOffIconFocus);
-            }else{
+            } else {
                 btnFastMode.setIcon(btnFastModeOffIconNoFocus);
             }
         }
@@ -372,14 +367,16 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     }//end method saveHandler()
     //--------------------------------------------------------------------------
 
+    //--------------------------------------------------------------------------
+    //Metodi che gestiscono il focus e i movimenti del mouse
     @Override
     public void focusGained(FocusEvent e) {
-        changeButtonIconToFocus((JButton)e.getSource());
+        changeButtonIconToFocus((JButton) e.getSource());
     }
 
     @Override
     public void focusLost(FocusEvent e) {
-        changeButtonIconToNoFocus((JButton)e.getSource());
+        changeButtonIconToNoFocus((JButton) e.getSource());
     }
 
     @Override
@@ -396,57 +393,56 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     @Override
     public void mouseEntered(MouseEvent e) {
-        changeButtonIconToFocus((JButton)e.getSource());
+        changeButtonIconToFocus((JButton) e.getSource());
     }
 
     @Override
     public void mouseExited(MouseEvent e) {
-        changeButtonIconToNoFocus((JButton)e.getSource());
+        changeButtonIconToNoFocus((JButton) e.getSource());
     }
-    
-    private void changeButtonIconToFocus(JButton button){
-        if(button.getIcon() == btnNewGameIconNoFocus){
+
+    private void changeButtonIconToFocus(JButton button) {
+        if (button.getIcon() == btnNewGameIconNoFocus) {
             button.setIcon(btnNewGameIconFocus);
-        }else if(button.getIcon() == btnResumeGameIconNoFocus){
+        } else if (button.getIcon() == btnResumeGameIconNoFocus) {
             button.setIcon(btnResumeGameIconFocus);
-        }else if(button.getIcon() == btnBackIconNoFocus){
+        } else if (button.getIcon() == btnBackIconNoFocus) {
             button.setIcon(btnBackIconFocus);
-        }else if(button.getIcon() == btnOptionsIconNoFocus){
+        } else if (button.getIcon() == btnOptionsIconNoFocus) {
             button.setIcon(btnOptionsIconFocus);
-        }else if(button.getIcon() == btnQuitIconNoFocus){
+        } else if (button.getIcon() == btnQuitIconNoFocus) {
             button.setIcon(btnQuitIconFocus);
-        }else if(button.getIcon() == btnFastModeOffIconNoFocus){
+        } else if (button.getIcon() == btnFastModeOffIconNoFocus) {
             button.setIcon(btnFastModeOffIconFocus);
-        }else if(button.getIcon() == btnFastModeOnIconNoFocus){
+        } else if (button.getIcon() == btnFastModeOnIconNoFocus) {
             button.setIcon(btnFastModeOnIconFocus);
-        }else if(button.getIcon() == btnPlayIconNoFocus){
+        } else if (button.getIcon() == btnPlayIconNoFocus) {
             button.setIcon(btnPlayIconFocus);
-        }else if(button.getIcon() == btnSaveGameIconNoFocus){
+        } else if (button.getIcon() == btnSaveGameIconNoFocus) {
             button.setIcon(btnSaveGameIconFocus);
         }
-        
-    }
-    
-    private void changeButtonIconToNoFocus(JButton button){
-        if(button.getIcon() == btnNewGameIconFocus){
+    }//end method changeButtonIconToFocus()
+
+    private void changeButtonIconToNoFocus(JButton button) {
+        if (button.getIcon() == btnNewGameIconFocus) {
             button.setIcon(btnNewGameIconNoFocus);
-        }else if(button.getIcon() == btnResumeGameIconFocus){
+        } else if (button.getIcon() == btnResumeGameIconFocus) {
             button.setIcon(btnResumeGameIconNoFocus);
-        }else if(button.getIcon() == btnBackIconFocus){
+        } else if (button.getIcon() == btnBackIconFocus) {
             button.setIcon(btnBackIconNoFocus);
-        }else if(button.getIcon() == btnOptionsIconFocus){
+        } else if (button.getIcon() == btnOptionsIconFocus) {
             button.setIcon(btnOptionsIconNoFocus);
-        }else if(button.getIcon() == btnQuitIconFocus){
+        } else if (button.getIcon() == btnQuitIconFocus) {
             button.setIcon(btnQuitIconNoFocus);
-        }else if(button.getIcon() == btnFastModeOffIconFocus){
+        } else if (button.getIcon() == btnFastModeOffIconFocus) {
             button.setIcon(btnFastModeOffIconNoFocus);
-        }else if(button.getIcon() == btnFastModeOnIconFocus){
+        } else if (button.getIcon() == btnFastModeOnIconFocus) {
             button.setIcon(btnFastModeOnIconNoFocus);
-        }else if(button.getIcon() == btnPlayIconFocus){
+        } else if (button.getIcon() == btnPlayIconFocus) {
             button.setIcon(btnPlayIconNoFocus);
-        }else if(button.getIcon() == btnSaveGameIconFocus){
+        } else if (button.getIcon() == btnSaveGameIconFocus) {
             button.setIcon(btnSaveGameIconNoFocus);
         }
-        
-    }
+    }//end method changeButtonIconToNoFocus()
+    //--------------------------------------------------------------------------
 }//end class
