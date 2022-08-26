@@ -14,7 +14,6 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -26,6 +25,7 @@ import minermania.events.PopUp;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import minermania.sounds.ThreadAudio;
 import static minermania.events.PopUp.ICONSPATH;
+import minermania.placeables.elements.Dirt;
 
 public class Homepage extends JPanel implements ChangeListener, FocusListener, MouseListener {
 
@@ -73,11 +73,11 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     private static BufferedImage backgroundTexture;
 
-    private ThreadAudio audioMusic = new ThreadAudio("./src/minermania/sounds/clip/soundtrack.wav", 45 * 1000);
+    private ThreadAudio audioMusic = new ThreadAudio("soundtrack.wav", 45 * 1000);
     private JSlider sliderVolumeMusic = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volumeMusic);
     private JLabel lblVolumeMusic = new JLabel("Volume musica");
 
-    private ThreadAudio audioEffects = new ThreadAudio("./src/minermania/sounds/clip/dirt.wav", 2 * 1000);
+    private ThreadAudio audioEffects = new ThreadAudio(Dirt.AUDIONAME, 2 * 1000);
     private JSlider sliderVolumeEffects = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volumeEffects);
     private JLabel lblVolumeEffects = new JLabel("Volume effetti");
 
@@ -419,6 +419,10 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
             button.setIcon(btnFastModeOffIconFocus);
         }else if(button.getIcon() == btnFastModeOnIconNoFocus){
             button.setIcon(btnFastModeOnIconFocus);
+        }else if(button.getIcon() == btnPlayIconNoFocus){
+            button.setIcon(btnPlayIconFocus);
+        }else if(button.getIcon() == btnSaveGameIconNoFocus){
+            button.setIcon(btnSaveGameIconFocus);
         }
         
     }
@@ -438,6 +442,11 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
             button.setIcon(btnFastModeOffIconNoFocus);
         }else if(button.getIcon() == btnFastModeOnIconFocus){
             button.setIcon(btnFastModeOnIconNoFocus);
+        }else if(button.getIcon() == btnPlayIconFocus){
+            button.setIcon(btnPlayIconNoFocus);
+        }else if(button.getIcon() == btnSaveGameIconFocus){
+            button.setIcon(btnSaveGameIconNoFocus);
         }
+        
     }
 }//end class

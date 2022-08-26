@@ -16,12 +16,14 @@ public class Stone extends Placeable {
     //Rappresenta il valore della conversione (20)Pietra -> (1)Monete
     public static final int VALUE = 20;
     
-    private static String AUDIOPATHNAME = "./src/minermania/sounds/clip/stone.wav";
+    public static String AUDIONAME = "stone.wav";
+    
+    public static String TEXTURENAME = "stone.png";
     //-----------------------------------
 
     //Metodi:
     public Stone(int row, int column) {
-        super(row, column, HARDNESS, ID, AUDIOPATHNAME);
+        super(row, column, HARDNESS, ID, AUDIONAME);
     }
 
 }//end class

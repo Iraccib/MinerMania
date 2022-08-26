@@ -146,12 +146,12 @@ public class DrawingPanel extends JPanel implements ActionListener {
     //Metodo per impostare la texturePack dei blocchi e giocatore
     public void setTexturesPack(int texturePackID) {
 
-        String bombTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/bomb.png";
-        String diamondTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/diamond.png";
-        String snowTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/snow.png";
-        String goldTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/gold.png";
-        String stoneTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/stone.png";
-        String dirtTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/dirt.png";
+        String bombTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Bomb.TEXTURENAME;
+        String diamondTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Diamond.TEXTURENAME;
+        String snowTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Snow.TEXTURENAME;
+        String goldTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Gold.TEXTURENAME;
+        String stoneTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Stone.TEXTURENAME;
+        String dirtTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Dirt.TEXTURENAME;
         playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
 
         try { //Gestione delle texture

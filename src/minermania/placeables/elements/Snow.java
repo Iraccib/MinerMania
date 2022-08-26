@@ -13,12 +13,14 @@ public class Snow extends Placeable {
     
     public static final int ID = 6;
     
-    private static String AUDIOPATHNAME = "./src/minermania/sounds/clip/snow.wav";
+    public static String AUDIONAME = "snow.wav";
+    
+    public static String TEXTURENAME = "snow.png";
     //-----------------------------------
 
     //Metodi:
     public Snow(int row, int column) {
-        super(row, column, HARDNESS, ID, AUDIOPATHNAME);
+        super(row, column, HARDNESS, ID, AUDIONAME);
     }
 
 }//end class

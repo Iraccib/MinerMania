@@ -17,7 +17,7 @@ public class Placeable {
 
     private int id;
 
-    private String audioPathName;
+    private String audioName;
 
     //Metodi:
     //Costruttore
@@ -30,7 +30,7 @@ public class Placeable {
         }
         this.hardnessMax = hardness;
         this.id = id;
-        this.audioPathName = audioPathName;
+        this.audioName = audioPathName;
     }//End constructor
 
     public void setRowColumn(int row, int column) {
@@ -74,8 +74,8 @@ public class Placeable {
         return id;
     }
 
-    public String getAudioPathName() {
-        return audioPathName;
+    public String getAudioName() {
+        return audioName;
     }
 
 }//end class

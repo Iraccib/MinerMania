@@ -57,7 +57,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
         //Faccio esplodere la bomba a livello logico
         boolean isDead = matrix.explosion(bomb, player, inventory);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
-        new ThreadAudio(Bomb.AUDIOEXPLOSIONPATHNAME, MILLISEXPLOSION).start();
+        new ThreadAudio(Bomb.AUDIOEXPLOSIONNAME, MILLISEXPLOSION).start();
         //Aggiorno l'inventario con i blocchi rotti dalla bomba
         gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
 

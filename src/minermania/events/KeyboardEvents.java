@@ -154,7 +154,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         //Controllo se NON è un elemento vuoto e se ha durezza >0
         if ((element.getID() > Empty.ID && element.getHardness() > 0)) {
             //Produco il suono dell'elelemento toccato
-            new ThreadAudio(element.getAudioPathName(), MILLIS_HIT_AUDIO).start();
+            new ThreadAudio(element.getAudioName(), MILLIS_HIT_AUDIO).start();
         }
     }//end method audioStart()
 

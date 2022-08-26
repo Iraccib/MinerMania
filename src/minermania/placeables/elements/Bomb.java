@@ -13,9 +13,11 @@ public class Bomb extends Placeable {
     
     public static final int ID = 5;
     
-    public static String AUDIOPATHNAME = "./src/minermania/sounds/clip/ignition.wav";
+    public static String AUDIOIGNITIONNAME = "ignition.wav";
     
-    public static String AUDIOEXPLOSIONPATHNAME = "./src/minermania/sounds/clip/explosion.wav";
+    public static String AUDIOEXPLOSIONNAME = "explosion.wav";
+    
+    public static String TEXTURENAME = "bomb.png";
     //-----------------------------------
     
     //true -> la bomba è accesa e sta per esplodere
@@ -24,7 +26,7 @@ public class Bomb extends Placeable {
     
     //Metodi:
     public Bomb(int row, int column) {
-        super(row, column, HARDNESS, ID, AUDIOPATHNAME);
+        super(row, column, HARDNESS, ID, AUDIOIGNITIONNAME);
     }
     
     public void setBombStatus(boolean status){

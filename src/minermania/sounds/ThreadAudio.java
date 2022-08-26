@@ -9,18 +9,19 @@ import minermania.graphics.Homepage;
 public class ThreadAudio extends Thread implements ActionListener {
 
     //Attributi:
+    public static final String AUDIOCLIPPATHNAME = "./src/minermania/sounds/clip/";
     private String audioPathName;
     private AudioPlayer audioPlayer;
 
     private Timer timerSounds;
 
     //Metodi:
-    public ThreadAudio(String audioPathName, int soundLength) {
+    public ThreadAudio(String audioName, int soundLength) {
         //Assegno un nome al Thread del tipo: "Thread Audio 2022-12-31 11:01:13.984"
         String timestamp = new Timestamp(System.currentTimeMillis()).toString();
         this.setName("Thread Audio " + timestamp);
         //Salvo ed inizializzo gli attributi
-        this.audioPathName = audioPathName;
+        this.audioPathName = AUDIOCLIPPATHNAME + audioName;
         timerSounds = new Timer(soundLength, this);
     }//end constructor
 
