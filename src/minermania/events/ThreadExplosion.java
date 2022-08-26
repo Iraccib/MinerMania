@@ -11,13 +11,15 @@ import minermania.graphics.MainGUI;
 import minermania.placeables.elements.Bomb;
 import minermania.sounds.ThreadAudio;
 import java.sql.Timestamp;
+import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.Gameplay.REDUCTION_TIMER;
+import static minermania.graphics.Homepage.fastMode;
 
 public class ThreadExplosion extends Thread implements ActionListener {
 
     //Attributi:
     //Costante in ms che quantifica al durata dell'esplosione
-    public static final int MILLISEXPLOSION = 2*1000/REDUCTION_TIMER;
+    public static final int MILLISEXPLOSION = 2 * 1000 / REDUCTION_TIMER;
 
     private Timer explosionTimer = new Timer(MILLISEXPLOSION, this);
 
@@ -64,7 +66,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
             //Nessuno sta renderizzando, allora avvio il rendering
             gameplay.refreshGUI(matrix, player);
         }
-        
+
         //Fermo il timer
         explosionTimer.stop();
         //Imposto lo spegnimento della bomba
@@ -72,10 +74,15 @@ public class ThreadExplosion extends Thread implements ActionListener {
 
         //Controllo se è morto il player
         if (isDead) {
-            new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
-                    + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "gameOver.png");
+            if (fastMode) {//FastMode: On
+                new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
+                        + "Verranno sottratti " + MULTIPLIER_ELEMENTS_UPGRADE + " diamanti per tornare in vita", "DEAD", "gameOver.png");
+            } else {//FastMode: Off
+                new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
+                        + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "gameOver.png");
+            }
             //Controllo se non ha diamanti
-            if (!inventory.detractDiamonds(1)) {
+            if (!inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
                 //Ripristino il gioco
                 gameplay.resetGame();
             }
