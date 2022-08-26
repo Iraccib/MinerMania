@@ -24,7 +24,7 @@ import minermania.sounds.ThreadAudio;
 public class Homepage extends JPanel implements ChangeListener {
 
     
-    private static int volumeMusic = -5;//Volume espresso in dB
+    private static int volumeMusic = -15;//Volume espresso in dB
     private static int volumeEffects = 4;//Volume espresso in dB
     
     public static boolean inOptions = true;

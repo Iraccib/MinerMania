@@ -174,7 +174,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             ((Bomb) element).setBombStatus(true);
             //Avvio il Thread per gestire l'esplosione
             new ThreadExplosion((Bomb) element, gameplay).start();
-
         } else if (ableToHit) {
             ableToHit = false;
             audioStart();
