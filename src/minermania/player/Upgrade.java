@@ -1,6 +1,6 @@
 package minermania.player;
 
-import static minermania.player.GameMode.MULTIPLIER_ELEMENTS_UPGRADE;
+import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 
 public class Upgrade {
 

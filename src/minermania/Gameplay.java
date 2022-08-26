@@ -17,11 +17,18 @@ public class Gameplay {
     private Inventory inventory;
     private MainGUI gui;
     KeyboardEvents keyboardEvents;
+    
+    //Attributi GameMode
+    //-----------------------------------
+    public static int MULTIPLIER_FUEL;
+    public static int MULTIPLIER_ELEMENTS_UPGRADE;
+    public static int REDUCTION_TIMER;
+    //-----------------------------------
 
     //Metodi:
     //Costruttore 1, utile per creare un nuovo gameplay
     public Gameplay() {
-        keyboardEvents = new KeyboardEvents(this);
+        keyboardEvents = new KeyboardEvents();
         gui = new MainGUI(keyboardEvents, this);
     }
 
@@ -31,6 +38,19 @@ public class Gameplay {
         this.player = player;
         this.inventory = inventory;
         this.gui = gui;
+    }
+    
+    public void setGameMode(boolean fastMode){
+        //In base alla modalità di gioco selezionato cambiano i moltiplicatori in gioco
+        if (fastMode) {
+            MULTIPLIER_FUEL = 3;
+            MULTIPLIER_ELEMENTS_UPGRADE = 2;
+            REDUCTION_TIMER = 2;
+        } else {
+            MULTIPLIER_FUEL = 1;
+            MULTIPLIER_ELEMENTS_UPGRADE = 1;
+            REDUCTION_TIMER = 1;
+        }
     }
 
     public void newGame() {

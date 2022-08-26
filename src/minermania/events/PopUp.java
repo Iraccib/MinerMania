@@ -27,7 +27,13 @@ public class PopUp {
     private Player player;
 
     //Metodi:
-    public PopUp() {
+
+    //Salvo gli attributi
+    public void setGameplay(Gameplay gameplay) {
+        this.gameplay = gameplay;
+        inventory = gameplay.getInventory();
+        player = gameplay.getPlayer();
+        
         //Modifica Look-And-Feel
         try {
             //UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
@@ -35,15 +41,8 @@ public class PopUp {
             UIManager.setLookAndFeel("com.sun.java.swing.plaf.motif.MotifLookAndFeel");
             //UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
         } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella gestione dei PopUp.\nSi prega di contattare gli sviluppatori");
+            new PopUp().showPopUpException("Si è verificato un errore nella gestione dei PopUp.\n Si prega di contattare gli sviluppatori");
         }
-    }//end constructor
-
-    //Salvo gli attributi
-    public void setGameplay(Gameplay gameplay) {
-        this.gameplay = gameplay;
-        inventory = gameplay.getInventory();
-        player = gameplay.getPlayer();
     }//end method setGameplay()
 
     //Restituisce un ImageIcon ricavata dal path passato

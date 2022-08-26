@@ -11,7 +11,7 @@ import minermania.graphics.MainGUI;
 import minermania.placeables.elements.Bomb;
 import minermania.sounds.ThreadAudio;
 import java.sql.Timestamp;
-import static minermania.player.GameMode.REDUCTION_TIMER;
+import static minermania.Gameplay.REDUCTION_TIMER;
 
 public class ThreadExplosion extends Thread implements ActionListener {
 

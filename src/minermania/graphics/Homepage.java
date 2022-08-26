@@ -19,13 +19,14 @@ import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
 import minermania.events.PopUp;
 import static minermania.graphics.DrawingPanel.resizeImage;
-import minermania.player.GameMode;
 import minermania.sounds.ThreadAudio;
 
 public class Homepage extends JPanel implements ChangeListener {
 
-    private static int volumeMusic = 4;
-    private static int volumeEffects = 4;
+    
+    private static int volumeMusic = -5;//Volume espresso in dB
+    private static int volumeEffects = 4;//Volume espresso in dB
+    
     public static boolean inOptions = true;
     public static final int MINIMUM_VOLUME = -40;
     public static final int MAXIMUM_VOLUME = 6;
@@ -43,7 +44,6 @@ public class Homepage extends JPanel implements ChangeListener {
     private JButton btnPlay = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/play.png"));
 
     private Gameplay gameplay;
-    private GameMode gamemode;
 
     private static BufferedImage backgroundTexture;
 
@@ -190,7 +190,7 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method settingsImpostazioni()
 
     private void newGameHandler() {
-        gamemode = new GameMode(fastMode);
+        gameplay.setGameMode(fastMode);
         jpanel.remove(jPanelButton);
         jpanel.setVisible(false);
         inOptions = false;
@@ -212,7 +212,7 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method fastModeHandler()
 
     private void resumeGameHandler() {
-        gamemode = new GameMode(fastMode);
+        gameplay.setGameMode(fastMode);
         if (gameplay.resumeGame()) {
             jpanel.remove(jPanelButton);
             jpanel.setVisible(false);

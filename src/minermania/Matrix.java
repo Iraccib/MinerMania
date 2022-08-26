@@ -3,7 +3,6 @@ package minermania;
 import minermania.placeables.elements.*;
 import minermania.player.*;
 import minermania.placeables.Placeable;
-import static minermania.player.GameMode.MULTIPLIER_ELEMENTS_UPGRADE;
 
 public class Matrix {
 

@@ -13,11 +13,11 @@ import minermania.placeables.Placeable;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import minermania.Gameplay;
+import static minermania.Gameplay.MULTIPLIER_FUEL;
+import static minermania.Gameplay.REDUCTION_TIMER;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXSHOP;
 import minermania.graphics.Homepage;
-import static minermania.player.GameMode.MULTIPLIER_FUEL;
-import static minermania.player.GameMode.REDUCTION_TIMER;
 import minermania.sounds.ThreadAudio;
 
 public class KeyboardEvents implements KeyListener, ActionListener {
@@ -51,14 +51,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     private PopUp popUp = new PopUp();
 
     //Metodi:
-    public KeyboardEvents(Gameplay gameplay) {
-        //this.gameplay = gameplay;
-        //Da vedere se sono utili questi parametri
-        //matrix = gameplay.getMatrix();
-        //inventory = gameplay.getInventory();
-        //player = gameplay.getPlayer();
-        //popUp.setGameplay(gameplay);
-    }//end constructor
 
     //Metodo richiamato dai timer
     @Override
