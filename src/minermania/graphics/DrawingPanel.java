@@ -12,8 +12,6 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.Timer;
 import minermania.Matrix;
@@ -84,7 +82,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private int targetYMatrice;
     private int stepX;
     private int stepY;
-    
+
     //Metodi:
     public DrawingPanel() {
         setTexturesPack(1);
@@ -113,11 +111,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
             //Timer gestione Notte e Giorno
             if (isDay) {
                 isDay = false;
-                setDay(isDay);
             } else {
                 isDay = true;
-                setDay(isDay);
             }
+            setDay(isDay);//Imposto il giorno
+            matrix.setSnow(isDay);
         }
     }//end actionPerformed()
 
@@ -165,7 +163,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             snowTexture = resizeImage(ImageIO.read(new File(snowTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
-             new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture degli elementi.\nSi prega di contattare gli sviluppatori");
+            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture degli elementi.\nSi prega di contattare gli sviluppatori");
         }
     }//end method setTexturePack()
 

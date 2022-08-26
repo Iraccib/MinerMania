@@ -258,11 +258,19 @@ public class Matrix {
         return targetY;
     }
 
-    //Metodo per ricoprire la prima riga della matrice di neve
-    public void setSnow() {
-        for (int i = 0; i < 1; i++) {
+    //Quando è notte vengono ricoperte le prime tre righe di Terra della matrice in neve
+    public void setSnow(boolean isDay) {
+        for (int i = 0; i < 3; i++) {
             for (int j = 0; j < COLUMNS; j++) {
-                createElement(Snow.ID, i, j);
+                if (isDay) {//Se è giorno sostituisco la Neve con la Terra
+                    if (placeablesMatrix[i][j].getID() == Snow.ID) {
+                        createElement(Dirt.ID, i, j);
+                    }
+                } else {//Se è notte sostituisco la Terra con la Neve
+                    if (placeablesMatrix[i][j].getID() == Dirt.ID) {
+                        createElement(Snow.ID, i, j);
+                    }
+                }
             }
         }
     }
