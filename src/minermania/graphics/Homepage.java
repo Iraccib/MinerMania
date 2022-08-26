@@ -5,11 +5,16 @@ import java.awt.Font;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -20,8 +25,9 @@ import minermania.Gameplay;
 import minermania.events.PopUp;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import minermania.sounds.ThreadAudio;
+import static minermania.events.PopUp.ICONSPATH;
 
-public class Homepage extends JPanel implements ChangeListener {
+public class Homepage extends JPanel implements ChangeListener, FocusListener, MouseListener {
 
     
     private static int volumeMusic = -5;//Volume espresso in dB
@@ -31,17 +37,37 @@ public class Homepage extends JPanel implements ChangeListener {
     public static final int MINIMUM_VOLUME = -40;
     public static final int MAXIMUM_VOLUME = 6;
     public static boolean fastMode = false;
+    
+    private static final ImageIcon btnNewGameIconNoFocus = new ImageIcon(ICONSPATH + "newGame_noFocus.png");
+    private static final ImageIcon btnFastModeOffIconNoFocus = new ImageIcon(ICONSPATH + "fastMode_off_noFocus.png");
+    private static final ImageIcon btnFastModeOnIconNoFocus = new ImageIcon(ICONSPATH + "fastMode_on_noFocus.png");
+    private static final ImageIcon btnResumeGameIconNoFocus = new ImageIcon(ICONSPATH + "resume_noFocus.png");
+    private static final ImageIcon btnOptionsIconNoFocus = new ImageIcon(ICONSPATH + "options_noFocus.png");
+    private static final ImageIcon btnQuitIconNoFocus = new ImageIcon(ICONSPATH + "quit_noFocus.png");
+    private static final ImageIcon btnBackIconNoFocus = new ImageIcon(ICONSPATH + "back_noFocus.png");
+    private static final ImageIcon btnSaveGameIconNoFocus = new ImageIcon(ICONSPATH + "save_noFocus.png");
+    private static final ImageIcon btnPlayIconNoFocus = new ImageIcon(ICONSPATH + "play_noFocus.png");
+    
+    private static final ImageIcon btnNewGameIconFocus = new ImageIcon(ICONSPATH + "newGame_focus.png");
+    private static final ImageIcon btnFastModeOffIconFocus = new ImageIcon(ICONSPATH + "fastMode_off_focus.png");
+    private static final ImageIcon btnFastModeOnIconFocus = new ImageIcon(ICONSPATH + "fastMode_on_focus.png");
+    private static final ImageIcon btnResumeGameIconFocus = new ImageIcon(ICONSPATH + "resume_focus.png");
+    private static final ImageIcon btnOptionsIconFocus = new ImageIcon(ICONSPATH + "options_focus.png");
+    private static final ImageIcon btnQuitIconFocus = new ImageIcon(ICONSPATH + "quit_focus.png");
+    private static final ImageIcon btnBackIconFocus = new ImageIcon(ICONSPATH + "back_focus.png");
+    private static final ImageIcon btnSaveGameIconFocus = new ImageIcon(ICONSPATH + "save_focus.png");
+    private static final ImageIcon btnPlayIconFocus = new ImageIcon(ICONSPATH + "play_focus.png");
 
-    private JButton btnNewGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/newGame.png"));
-    private JButton btnFastMode = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_Off.png"));
-    private JButton btnResumeGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/resume.png"));
-    private JButton btnOptions = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/options.png"));
-    private JButton btnQuit = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
-    private JButton btnQuitOptions = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/quit.png"));
-    private JButton btnBack = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/back.png"));
+    private JButton btnNewGame = new JButton(btnNewGameIconNoFocus);
+    private JButton btnFastMode = new JButton(btnFastModeOffIconNoFocus);
+    private JButton btnResumeGame = new JButton(btnResumeGameIconNoFocus);
+    private JButton btnOptions = new JButton(btnOptionsIconNoFocus);
+    private JButton btnQuit = new JButton(btnQuitIconNoFocus);
+    private JButton btnQuitOptions = new JButton(btnQuitIconNoFocus);
+    private JButton btnBack = new JButton(btnBackIconNoFocus);
 
-    private JButton btnSaveGame = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/save.png"));
-    private JButton btnPlay = new JButton(new ImageIcon("./src/minermania/graphics/textures/icons/play.png"));
+    private JButton btnSaveGame = new JButton(btnSaveGameIconNoFocus);
+    private JButton btnPlay = new JButton(btnPlayIconNoFocus);
 
     private Gameplay gameplay;
 
@@ -93,7 +119,7 @@ public class Homepage extends JPanel implements ChangeListener {
         btnQuitOptions.addActionListener(e -> quitHandler());
         btnPlay.addActionListener(e -> playHandler());
         btnSaveGame.addActionListener(e -> saveHandler());
-
+        
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnNewGame);
         jPanelButton.add(btnFastMode);
@@ -118,10 +144,17 @@ public class Homepage extends JPanel implements ChangeListener {
     private void buttonSettings(JButton button) {
         button.setOpaque(false);
         button.setContentAreaFilled(false);
+        button.setBorderPainted(false);
+        button.addFocusListener(this);
+        button.addMouseListener(this);
     }//end method settingsPulsante()
 
     private void jPanelSettings(JPanel jpanel) {
         jpanel.setOpaque(false);
+    }
+    
+    private void buttonFocus(){
+        System.out.println("Focus");
     }
 
     @Override
@@ -201,12 +234,22 @@ public class Homepage extends JPanel implements ChangeListener {
 
     private void fastModeHandler() {
         fastMode = !fastMode;
+        
         if (fastMode) {
             //disegno immagine Fast Mode: ON
-            btnFastMode.setIcon(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_On.png"));
+            
+            if(btnFastMode.isFocusOwner()){
+                btnFastMode.setIcon(btnFastModeOnIconFocus);
+            }else{
+                btnFastMode.setIcon(btnFastModeOnIconNoFocus);
+            }
         } else {
             //disegno immagine Fast Mode: OFF
-            btnFastMode.setIcon(new ImageIcon("./src/minermania/graphics/textures/icons/fastMode_Off.png"));
+            if(btnFastMode.isFocusOwner()){
+                btnFastMode.setIcon(btnFastModeOffIconFocus);
+            }else{
+                btnFastMode.setIcon(btnFastModeOffIconNoFocus);
+            }
         }
 
     }//end method fastModeHandler()
@@ -329,4 +372,72 @@ public class Homepage extends JPanel implements ChangeListener {
     }//end method saveHandler()
     //--------------------------------------------------------------------------
 
+    @Override
+    public void focusGained(FocusEvent e) {
+        changeButtonIconToFocus((JButton)e.getSource());
+    }
+
+    @Override
+    public void focusLost(FocusEvent e) {
+        changeButtonIconToNoFocus((JButton)e.getSource());
+    }
+
+    @Override
+    public void mouseClicked(MouseEvent e) {
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseEntered(MouseEvent e) {
+        changeButtonIconToFocus((JButton)e.getSource());
+    }
+
+    @Override
+    public void mouseExited(MouseEvent e) {
+        changeButtonIconToNoFocus((JButton)e.getSource());
+    }
+    
+    private void changeButtonIconToFocus(JButton button){
+        if(button.getIcon() == btnNewGameIconNoFocus){
+            button.setIcon(btnNewGameIconFocus);
+        }else if(button.getIcon() == btnResumeGameIconNoFocus){
+            button.setIcon(btnResumeGameIconFocus);
+        }else if(button.getIcon() == btnBackIconNoFocus){
+            button.setIcon(btnBackIconFocus);
+        }else if(button.getIcon() == btnOptionsIconNoFocus){
+            button.setIcon(btnOptionsIconFocus);
+        }else if(button.getIcon() == btnQuitIconNoFocus){
+            button.setIcon(btnQuitIconFocus);
+        }else if(button.getIcon() == btnFastModeOffIconNoFocus){
+            button.setIcon(btnFastModeOffIconFocus);
+        }else if(button.getIcon() == btnFastModeOnIconNoFocus){
+            button.setIcon(btnFastModeOnIconFocus);
+        }
+        
+    }
+    
+    private void changeButtonIconToNoFocus(JButton button){
+        if(button.getIcon() == btnNewGameIconFocus){
+            button.setIcon(btnNewGameIconNoFocus);
+        }else if(button.getIcon() == btnResumeGameIconFocus){
+            button.setIcon(btnResumeGameIconNoFocus);
+        }else if(button.getIcon() == btnBackIconFocus){
+            button.setIcon(btnBackIconNoFocus);
+        }else if(button.getIcon() == btnOptionsIconFocus){
+            button.setIcon(btnOptionsIconNoFocus);
+        }else if(button.getIcon() == btnQuitIconFocus){
+            button.setIcon(btnQuitIconNoFocus);
+        }else if(button.getIcon() == btnFastModeOffIconFocus){
+            button.setIcon(btnFastModeOffIconNoFocus);
+        }else if(button.getIcon() == btnFastModeOnIconFocus){
+            button.setIcon(btnFastModeOnIconNoFocus);
+        }
+    }
 }//end class
