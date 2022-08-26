@@ -28,7 +28,7 @@ public class Bomb extends Placeable {
     }
     
     public void setBombStatus(boolean status){
-        status = status;
+        this.status = status;
     }
     
     public boolean getBombStatus(){

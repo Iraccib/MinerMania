@@ -13,11 +13,13 @@ import minermania.placeables.Placeable;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import minermania.Gameplay;
+import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.Gameplay.MULTIPLIER_FUEL;
 import static minermania.Gameplay.REDUCTION_TIMER;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXSHOP;
 import minermania.graphics.Homepage;
+import static minermania.graphics.Homepage.fastMode;
 import minermania.sounds.ThreadAudio;
 
 public class KeyboardEvents implements KeyListener, ActionListener {
@@ -51,7 +53,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     private PopUp popUp = new PopUp();
 
     //Metodi:
-
     //Metodo richiamato dai timer
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -66,18 +67,25 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         //Controllo da chi è stato richiamato il metodo
         if (e.getSource() == this.fuelTimer) {
             //Timer carburante, detrae ad ogni clock del timer un certo quantitativo
-            if (player.detractFuel(QUANTITY_DETRACT_FUEL*MULTIPLIER_FUEL)) {
+            if (player.detractFuel(QUANTITY_DETRACT_FUEL * MULTIPLIER_FUEL)) {
                 gameplay.refreshFuel();
             } else {//Ho finito il carburante
                 //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
                 stopTimer(fuelTimer);
-                popUp.showPopUpErrorMessage("Carburante finito \n Verrà sottratto un diamante per continuare a giocare",
-                        "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
-                if (inventory.detractDiamonds(1)) {
+
+                if (fastMode) {//FastMode: On
+                    popUp.showPopUpErrorMessage("Carburante finito \n Verranno sottratti " + MULTIPLIER_ELEMENTS_UPGRADE
+                            + " diamanti per tornare in vita", "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
+                } else {//FastMode: Off
+                    popUp.showPopUpErrorMessage("Carburante finito \n Verrà sottratto 1 diamante per continuare a giocare",
+                            "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
+                }
+                //Detraggo i diamanti
+                if (inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
                     //Se si ha il diamante il gioco riprende a funzionare
                     player.setFuel(player.getFuelMax());
                     startTimer(fuelTimer);
-                } else {
+                } else {//Diamanti non sufficienti
                     //Ripristino il gioco
                     gameplay.resetGame();
                     setGameplay(gameplay);
@@ -104,7 +112,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         player = gameplay.getPlayer();
         popUp.setGameplay(gameplay);
         gameplay.refreshGUI(matrix, player);
-        elementHitTimer = new Timer(MILLIS_HIT_DELAY/REDUCTION_TIMER, this);
+        elementHitTimer = new Timer(MILLIS_HIT_DELAY / REDUCTION_TIMER, this);
         startTimer(fuelTimer);
     }//end method setGameplay()
 
@@ -174,7 +182,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             ((Bomb) element).setBombStatus(true);
             //Avvio il Thread per gestire l'esplosione
             new ThreadExplosion((Bomb) element, gameplay).start();
-
         } else if (ableToHit) {
             ableToHit = false;
             audioStart();
@@ -249,7 +256,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         //Legenda interazione con strutture
         //Asse Y: l'interazione è possibile solo se il giocatore e la struttura sono sulla stessa coordinata
         //Asse X: l'interazione è possibile non solo quando si è sovrapposti con la struttura ma anche un blocco in più dei suoi estremi
-        
         //Controllo interazione con Gas Station
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
             popUp.gasStationAction();
