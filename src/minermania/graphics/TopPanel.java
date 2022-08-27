@@ -117,7 +117,7 @@ public class TopPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setColor(new Color(255, 255, 255));
+        g.setColor(new Color(192, 192, 192));
         g.fillRect(0, 0, 1060, 44);
     }//end method paintComponent()
 

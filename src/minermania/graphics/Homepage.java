@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -74,11 +75,11 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     private ThreadAudio audioMusic = new ThreadAudio("soundtrack.wav", 45 * 1000);
     private JSlider sliderVolumeMusic = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volumeMusic);
-    private JLabel lblVolumeMusic = new JLabel("Volume musica");
+    private JLabel lblVolumeMusic = new JLabel("MUSIC SOUND");
 
     private ThreadAudio audioEffects = new ThreadAudio(Dirt.AUDIONAME, 2 * 1000);
     private JSlider sliderVolumeEffects = new JSlider(JSlider.HORIZONTAL, MINIMUM_VOLUME, MAXIMUM_VOLUME, volumeEffects);
-    private JLabel lblVolumeEffects = new JLabel("Volume effetti");
+    private JLabel lblVolumeEffects = new JLabel("EFFECTS SOUND");
 
     private JPanel jpanel = new JPanel();
 
@@ -133,7 +134,13 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
         jPanelSettings(jpanel);
         jPanelSettings(jPanelButton);
-        jPanelSettings(jPanelOptions);
+        jPanelOptions.setBorder(BorderFactory.createEmptyBorder(
+                                10, //top
+                                10, //left
+                                0, //bottom
+                                10) //right
+                                );
+        //jPanelSettings(jPanelOptions);
 
         //jpanel.setBackground(new Color(0,0,0,255));
         //jpanelImpostazioni.setBackground(new Color(0,0,0,255));
