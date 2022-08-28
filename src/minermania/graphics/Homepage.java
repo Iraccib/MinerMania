@@ -151,6 +151,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         button.setOpaque(false);
         button.setContentAreaFilled(false);
         button.setBorderPainted(false);
+        button.setFocusPainted(false);
         button.addFocusListener(this);
         button.addMouseListener(this);
     }//end method settingsPulsante()
@@ -431,23 +432,23 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     }//end method changeButtonIconToFocus()
 
     private void changeButtonIconToNoFocus(JButton button) {
-        if (button.getIcon() == btnNewGameIconFocus) {
+        if (button.getIcon() == btnNewGameIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnNewGameIconNoFocus);
-        } else if (button.getIcon() == btnResumeGameIconFocus) {
+        } else if (button.getIcon() == btnResumeGameIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnResumeGameIconNoFocus);
-        } else if (button.getIcon() == btnBackIconFocus) {
+        } else if (button.getIcon() == btnBackIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnBackIconNoFocus);
-        } else if (button.getIcon() == btnOptionsIconFocus) {
+        } else if (button.getIcon() == btnOptionsIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnOptionsIconNoFocus);
-        } else if (button.getIcon() == btnQuitIconFocus) {
+        } else if (button.getIcon() == btnQuitIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnQuitIconNoFocus);
-        } else if (button.getIcon() == btnFastModeOffIconFocus) {
+        } else if (button.getIcon() == btnFastModeOffIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnFastModeOffIconNoFocus);
-        } else if (button.getIcon() == btnFastModeOnIconFocus) {
+        } else if (button.getIcon() == btnFastModeOnIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnFastModeOnIconNoFocus);
-        } else if (button.getIcon() == btnPlayIconFocus) {
+        } else if (button.getIcon() == btnPlayIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnPlayIconNoFocus);
-        } else if (button.getIcon() == btnSaveGameIconFocus) {
+        } else if (button.getIcon() == btnSaveGameIconFocus && !button.isFocusOwner()) {
             button.setIcon(btnSaveGameIconNoFocus);
         }
     }//end method changeButtonIconToNoFocus()

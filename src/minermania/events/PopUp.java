@@ -170,7 +170,7 @@ public class PopUp {
                     }
                 } else {
                     message = "Hai già il MASSIMO livello della potenza";
-                    showPopUpErrorMessage(message, title, setIconPopUp("fuelTank.png"));
+                    showPopUpErrorMessage(message, title, setIconPopUp("upgradePickaxe.png"));
                 }
                 break; //end case 1 (Potenziamento potenza)
 
