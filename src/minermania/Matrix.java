@@ -10,15 +10,13 @@ public class Matrix {
     //----------------------------------------------
     // STATIC FIELDS
     //----------------------------------------------
-    public final static int ROWS = 50;
-    public final static int COLUMNS = 100;
-    public static final int[] PDFarray = {Empty.PROBABILITY,
-        Dirt.PROBABILITY,
-        Stone.PROBABILITY,
-        Gold.PROBABILITY,
-        Diamond.PROBABILITY,
-        Bomb.PROBABILITY};
+    private int rows = 50;
+    private int columns = 100;
+    
+    //Indice difficoltà: [0]facile, [1]medio, [2]difficile
+    private int difficultyLevel = 0;
     //----------------------------------------------
+    private int[] PDFarray;
 
     private Placeable[][] placeablesMatrix;
 
@@ -35,14 +33,12 @@ public class Matrix {
 
     //Metodi:
     public Matrix() {
-        placeablesMatrix = new Placeable[ROWS][COLUMNS]; //Inizializzazione Matrice
-        createCDFarray();
         x = 0;
         y = 0;
     }
 
     //Creazione array di probabilita comulativa
-    public void createCDFarray() {
+    private void createCDFarray() {
         CDFarray = new int[PDFarray.length];
         for (int i = 0; i < PDFarray.length; i++) {
 
@@ -55,7 +51,7 @@ public class Matrix {
     }//end method createCDFarray
 
     //Metodo per generare un ID casuale secondo le probabilità dei diversi materiali
-    public int getRandomID() {
+    private int getRandomID() {
         //Estraggo il numero di un elemento casualmente tra 0 e 100
         int nRandom = ((int) (Math.random() * 100)) % 100;
 
@@ -110,13 +106,35 @@ public class Matrix {
     }
 
     //Dispone gli elementi nella matrice placeablesMatrix secondo le loro probabilità
-    public void createMatrix() {
-        for (int i = 0; i < ROWS; i++) {
-            for (int j = 0; j < COLUMNS; j++) {
+    public void createMatrix(int rows, int columns, int difficultyLevel) {
+        this.rows = rows;
+        this.columns = columns;
+        this.difficultyLevel = difficultyLevel;
+        this.PDFarray = new int[]{
+            Empty.PROBABILITY[difficultyLevel], 
+            Dirt.PROBABILITY[difficultyLevel], 
+            Stone.PROBABILITY[difficultyLevel], 
+            Gold.PROBABILITY[difficultyLevel], 
+            Diamond.PROBABILITY[difficultyLevel], 
+            Bomb.PROBABILITY[difficultyLevel]};
+        
+        placeablesMatrix = new Placeable[rows][columns]; //Inizializzazione Matrice
+        createCDFarray();
+        
+        for (int i = 0; i < rows; i++) {
+            for (int j = 0; j < columns; j++) {
                 createElement(getRandomID(), i, j);
             }
         }
     } //end method createMatrix()
+    
+    public void setMatrixRowsColumns(int rows, int columns, int difficultyLevel){
+        this.rows = rows;
+        this.columns = columns;
+        this.difficultyLevel = difficultyLevel;
+        
+        placeablesMatrix = new Placeable[rows][columns]; //Inizializzazione Matrice
+    }
 
     //Inserisce un elemento all'interno della matrice placeablesMatrix
     public void setElement(Placeable element) {
@@ -216,7 +234,7 @@ public class Matrix {
     public Placeable getPlaceable(int row, int column) {
 
         //Controllo se 0<=row<ROWS e se 0<=column<COLUMNS
-        if (((0 <= row) && (row < ROWS)) && ((0 <= column) && (column < COLUMNS))) {
+        if (((0 <= row) && (row < rows)) && ((0 <= column) && (column < columns))) {
             //Le coordinate sono valide
             return placeablesMatrix[row][column];
         }
@@ -257,11 +275,23 @@ public class Matrix {
     public int getTargetY() {
         return targetY;
     }
+    
+    public int getDifficultyLevel(){
+        return difficultyLevel;
+    }
+    
+    public int getRows(){
+        return rows;
+    }
+    
+    public int getColumns(){
+        return columns;
+    }
 
     //Quando è notte vengono ricoperte le prime tre righe di Terra della matrice in neve
     public void setSnow(boolean isDay) {
         for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < COLUMNS; j++) {
+            for (int j = 0; j < columns; j++) {
                 if (isDay) {//Se è giorno sostituisco la Neve con la Terra
                     if (placeablesMatrix[i][j].getID() == Snow.ID) {
                         createElement(Dirt.ID, i, j);

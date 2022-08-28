@@ -17,16 +17,20 @@ public class WriteJSON {
     private JSONObject jsonObject;
 
     //Metodi:
-    //Restituisce sotto formato JSONArray la matrice matrix
-    private JSONArray createMatrixJSON(Matrix matrix) {
-
+    //Restituisce sotto formato JSONObject la matrice matrix
+    private JSONObject createMatrixJSON(Matrix matrix) {
+        JSONObject matrixObject = new JSONObject();
+        matrixObject.put("rows", matrix.getRows());
+        matrixObject.put("columns", matrix.getColumns());
+        matrixObject.put("difficultyLevel", matrix.getDifficultyLevel());
+        
         //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
 
-        for (int i = 0; i < Matrix.ROWS; i++) {
+        for (int i = 0; i < matrix.getRows(); i++) {
             //Creo un secondo array basato sulle colonne della matrice
             JSONArray columnsArray = new JSONArray();
-            for (int j = 0; j < Matrix.COLUMNS; j++) {
+            for (int j = 0; j < matrix.getColumns(); j++) {
 
                 //Creo un oggetto materale per distinguere gli attributi id e dur (durezza)
                 JSONObject placeableJSONObject = new JSONObject();
@@ -45,13 +49,14 @@ public class WriteJSON {
             rowsArray.add(columnsArray);
         }
 
-        return rowsArray;
+        matrixObject.put("elements", rowsArray);
+        
+        return matrixObject;
     }
 
-    //Restituisce sotto formato JSONArray l'inventario inventory
-    private JSONArray createInventoryJSON(Inventory inventory) {
+    //Restituisce sotto formato JSONObject l'inventario inventory
+    private JSONObject createInventoryJSON(Inventory inventory) {
 
-        JSONArray inventoryJSONArray = new JSONArray();
         //Oggetto per identificare i materiali
         JSONObject inventoryJSONObject = new JSONObject();
         /*DA SISTEMARE, troppo manuale*/
@@ -59,16 +64,12 @@ public class WriteJSON {
         inventoryJSONObject.put("coins", inventory.getCoins());
         inventoryJSONObject.put("diamonds", inventory.getDiamonds());
 
-        //Aggiungo l'oggetto all'array dell'inventario
-        inventoryJSONArray.add(inventoryJSONObject);
-
-        return inventoryJSONArray;
+        return inventoryJSONObject;
     }
 
-    //Restituisce sotto formato JSONArray il giocatore player
-    private JSONArray createPlayerJSON(Player player) {
+    //Restituisce sotto formato JSONObject il giocatore player
+    private JSONObject createPlayerJSON(Player player) {
 
-        JSONArray playerJSONArray = new JSONArray();
         //Oggetto per identificare le statistiche
         JSONObject playerJSONObject = new JSONObject();
 
@@ -82,11 +83,8 @@ public class WriteJSON {
         for (int i = 0; i < CHOICESTEXTURE.length; i++) {
             unlockedTextures.add(player.isTextureUnlocked(i));
         }
-
-        //Aggiungo l'oggetto all'array giocatore
-        playerJSONArray.add(playerJSONObject);
-
-        return playerJSONArray;
+        
+        return playerJSONObject;
     }
 
     //Restituisce il JSON contenente gli attributi matrice/inventario

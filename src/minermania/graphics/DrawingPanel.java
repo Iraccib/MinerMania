@@ -351,9 +351,9 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private void structureRendering(Graphics2D g2d) {
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrix.getY() < 1) {
-            int originalXStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
-            int originalXShop = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
-            int originalXUpgradeStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXStation = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5); //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXShop = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5); //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
+            int originalXUpgradeStation = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5); //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
             int pixelY = -matrix.getY() * TEXTUREHEIGHTWIDHT - (stepY * cicleCount);
 

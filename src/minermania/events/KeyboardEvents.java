@@ -209,7 +209,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             case KeyEvent.VK_D:
                 //Controllo necessario per gestire gli estremi
                 //La matrice viene interrotta quando la prima/ultima riga/colonna raggiunge il centro dell'interfaccia
-                if (Xmatrix < (Matrix.COLUMNS - 1) - (ELEMENTSONSCREEN / 2)) {
+                if (Xmatrix < (matrix.getColumns() - 1) - (ELEMENTSONSCREEN / 2)) {
                     Xmatrix = Xmatrix + STEP;
                     elementColumn = elementColumn + STEP;
                     playerStatus = 1; //1 -> destra
@@ -233,7 +233,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 break;
 
             case KeyEvent.VK_S:
-                if (Ymatrix < Matrix.ROWS - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
+                if (Ymatrix < matrix.getRows() - (DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2) {
                     Ymatrix = Ymatrix + STEP;
                     elementRow = elementRow + STEP;
                     playerStatus = 4;//4 -> sotto
@@ -245,9 +245,9 @@ public class KeyboardEvents implements KeyListener, ActionListener {
 
     //Gestisce l'interazione con le strutture
     private void actionGasStationShopUpgradeStation() {
-        int originalXStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
-        int originalXShop = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
-        int originalXUpgradeStation = ((Matrix.COLUMNS - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXStation = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXShop = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
+        int originalXUpgradeStation = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
         int giocatoreX = player.getX();
         int giocatoreY = player.getY();

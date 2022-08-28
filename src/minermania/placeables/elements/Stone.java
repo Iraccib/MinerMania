@@ -8,8 +8,8 @@ public class Stone extends Placeable {
     //-----------------------------------
     public static int HARDNESS = 40;
     
-    //Espressa in percentuale
-    public static int PROBABILITY = 21;
+    //Espressa in percentuale, indice difficoltà: [0]facile, [1]medio, [2]difficile
+    public static final int[] PROBABILITY = {20, 27, 32};
     
     public static final int ID = 2;
     
