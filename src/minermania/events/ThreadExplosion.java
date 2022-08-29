@@ -14,12 +14,15 @@ import java.sql.Timestamp;
 import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.Gameplay.REDUCTION_TIMER;
 import static minermania.graphics.Homepage.fastMode;
+import static minermania.graphics.WindowInteraction.GAME_OVER;
 
 public class ThreadExplosion extends Thread implements ActionListener {
 
     //Attributi:
     //Costante in ms che quantifica al durata dell'esplosione
     public static final int MILLISEXPLOSION = 2 * 1000 / REDUCTION_TIMER;
+    
+    public static boolean isDead;
 
     private Timer explosionTimer = new Timer(MILLISEXPLOSION, this);
 
@@ -55,7 +58,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         //Faccio esplodere la bomba a livello logico
-        boolean isDead = matrix.explosion(bomb, player, inventory);
+        isDead = matrix.explosion(bomb, player, inventory);
         //Riproduce SOLO il suono dell'esplosione (NON l'accensione)
         new ThreadAudio(Bomb.AUDIOEXPLOSIONNAME, MILLISEXPLOSION).start();
         //Aggiorno l'inventario con i blocchi rotti dalla bomba
@@ -71,25 +74,11 @@ public class ThreadExplosion extends Thread implements ActionListener {
         explosionTimer.stop();
         //Imposto lo spegnimento della bomba
         bomb.setBombStatus(false);
-
+        
         //Controllo se è morto il player
         if (isDead) {
-            if (fastMode) {//FastMode: On
-                new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
-                        + "Verranno sottratti " + MULTIPLIER_ELEMENTS_UPGRADE + " diamanti per tornare in vita", "DEAD", "gameOver.png");
-            } else {//FastMode: Off
-                new PopUp().showPopUpDead("Sei stato colpito dal raggio della bomba \n "
-                        + "Verrà sottrato 1 diamante per tornare in vita", "DEAD", "gameOver.png");
-            }
-            //Controllo se non ha diamanti
-            if (!inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
-                //Ripristino il gioco
-                gameplay.resetGame();
-            }
-            //Aggiorno il topPanel con su scritto i diamanti rimanenti
-            gameplay.refreshTopPanel();
+            gameplay.setVisibileInteraction(GAME_OVER);
         }
-
     }
 
 }

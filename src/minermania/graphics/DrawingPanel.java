@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.Timer;
+import static minermania.Gameplay.inOptions;
 import minermania.Matrix;
 import minermania.events.PopUp;
 import minermania.player.Player;
@@ -97,7 +98,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         //Controllo se sono nelle impostazioni
-        if (Homepage.inOptions) {
+        if (inOptions) {
             //Se sono nella schermata delle impostazioni non faccio nulla
             return;
         }
@@ -238,7 +239,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         super.paint(g);
 
         Graphics2D g2d = (Graphics2D) g;
-
+        
         backgroundRendering(g2d);
         structureRendering(g2d);
         matrixRendering(g2d);

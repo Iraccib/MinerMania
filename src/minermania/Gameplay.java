@@ -24,6 +24,8 @@ public class Gameplay {
     public static int MULTIPLIER_ELEMENTS_UPGRADE;
     public static int REDUCTION_TIMER;
     //-----------------------------------
+    
+    public static boolean inOptions = true;
 
     //Metodi:
     //Costruttore 1, utile per creare un nuovo gameplay
@@ -51,6 +53,7 @@ public class Gameplay {
             MULTIPLIER_ELEMENTS_UPGRADE = 1;
             REDUCTION_TIMER = 1;
         }
+        gui.setUpgradeCost(this);
     }
 
     public void newGame() {
@@ -72,7 +75,7 @@ public class Gameplay {
         player.setXY(Matrix.COLUMNS / 2, -1);
 
         //Setto i parametri ed avvio il gioco
-        keyboardEvents.setGameplay(this);
+         playGame();
     }//end method newGame()
 
     //Si occupa di leggere il JSON del salvataggio se presente
@@ -93,7 +96,7 @@ public class Gameplay {
             refreshGUI(matrix, player);
             refreshTopPanel();
 
-            keyboardEvents.setGameplay(this);
+            playGame();
 
             return true;
         } else {
@@ -200,6 +203,10 @@ public class Gameplay {
     //Rende visibile le impostazioni (in game).
     public void setVisibleOptions() {
         gui.setVisibleHomepage(this);
+    }
+    
+    public void setVisibileInteraction(String nameStructure){
+        gui.setVisibileWindowInteraction(this, nameStructure);
     }
 
 }//end class

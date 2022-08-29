@@ -27,13 +27,13 @@ import static minermania.graphics.DrawingPanel.resizeImage;
 import minermania.sounds.ThreadAudio;
 import static minermania.events.PopUp.ICONSPATH;
 import minermania.placeables.elements.Dirt;
+import static minermania.Gameplay.inOptions;
 
 public class Homepage extends JPanel implements ChangeListener, FocusListener, MouseListener {
 
     private static int volumeMusic = -15;//Volume espresso in dB
     private static int volumeEffects = 4;//Volume espresso in dB
 
-    public static boolean inOptions = true;
     public static final int MINIMUM_VOLUME = -40;
     public static final int MAXIMUM_VOLUME = 6;
     public static boolean fastMode = false;

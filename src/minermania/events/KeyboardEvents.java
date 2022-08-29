@@ -13,14 +13,16 @@ import minermania.placeables.Placeable;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import javax.swing.Timer;
 import minermania.Gameplay;
-import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.Gameplay.MULTIPLIER_FUEL;
 import static minermania.Gameplay.REDUCTION_TIMER;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXGAS;
 import static minermania.graphics.DrawingPanel.UNITDIMENSIONXSHOP;
-import minermania.graphics.Homepage;
-import static minermania.graphics.Homepage.fastMode;
+import static minermania.graphics.WindowInteraction.GAS_STATION;
+import static minermania.graphics.WindowInteraction.NO_FUEL;
+import static minermania.graphics.WindowInteraction.SHOP;
+import static minermania.graphics.WindowInteraction.UPGRADE_STATION;
 import minermania.sounds.ThreadAudio;
+import static minermania.Gameplay.inOptions;
 
 public class KeyboardEvents implements KeyListener, ActionListener {
 
@@ -58,7 +60,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     public void actionPerformed(ActionEvent e) {
 
         //Controllo se sono nelle impostazioni
-        if (Homepage.inOptions) {
+        if (inOptions) {
             //Se sono nella schermata delle impostazioni non faccio nulla
             return;
         }
@@ -72,23 +74,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 //Disattivare il timer -> dare la possibilità di tornare in vita con gemme
                 stopTimer(fuelTimer);
 
-                if (fastMode) {//FastMode: On
-                    popUp.showPopUpErrorMessage("Carburante finito \n Verranno sottratti " + MULTIPLIER_ELEMENTS_UPGRADE
-                            + " diamanti per tornare in vita", "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
-                } else {//FastMode: Off
-                    popUp.showPopUpErrorMessage("Carburante finito \n Verrà sottratto 1 diamante per continuare a giocare",
-                            "No Fuel", popUp.setIconPopUp("noFuelTank.png"));
-                }
-                //Detraggo i diamanti
-                if (inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
-                    //Se si ha il diamante il gioco riprende a funzionare
-                    player.setFuel(player.getFuelMax());
-                    startTimer(fuelTimer);
-                } else {//Diamanti non sufficienti
-                    //Ripristino il gioco
-                    gameplay.resetGame();
-                    setGameplay(gameplay);
-                }
+                gameplay.setVisibileInteraction(NO_FUEL);
             }
         }
 
@@ -119,7 +105,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     @Override
     public void keyPressed(KeyEvent e) {
         //Controllo se l'interfaccia NON si stia renderizzando e se NON sono nell'homepage
-        if (!gameplay.isRendering() && !Homepage.inOptions) {
+        if (!gameplay.isRendering() && !inOptions) {
             //Se eseguo tasti diversi da E ed ESC allora ho un interazione con la matrice
             if ((e.getKeyCode() != KeyEvent.VK_E) && (e.getKeyCode() != KeyEvent.VK_ESCAPE)) {
                 actionMatrixPlayer(e);
@@ -128,7 +114,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                     case KeyEvent.VK_E:
                         stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
                         actionGasStationShopUpgradeStation();
-                        startTimer(fuelTimer);
+                        //startTimer(fuelTimer);
                         break;
                     case KeyEvent.VK_ESCAPE:
                         stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
@@ -257,17 +243,20 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         //Asse X: l'interazione è possibile non solo quando si è sovrapposti con la struttura ma anche un blocco in più dei suoi estremi
         //Controllo interazione con Gas Station
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
-            popUp.gasStationAction();
+            //popUp.gasStationAction();
+            gameplay.setVisibileInteraction(GAS_STATION);
         }
         //Controllo interazione con lo Shop
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
-            popUp.shopAction();
+            //popUp.shopAction();
+            gameplay.setVisibileInteraction(SHOP);
         }
 
         //Controllo interazione con Upgrade Station
         if (giocatoreY == -1 && (((giocatoreX >= originalXUpgradeStation) && (giocatoreX <= originalXUpgradeStation + UNITDIMENSIONXSHOP + 1)))) {
             //popUp.interazioneUpgradeStation(giocatore, inventario, matrice, gui);
-            popUp.upgradeStationAction();
+            //popUp.upgradeStationAction();
+            gameplay.setVisibileInteraction(UPGRADE_STATION);
         }
         //Aggiorno i dati
         gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());

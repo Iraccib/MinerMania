@@ -8,8 +8,8 @@ public class Upgrade {
     //STATIC FIELD
     public static final int[] FUELPOWERUPGRADE = {10, 15, 20, 25, 35, 50};
     public static int[] UPGRADECOST = {20, 30, 40, 50, 70, 100};
-    public static final int TEXTURECOST = 20 * MULTIPLIER_ELEMENTS_UPGRADE;
-    public static final int FUELCOST = 5 * MULTIPLIER_ELEMENTS_UPGRADE;
+    public static int TEXTURECOST;
+    public static int FUELCOST;
 
     private Player player;
     private Inventory inventory;
@@ -24,7 +24,10 @@ public class Upgrade {
     private void inizializedCost() {
         for (int i = 0; i < UPGRADECOST.length; i++) {
             UPGRADECOST[i] *= MULTIPLIER_ELEMENTS_UPGRADE;
+            System.out.println(UPGRADECOST[i]);
         }
+        FUELCOST = 5 * MULTIPLIER_ELEMENTS_UPGRADE;
+        TEXTURECOST = 20 * MULTIPLIER_ELEMENTS_UPGRADE;
     }
 
     //Restituisce il quantitativo di potenza del nuovo upgrade
@@ -94,6 +97,14 @@ public class Upgrade {
     //Acquisto la texture se si hanno abbastanza coins
     public boolean buyTexture() {
         return inventory.detractCoins(TEXTURECOST);
+    }
+
+    public void setPlayer(Player player) {
+        this.player = player;
+    }
+
+    public void setInventory(Inventory inventory) {
+        this.inventory = inventory;
     }
 
 }//End class

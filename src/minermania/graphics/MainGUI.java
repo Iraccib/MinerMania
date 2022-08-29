@@ -1,13 +1,13 @@
 package minermania.graphics;
 
 import java.awt.Color;
-import java.awt.Container;
 import java.awt.Dimension;
-import javax.swing.BoxLayout;
 import javax.swing.JFrame;
+import javax.swing.JLayeredPane;
 import minermania.Gameplay;
 import minermania.events.KeyboardEvents;
 import minermania.Matrix;
+import static minermania.Gameplay.inOptions;
 import minermania.player.Player;
 
 public class MainGUI extends JFrame {
@@ -16,43 +16,53 @@ public class MainGUI extends JFrame {
     private DrawingPanel drawingPanel = new DrawingPanel();
     private TopPanel topPanel = new TopPanel();
     private Homepage homepage;
-    private Container contPane;
     private Gameplay gameplay;
+    private WindowInteraction windowInteraction;
     
+    private JLayeredPane layeredPane;
+    
+    public static final int HEIGHT_TOP_PANEL= 40;
+
     //Costruttore inizializza la GUI
     public MainGUI(KeyboardEvents keyboardEvents, Gameplay gameplay) {
+        
         super("MinerMania");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setResizable(false);
-
-        contPane = getContentPane();
-        contPane.setLayout(new BoxLayout(contPane, 1)); //Bisogna decidere il layout
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        this.setLayout(null);
+        this.setResizable(false);
+        
         
         this.gameplay = gameplay;
         
         homepage = new Homepage(gameplay, this);
-        homepage.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        windowInteraction = new WindowInteraction(this);
+        
+        layeredPane = getLayeredPane();
         
         drawingPanel.setBackground(Color.DARK_GRAY);
-        drawingPanel.setPreferredSize(new Dimension(DrawingPanel.WIDTH, DrawingPanel.HEIGHT));
+        drawingPanel.setBounds(0,HEIGHT_TOP_PANEL,DrawingPanel.WIDTH, DrawingPanel.HEIGHT-HEIGHT_TOP_PANEL);
+        topPanel.setBounds(0,0,DrawingPanel.WIDTH, HEIGHT_TOP_PANEL);
+        windowInteraction.setBounds(DrawingPanel.WIDTH/4, DrawingPanel.HEIGHT/3, 500,260);
         
-        contPane.add(homepage);
+        homepage.setBounds(0, 0, DrawingPanel.WIDTH, DrawingPanel.HEIGHT);
         
-        addKeyListener(keyboardEvents);
-        
-        pack();
+        layeredPane.add(homepage, JLayeredPane.DEFAULT_LAYER);
 
-        setVisible(true);
+
+        addKeyListener(keyboardEvents);
+
+        this.setVisible(true);
     }// end constructor
 
     //Metodo per aggiornare la GUI
-    public void updateGUI(Matrix matrix,Player player) {
+    public void updateGUI(Matrix matrix, Player player) {        
         drawingPanel.setMatrix(matrix);
         drawingPanel.setPlayer(player);
     }
-    
+
     //Metodo per sincronizzare il rendering tra i diversi Thread
-    public static boolean isRendering(){
+    public static boolean isRendering() {
         return DrawingPanel.isRendering();
     }
 
@@ -71,26 +81,51 @@ public class MainGUI extends JFrame {
     public void setTexturePack(int id) {
         drawingPanel.setTexturesPack(id);
     }
-    
-    public void setVisibleDrawingPanel(){
-        contPane.remove(homepage);
-        
-        contPane.add(topPanel);
-        contPane.add(drawingPanel);
-        
+
+    public void setVisibleDrawingPanel() {
+        layeredPane.remove(homepage);
+
+        layeredPane.add(topPanel, 2);
+        layeredPane.add(drawingPanel, 0);
+
         topPanel.resetUI();
-        
+
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
+
+        updateGUI(gameplay.getMatrix(), gameplay.getPlayer());
+    }
+
+    public void setVisibleHomepage(Gameplay gameplay) {
+        layeredPane.remove(drawingPanel);
+        layeredPane.remove(topPanel);
+
+        layeredPane.add(homepage, 0);
+        homepage.setVisibleOptionsESC(gameplay);
+    }
+
+    public void setVisibileWindowInteraction(Gameplay gameplay, String nameStructure) {
+        inOptions = true; //DA SISTEMARE
+        layeredPane.add(windowInteraction,1);
+
+        //contPane.add(drawingPanel, BorderLayout.SOUTH);
+        windowInteraction.setVisibleWindow(gameplay, nameStructure);
+    }
+    
+    public void escapeVisibleWindowInteraction(){
+        layeredPane.remove(windowInteraction);
+        inOptions = false; //DA SISTEMARE
+        //Porto il focus sulla schermata del gioco
         
+        gameplay.playGame();
+        
+        topPanel.resetUI();
+        requestFocusInWindow();
         updateGUI(gameplay.getMatrix(), gameplay.getPlayer());
     }
     
-    public void setVisibleHomepage(Gameplay gameplay){
-        contPane.remove(drawingPanel);
-        contPane.remove(topPanel);
-        
-        contPane.add(homepage);
-        homepage.setVisibleOptionsESC(gameplay);
+    public void setUpgradeCost(Gameplay gameplay){
+        windowInteraction.setUpgrade(gameplay);
     }
+
 }//end class
