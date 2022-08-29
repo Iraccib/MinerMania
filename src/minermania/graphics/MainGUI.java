@@ -43,7 +43,7 @@ public class MainGUI extends JFrame {
         drawingPanel.setBackground(Color.DARK_GRAY);
         drawingPanel.setBounds(0,HEIGHT_TOP_PANEL,DrawingPanel.WIDTH, DrawingPanel.HEIGHT-HEIGHT_TOP_PANEL);
         topPanel.setBounds(0,0,DrawingPanel.WIDTH, HEIGHT_TOP_PANEL);
-        windowInteraction.setBounds(DrawingPanel.WIDTH/4, DrawingPanel.HEIGHT/3, 500,260);
+        windowInteraction.setBounds(DrawingPanel.WIDTH/4, DrawingPanel.HEIGHT/3, 600,250);
         
         homepage.setBounds(0, 0, DrawingPanel.WIDTH, DrawingPanel.HEIGHT);
         
@@ -105,23 +105,25 @@ public class MainGUI extends JFrame {
     }
 
     public void setVisibileWindowInteraction(Gameplay gameplay, String nameStructure) {
-        inOptions = true; //DA SISTEMARE
+        inOptions = true;
         layeredPane.add(windowInteraction,1);
+        layeredPane.remove(drawingPanel);
 
-        //contPane.add(drawingPanel, BorderLayout.SOUTH);
         windowInteraction.setVisibleWindow(gameplay, nameStructure);
     }
     
     public void escapeVisibleWindowInteraction(){
         layeredPane.remove(windowInteraction);
-        inOptions = false; //DA SISTEMARE
-        //Porto il focus sulla schermata del gioco
+        inOptions = false;
         
         gameplay.playGame();
         
         topPanel.resetUI();
+        
+        //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
         updateGUI(gameplay.getMatrix(), gameplay.getPlayer());
+        layeredPane.add(drawingPanel);
     }
     
     public void setUpgradeCost(Gameplay gameplay){
