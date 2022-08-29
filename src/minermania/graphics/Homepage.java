@@ -5,6 +5,7 @@ import java.awt.Font;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
@@ -96,6 +97,8 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     private JPanel jPanelButton = new JPanel(new GridLayout(0, 1, 20, 10));
     private JPanel jPanelOptions = new JPanel(new GridLayout(0, 1, 20, 1));
     private JPanel jPanelOptionsImage = new JPanel(new GridLayout(0, 1, 1, 1));
+    private JPanel jPanelSpinner = new JPanel(new GridLayout(3, 0, 1, 1));
+    private JPanel jPanelRadioButton = new JPanel(new GridLayout(0, 4, 0, 1));
     private JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
     private JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
     
@@ -115,10 +118,11 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     );
     private JSpinner jspinnerRows = new JSpinner(smRows);
     private JSpinner jspinnerColumns = new JSpinner(smColumns);
-    private JLabel lblDifficulty = new JLabel("Seleziona il livello di difficoltà:");
+    private JLabel lblDifficulty = new JLabel("Difficoltà:");
     private JRadioButton jRadioButtonEasyDifficulty = new JRadioButton("Facile", true);
     private JRadioButton jRadioButtonMediumDifficulty = new JRadioButton("Medio");
     private JRadioButton jRadioButtonHardDifficulty = new JRadioButton("Difficile");
+    //Necessario per raggruppare i JRadioButton
     private ButtonGroup difficultyJRadioButtons = new ButtonGroup();    
 
     MainGUI gui;
@@ -134,7 +138,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         difficultyJRadioButtons.add(jRadioButtonEasyDifficulty);
         difficultyJRadioButtons.add(jRadioButtonMediumDifficulty);
         difficultyJRadioButtons.add(jRadioButtonHardDifficulty);
-
+        
         setBackgroundTexture(6);
 
         buttonSettings(btnNewGame);
@@ -179,10 +183,6 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
                                 0, //bottom
                                 10) //right
                                 );
-        //jPanelSettings(jPanelOptions);
-
-        //jpanel.setBackground(new Color(0,0,0,255));
-        //jpanelImpostazioni.setBackground(new Color(0,0,0,255));
     }//end constructor
 
     //Rimuove tutte le parti decorative del pulsante
@@ -251,18 +251,16 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         
         //Impostazioni dimensione matrice
         jLabelSettings(lblRowsColumns);
-        jPanelOptions.add(lblRowsColumns);
-        jPanelOptions.add(jspinnerRows);
-        jPanelOptions.add(jspinnerColumns);
+        jPanelSpinner.add(lblRowsColumns);
+        jPanelSpinner.add(jspinnerRows);
+        jPanelSpinner.add(jspinnerColumns);
 
         //Impostazioni difficoltà
         jLabelSettings(lblDifficulty);
-        jPanelOptions.add(lblDifficulty);
-        jRadioButtonEasyDifficulty.setPreferredSize(new Dimension(5, 5));
-        jRadioButtonMediumDifficulty.setPreferredSize(new Dimension(5, 5));
-        jPanelOptions.add(jRadioButtonEasyDifficulty);
-        jPanelOptions.add(jRadioButtonMediumDifficulty);
-        jPanelOptions.add(jRadioButtonHardDifficulty);
+        jPanelRadioButton.add(lblDifficulty);
+        jPanelRadioButton.add(jRadioButtonEasyDifficulty);
+        jPanelRadioButton.add(jRadioButtonMediumDifficulty);
+        jPanelRadioButton.add(jRadioButtonHardDifficulty);
 
         jPanelVolume.add(lblVolumeMusic);
         jPanelVolume.add(sliderVolumeMusic);
@@ -274,6 +272,8 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelBack.add(btnQuitOptions);
 
         jPanelOptions.add(jPanelOptionsImage);
+        jPanelOptions.add(jPanelSpinner);
+        jPanelOptions.add(jPanelRadioButton);
         jPanelOptions.add(jPanelVolume);
         jPanelOptions.add(jPanelBack);
 
