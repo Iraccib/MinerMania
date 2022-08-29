@@ -5,8 +5,12 @@ import java.awt.Font;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferedImage;
@@ -21,7 +25,10 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JRadioButton;
 import javax.swing.JSlider;
+import javax.swing.JSpinner;
 import javax.swing.JTextField;
+import javax.swing.SpinnerModel;
+import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
@@ -32,7 +39,7 @@ import static minermania.events.PopUp.ICONSPATH;
 import minermania.placeables.elements.Dirt;
 import static minermania.Gameplay.inOptions;
 
-public class Homepage extends JPanel implements ChangeListener, FocusListener, MouseListener {
+public class Homepage extends JPanel implements ChangeListener, FocusListener, MouseListener, KeyListener {
 
     private static int volumeMusic = -15;//Volume espresso in dB
     private static int volumeEffects = 4;//Volume espresso in dB
@@ -93,8 +100,21 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     private JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
     
     private JLabel lblRowsColumns = new JLabel("Dimensione matrice sottosuolo (righe x colonne):");
-    private JTextField tfRows = new JTextField("50");
-    private JTextField tfColumns = new JTextField("100");
+    
+    private SpinnerModel smRows = new SpinnerNumberModel(
+            50,     //Default value
+            0,      //Min value
+            32000,  //Max value
+            1       //Step
+    );     
+    private SpinnerModel smColumns = new SpinnerNumberModel(
+            100,    //Default value
+            0,      //Min value
+            32000,  //Max value
+            1       //Step
+    );
+    private JSpinner jspinnerRows = new JSpinner(smRows);
+    private JSpinner jspinnerColumns = new JSpinner(smColumns);
     private JLabel lblDifficulty = new JLabel("Seleziona il livello di difficoltà:");
     private JRadioButton jRadioButtonEasyDifficulty = new JRadioButton("Facile", true);
     private JRadioButton jRadioButtonMediumDifficulty = new JRadioButton("Medio");
@@ -135,6 +155,9 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         btnQuitOptions.addActionListener(e -> quitHandler());
         btnPlay.addActionListener(e -> playHandler());
         btnSaveGame.addActionListener(e -> saveHandler());
+        
+        btnBack.addKeyListener(this);
+        btnPlay.addKeyListener(this);
 
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnNewGame);
@@ -229,11 +252,9 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         //Impostazioni dimensione matrice
         jLabelSettings(lblRowsColumns);
         jPanelOptions.add(lblRowsColumns);
-        tfRows.setPreferredSize(new Dimension(5, 5));
-        tfColumns.setPreferredSize(new Dimension(5, 5));
-        jPanelOptions.add(tfRows);
-        jPanelOptions.add(tfColumns);
-        
+        jPanelOptions.add(jspinnerRows);
+        jPanelOptions.add(jspinnerColumns);
+
         //Impostazioni difficoltà
         jLabelSettings(lblDifficulty);
         jPanelOptions.add(lblDifficulty);
@@ -266,8 +287,8 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanel.remove(jPanelButton);
         jPanel.setVisible(false);
         inOptions = false;
-        int rows = Integer.parseInt(tfRows.getText());
-        int columns = Integer.parseInt(tfColumns.getText());
+        int rows = (int) smRows.getValue();
+        int columns = (int) smColumns.getValue();
         int difficultyLevel = 0;
         if (jRadioButtonMediumDifficulty.isSelected()){
             difficultyLevel = 1;
@@ -375,6 +396,8 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelButton.remove(btnResumeGame);
         jPanelButton.remove(btnOptions);
         jPanelButton.remove(btnQuit);
+        
+        
 
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnPlay);
@@ -432,18 +455,6 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     }
 
     @Override
-    public void mouseClicked(MouseEvent e) {
-    }
-
-    @Override
-    public void mousePressed(MouseEvent e) {
-    }
-
-    @Override
-    public void mouseReleased(MouseEvent e) {
-    }
-
-    @Override
     public void mouseEntered(MouseEvent e) {
         changeButtonIconToFocus((JButton) e.getSource());
     }
@@ -497,4 +508,36 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         }
     }//end method changeButtonIconToNoFocus()
     //--------------------------------------------------------------------------
+    @Override
+    public void keyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_ESCAPE){
+            if (e.getSource() == btnBack){
+                btnBack.doClick();
+            }else if (e.getSource() == btnPlay){
+                btnPlay.doClick();
+            }
+        }
+    }
+    
+    //Metodi non usati:
+    @Override
+    public void keyReleased(KeyEvent e) {
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+    
+    @Override
+    public void mouseClicked(MouseEvent e) {
+    }
+
+    @Override
+    public void mousePressed(MouseEvent e) {
+    }
+
+    @Override
+    public void mouseReleased(MouseEvent e) {
+    }
+    
 }//end class

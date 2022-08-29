@@ -79,12 +79,12 @@ public class WindowInteraction extends JPanel {
 
     private SpinnerModel modelStone = new SpinnerNumberModel(20, //initial value
             20, //min
-            200, //max
+            1000000, //max
             20); //step
 
     private SpinnerModel modelDiamond = new SpinnerNumberModel(1, //initial value
             1, //min
-            100, //max
+            200, //max
             1); //step
 
     private JSpinner spinner = new JSpinner(modelStone);

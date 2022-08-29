@@ -162,7 +162,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         if (element.getID() == Bomb.ID && !((Bomb) element).getBombStatus()) {
             audioStart();
             //Imposto la durezza della bomba uguale a 0, così "non" la posso più colpire    
-            element.setHardness(0);
+            element.setHardness((short)0);
             //Imposto la bomba come accesa
             ((Bomb) element).setBombStatus(true);
             //Avvio il Thread per gestire l'esplosione

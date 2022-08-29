@@ -6,36 +6,36 @@ public class Placeable {
 
     //Attributi:
     //Posizione (riga, colonna) di un oggetto all'interno della matrice Matrix
-    private int row;
-    private int column;
+    private short row;
+    private short column;
 
-    private int hardness;
-    private int hardnessMax;
+    private short hardness;
+    private short hardnessMax;
 
     //Espressa in percentuale
-    private int probability;
+    private short probability;
 
-    private int id;
+    private short id;
 
     private String audioName;
 
     //Metodi:
     //Costruttore
     public Placeable(int row, int column, int hardness, int id, String audioPathName) {
-        this.row = row;
-        this.column = column;
-        this.hardness = hardness;
+        this.row = (short) row;
+        this.column = (short) column;
+        this.hardness = (short) hardness;
         if (id == Empty.ID) {
             hardness++; //+1 per evitare che la JProgressBar vada da 0 a 0 (così va da 0 a 1)
         }
-        this.hardnessMax = hardness;
-        this.id = id;
+        this.hardnessMax = (short) hardness;
+        this.id = (short) id;
         this.audioName = audioPathName;
     }//End constructor
 
     public void setRowColumn(int row, int column) {
-        this.row = row;
-        this.column = column;
+        this.row = (short) row;
+        this.column = (short) column;
     }
 
     public int getRow() {
@@ -47,7 +47,7 @@ public class Placeable {
     }
 
     public void setHardness(int durezza) {
-        this.hardness = durezza;
+        this.hardness = (short) durezza;
     }
 
     public int getHardness() {
@@ -62,7 +62,7 @@ public class Placeable {
     //Ritorna la durezza rimanente
     public int detractHardness(int power) {
         if (power < hardness) {
-            hardness = hardness - power;
+            hardness = (short) (hardness - power);
         } else {
             hardness = 0;
         }
