@@ -8,8 +8,8 @@ public class Gold extends Placeable {
     //-----------------------------------
     public static int HARDNESS = 100;
     
-    //Espressa in percentuale
-    public static int PROBABILITY = 10;
+    //Espressa in percentuale, indice difficoltà: facile, medio, difficile
+    public static final int[] PROBABILITY = {10, 6, 3};
     
     public static final int ID = 3;
     

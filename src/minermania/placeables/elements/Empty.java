@@ -8,8 +8,8 @@ public class Empty extends Placeable {
     //-----------------------------------
     public static int HARDNESS = 0;
     
-    //Espressa in percentuale
-    public static int PROBABILITY = 2;
+    //Espressa in percentuale, indice difficoltà: [0]facile, [1]medio, [2]difficile
+    public static final int[] PROBABILITY = {2, 2, 2};
     
     public static int ID = 0;
     //-----------------------------------

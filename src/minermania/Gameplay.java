@@ -56,9 +56,9 @@ public class Gameplay {
         gui.setUpgradeCost(this);
     }
 
-    public void newGame() {
+    public void newGame(int rows, int columns, int difficultyLevel) {
         matrix = new Matrix();
-        matrix.createMatrix();
+        matrix.createMatrix(rows, columns, difficultyLevel);
 
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
@@ -67,12 +67,12 @@ public class Gameplay {
         inventory = readJSON.getInventory();
 
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
-        matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        matrix.setXY((int) (matrix.getColumns() - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
         refreshGUI(matrix, player);
         refreshTopPanel();
 
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
-        player.setXY(Matrix.COLUMNS / 2, -1);
+        player.setXY(matrix.getColumns() / 2, -1);
 
         //Setto i parametri ed avvio il gioco
          playGame();
@@ -89,8 +89,8 @@ public class Gameplay {
             inventory = readJSON.getInventory();
 
             //Centratura
-            matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-            player.setXY(Matrix.COLUMNS / 2, -1);
+            matrix.setXY((int) (matrix.getColumns() - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+            player.setXY(matrix.getColumns() / 2, -1);
 
             //Aggiorno l'intera interfaccia
             refreshGUI(matrix, player);
@@ -184,15 +184,16 @@ public class Gameplay {
         setInventory(readJSON.getInventory());
 
         //Creo una nuova matrice
-        matrix.createMatrix();
+        matrix.createMatrix(matrix.getRows(), matrix.getColumns(), matrix.getDifficultyLevel());
 
         //Centratura
-        matrix.setXY((int) (Matrix.COLUMNS - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        player.setXY(Matrix.COLUMNS / 2, -1);
+        matrix.setXY((int) (matrix.getColumns() - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
+        player.setXY(matrix.getColumns() / 2, -1);
 
         //Aggiorno l'interfaccia
         refreshGUI(matrix, player);
         refreshTopPanel();
+        playGame();
     }
 
     //Metodo per sincronizzare il rendering tra i diversi Thread

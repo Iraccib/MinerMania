@@ -8,8 +8,8 @@ public class Diamond extends Placeable {
     //-----------------------------------
     public static final int HARDNESS = 200;
     
-    //Espressa in percentuale
-    public static final int PROBABILITY = 5;
+    //Espressa in percentuale, indice difficoltà: [0]facile, [1]medio, [2]difficile
+    public static final int[] PROBABILITY = {5, 3, 1};
     
     public static final int ID = 4;
     

@@ -8,8 +8,8 @@ public class Dirt extends Placeable {
     //-----------------------------------
     public static final int HARDNESS = 10;
     
-    //Espressa in percentuale
-    public static final int PROBABILITY = 60;
+    //Espressa in percentuale, indice difficoltà: [0]facile, [1]medio, [2]difficile
+    public static final int[] PROBABILITY = {60, 60, 60};
     
     public static final int ID = 1;
     

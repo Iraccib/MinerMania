@@ -544,9 +544,8 @@ public class WindowInteraction extends JPanel {
                 gameplay.playGame();
             } else {//Diamanti non sufficienti
                 //Ripristino il gioco
-                gameplay.newGame();
+                gameplay.resetGame();
             }
-
             endInteraction();
         }
 
@@ -558,7 +557,7 @@ public class WindowInteraction extends JPanel {
             //Controllo se non ha diamanti
             if (!inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
                 //Ripristino il gioco
-                gameplay.newGame();
+                gameplay.resetGame();
             }
 
             //Aggiorno il topPanel con su scritto i diamanti rimanenti

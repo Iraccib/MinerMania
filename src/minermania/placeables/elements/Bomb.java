@@ -8,8 +8,8 @@ public class Bomb extends Placeable {
     //-----------------------------------
     public static final int HARDNESS = 1;
     
-    //Espressa in percentuale
-    public static final int PROBABILITY = 2;
+    //Espressa in percentuale, indice difficoltà: [0]facile, [1]medio, [2]difficile
+    public static final int[] PROBABILITY = {3, 2, 1};
     
     public static final int ID = 5;
     

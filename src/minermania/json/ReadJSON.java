@@ -28,12 +28,19 @@ public class ReadJSON {
     //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
     private void readMatrixJSON() {
        
-        JSONArray rowsArray = new JSONArray();
-        rowsArray = (JSONArray) jsonObject.get("matrix");
+        
+        JSONObject matrixJSONObject = (JSONObject) jsonObject.get("matrix");
+        
+        int rows = ((Long) matrixJSONObject.get("rows")).intValue();
+        int columns = ((Long) matrixJSONObject.get("columns")).intValue();
+        int difficultyLevel = ((Long) matrixJSONObject.get("difficultyLevel")).intValue();
+        matrix.setMatrixRowsColumns(rows, columns, difficultyLevel);
+        
+        JSONArray rowsArray = (JSONArray) matrixJSONObject.get("elements");
 
-        for (int i = 0; i < Matrix.ROWS; i++) {
+        for (int i = 0; i < matrix.getRows(); i++) {
             JSONArray columnsArray = (JSONArray) rowsArray.get(i);
-            for (int j = 0; j < Matrix.COLUMNS; j++) {
+            for (int j = 0; j < matrix.getColumns(); j++) {
                 //Lego lo stato (id, h) di ogni elemento salvato e lo inserisco nella matrice Matrix
                 JSONObject elements = (JSONObject) columnsArray.get(j);
                 //Leggo lo stato id
@@ -49,9 +56,8 @@ public class ReadJSON {
 
     //Leggo lo stato dell'Inventario salvato nel file e ci costruisco un nuovo inventario
     private void readInventoryJSON() {
-        JSONArray inventoryJSONArray = new JSONArray();
-        inventoryJSONArray = (JSONArray) jsonObject.get("inventory");
-        JSONObject inventoryJSONObject = (JSONObject) inventoryJSONArray.get(0);
+        
+        JSONObject inventoryJSONObject = (JSONObject) jsonObject.get("inventory");
         int stones = ((Long) inventoryJSONObject.get("stones")).intValue();
         int coins = ((Long) inventoryJSONObject.get("coins")).intValue();
         int diamonds = ((Long) inventoryJSONObject.get("diamonds")).intValue();
@@ -61,10 +67,8 @@ public class ReadJSON {
 
     //Leggo lo stato del Giocatore salvato nel file e ci costruisco un nuovo giocatore
     private void readPlayerJSON() {
-        JSONArray playerJSONArray = new JSONArray();
-        playerJSONArray = (JSONArray) jsonObject.get("player");
 
-        JSONObject playerJSONObject = (JSONObject) playerJSONArray.get(0);
+        JSONObject playerJSONObject = (JSONObject) jsonObject.get("player");
         int fuel = ((Long) playerJSONObject.get("fuel")).intValue();
         int power = ((Long) playerJSONObject.get("power")).intValue();
         int fuelMax = ((Long) playerJSONObject.get("fuelMax")).intValue();
