@@ -1,6 +1,11 @@
 package minermania.graphics;
 
 import java.awt.GridLayout;
+import java.io.File;
+import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -11,19 +16,18 @@ import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import minermania.Gameplay;
 import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
+import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
+import static minermania.graphics.DrawingPanel.resizeImage;
 import static minermania.graphics.Homepage.fastMode;
 import minermania.placeables.elements.Diamond;
 import minermania.placeables.elements.Stone;
 import minermania.player.Inventory;
 import minermania.player.Player;
 import minermania.player.Upgrade;
-import static minermania.player.Upgrade.FUELCOST;
-import static minermania.player.Upgrade.TEXTURECOST;
-import static minermania.player.Upgrade.UPGRADECOST;
+import static minermania.player.Upgrade.*;
 
 public class WindowInteraction extends JPanel {
 
-    //public static String[] CHOICHES = {"Si", "No","Esci"};
     private Object[] elements = {"Pietre", "Diamanti", "Esci"};
     public static final String ICONSPATH = "./src/minermania/graphics/textures/icons/";
 
@@ -37,35 +41,32 @@ public class WindowInteraction extends JPanel {
     private Inventory inventory;
     private Player player;
 
-    private JPanel jPanelWindow = new JPanel(new GridLayout(0, 1, 20, 10));
-    private JPanel jPanelText = new JPanel(new GridLayout(0, 2, 10, 10));
-    private JPanel jPanelSpinner = new JPanel(new GridLayout(0, 1, 10, 10));
-    private JPanel jPanelButtons = new JPanel(new GridLayout(0, 3, 20, 10));
+    private JPanel jPanelWindow = new JPanel(new GridLayout(0, 1, 0, 0));
+    private JPanel jPanelText = new JPanel(new GridLayout(0, 2, 10, 0));
+    private JPanel jPanelButtons = new JPanel(new GridLayout(0, 3, 10, 0));
 
     private JLabel lblText = new JLabel();
     private JLabel lblImage = new JLabel();
 
-    private static final ImageIcon lblNoCoins = new ImageIcon(ICONSPATH + "noCoins.png");
-    private static final ImageIcon lblFuel = new ImageIcon(ICONSPATH + "fuelTank.png");
-    private static final ImageIcon lblNoFuel = new ImageIcon(ICONSPATH + "noFuelTank.png");
-    private static final ImageIcon lblCoins = new ImageIcon(ICONSPATH + "coins.png");
-    private static final ImageIcon lblStone = new ImageIcon(ICONSPATH + "stone.png");
-    private static final ImageIcon lblNoStone = new ImageIcon(ICONSPATH + "noStone.png");
-    private static final ImageIcon lblDiamond = new ImageIcon(ICONSPATH + "diamond.png");
-    private static final ImageIcon lblNoDiamond = new ImageIcon(ICONSPATH + "noDiamond.png");
-    private static final ImageIcon lblLevelUp = new ImageIcon(ICONSPATH + "levelUp.png");
-    private static final ImageIcon lblUpgradeFuel = new ImageIcon(ICONSPATH + "upgradeFuelTank.png");
-    private static final ImageIcon lblUpgradePickaxe = new ImageIcon(ICONSPATH + "upgradePickaxe.png");
-    private static final ImageIcon lblTexture = new ImageIcon(ICONSPATH + "texture.png");
-    private static final ImageIcon lblGameOver = new ImageIcon(ICONSPATH + "gameOver.png");
+    private static ImageIcon lblNoCoins;
+    private static ImageIcon lblFuel;
+    private static ImageIcon lblNoFuel;
+    private static ImageIcon lblCoins;
+    private static ImageIcon lblStone;
+    private static ImageIcon lblNoStone;
+    private static ImageIcon lblDiamond;
+    private static ImageIcon lblNoDiamond;
+    private static ImageIcon lblLevelUp;
+    private static ImageIcon lblUpgradeFuel;
+    private static ImageIcon lblUpgradePickaxe;
+    private static ImageIcon lblTexture;
+    private static ImageIcon lblGameOver;
 
-    private JButton[] btnElements;
     private JButton btnElementOne = new JButton();
     private JButton btnElementTwo = new JButton();
     private JButton btnElementThree = new JButton();
 
     private String message;
-    private String title;
     private final MainGUI gui;
 
     private boolean interactionGasStation = false;
@@ -96,13 +97,24 @@ public class WindowInteraction extends JPanel {
     JComboBox textureComboBox = new JComboBox(otherComboBox.getModel());
 
     public WindowInteraction(MainGUI gui) {
-        /*
-        //Inizializzo i pulsanti e li aggiungo al JPanel
-        for (int i = 0; i < elements.length; i++) {
-            btnElements[i] = new JButton();
-            jPanelButtons.add(btnElements[i]);
-            btnElements[i].addActionListener(e -> buttonHandler());
-        }*/
+        try {
+            lblNoCoins = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noCoins.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblFuel = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "fuelTank.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblNoFuel = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noFuelTank.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblCoins = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "coins.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblStone = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "stone.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblNoStone = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noStone.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblDiamond = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "diamond.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblNoDiamond = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noDiamond.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblLevelUp = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "levelUp.png")), TEXTUREHEIGHTWIDHT * 2, TEXTUREHEIGHTWIDHT));
+            lblUpgradeFuel = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "upgradeFuelTank.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblUpgradePickaxe = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "upgradePickaxe.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblTexture = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "texture.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblGameOver = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "gameOver.png")), TEXTUREHEIGHTWIDHT * 2, TEXTUREHEIGHTWIDHT));
+        } catch (IOException ex) {
+            Logger.getLogger(WindowInteraction.class.getName()).log(Level.SEVERE, null, ex);
+        }
+
         textureComboBox.setSelectedIndex(1);
         textureComboBox.setEditable(true);
         textureComboBox.setFocusable(false);
@@ -120,13 +132,12 @@ public class WindowInteraction extends JPanel {
         jPanelText.add(lblText);
         jPanelText.add(lblImage);
 
-        //jPanelSpinner.add(spinner);
         jPanelWindow.add(jPanelText);
         jPanelWindow.add(jPanelButtons);
         add(jPanelWindow);
     }//end constructor
-    
-    public void setUpgrade(Gameplay gameplay){
+
+    public void setUpgrade(Gameplay gameplay) {
         upgrade = new Upgrade(gameplay.getPlayer(), gameplay.getInventory());
     }
 
@@ -135,7 +146,6 @@ public class WindowInteraction extends JPanel {
         String[] choiches = {"Si", "No", "Esci"};
 
         message = "<html> Vuoi fare rifornimento? <br> Costo: " + FUELCOST + " monete </html>";
-        title = "Gas Station";
 
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
@@ -215,7 +225,8 @@ public class WindowInteraction extends JPanel {
 
         if (interactionShop) {//Seleziono lo shop
             switch (interationStep) {
-                case 1://Seleziono la pietra
+                case 1 -> {
+                    //Seleziono la pietra
                     String[] choiches = {"Converti", "Esci"};
                     message = "<html> Tasso di cambio " + Stone.VALUE + "  Pietre -> 1 Moneta <br> Quante pietre vuoi convertire in monete? </html>";
                     jPanelButtons.remove(btnElementTwo);
@@ -229,9 +240,10 @@ public class WindowInteraction extends JPanel {
                     btnElementOne.setText(choiches[0]);
                     btnElementThree.setText(choiches[1]);
                     interationStep = 2;
-                    break;
+                }
 
-                case 2: //Decido di convertire le pietre
+                case 2 -> {
+                    //Decido di convertire le pietre
                     quantity = (int) spinner.getValue();
                     jPanelButtons.remove(spinner);
                     if (!inventory.detractStones(quantity)) {
@@ -246,8 +258,7 @@ public class WindowInteraction extends JPanel {
                         recoveryFromRemovalThirdButton();
                         interactionShop = false;
                     }
-
-                    break;
+                }
 
             }
         }
@@ -255,7 +266,7 @@ public class WindowInteraction extends JPanel {
         if (interactionUpgradeStation) {//Seleziono Upgrade Station
 
             switch (interationStep) {//Seleziono di potenziare il carburante
-                case 1:
+                case 1 -> {
                     //Ottengo il valore del prossimo upgrade del carburante
                     int fuelUpgrade = upgrade.getFuelUpgrade();
                     if (fuelUpgrade != -1) { //Controllo se NON sono al livello massimo
@@ -276,14 +287,16 @@ public class WindowInteraction extends JPanel {
 
                         lblText.setText(message);
                         lblImage.setIcon(lblFuel);
-
+                        
                         jPanelButtons.remove(btnElementOne);
+                        jPanelButtons.remove(btnElementTwo);
+                        btnElementThree.setText("Esci");
                         interationStep = 3;
                     }
+                }
 
-                    break;
-
-                case 2: //Seleziono di fare l'upgrade del carburante
+                case 2 -> {
+                    //Seleziono di fare l'upgrade del carburante
                     //Controllo se ha abbastanza monete e faccio in caso l'upgrade
                     if (!upgrade.fuelUpgrade()) {
                         message = "NON hai abbastanza monete";
@@ -299,9 +312,10 @@ public class WindowInteraction extends JPanel {
                         recoveryAddSecondButton();
                         interactionUpgradeStation = false;
                     }
-                    break;
+                }
 
-                case 5://Texture selezionata
+                case 5 -> {
+                    //Texture selezionata
                     selectedTextures = textureComboBox.getSelectedIndex();
                     jPanelButtons.remove(textureComboBox);
                     if (upgrade.isTextureUnlocked(selectedTextures)) { //Controllo se la texture è già sbloccata
@@ -312,14 +326,14 @@ public class WindowInteraction extends JPanel {
                         endInteraction();
                         interactionUpgradeStation = false;
                     } else { //La texture non è disponibile
-                        message = "<html>Texture " + (selectedTextures + 1) + " NON disponibile <br> Il costo è pari a: "+ TEXTURECOST +" Monete <br> Vuoi comprarla?</html>";
+                        message = "<html>Texture " + (selectedTextures + 1) + " NON disponibile <br> Il costo è pari a: " + TEXTURECOST + " Monete <br> Vuoi comprarla?</html>";
                         lblText.setText(message);
                         interationStep = 6;
 
                     }
-
-                    break;
-                case 6://Decide di comprare la texture
+                }
+                case 6 -> {
+                    //Decide di comprare la texture
                     if (upgrade.buyTexture()) {
                         player.unlockTexture(selectedTextures);
                         gameplay.refreshTexturesPack(selectedTextures + 1);
@@ -338,9 +352,10 @@ public class WindowInteraction extends JPanel {
 
                         interationStep = 3;//Interazione riservata per la rimozione
                     }
-                    break;
+                }
             }
-        }
+            //Seleziono di potenziare il carburante
+                    }
 
     }//end method buttonOneHandler()
 
@@ -352,7 +367,8 @@ public class WindowInteraction extends JPanel {
 
         if (interactionShop) {
             switch (interationStep) {
-                case 1://Seleziono i diamanti
+                case 1 -> {
+                    //Seleziono i diamanti
                     String[] choiches = {"Converti", "Esci"};
                     message = "<html> Tasso di cambio " + Stone.VALUE + "  Pietre -> 1 Moneta <br> Quante pietre vuoi convertire in monete? </html>";
                     jPanelButtons.remove(btnElementOne);
@@ -366,9 +382,10 @@ public class WindowInteraction extends JPanel {
                     btnElementThree.setText(choiches[1]);
 
                     interationStep = 3;//interazione riservata per uscire
-                    break;
+                }
 
-                case 3://Decido di convertire i diamanti
+                case 3 -> {
+                    //Decido di convertire i diamanti
                     quantity = (int) spinner.getValue();
                     jPanelButtons.remove(spinner);
                     if (!inventory.detractDiamonds(quantity)) {
@@ -383,14 +400,15 @@ public class WindowInteraction extends JPanel {
                         recoveryFromRemovalThirdButton();
                         interactionShop = false;
                     }
-                    break;
+                }
 
             }
         }
 
         if (interactionUpgradeStation) {
             switch (interationStep) {
-                case 1://Seleziono di potenziare la potenza
+                case 1 -> {
+                    //Seleziono di potenziare la potenza
                     int powerUpgrade = upgrade.getPowerUpgrade();
                     if (powerUpgrade != -1) { //Controllo se NON sono al livello massimo
                         message = "<html> Upgrade, costo: " + UPGRADECOST[upgrade.getPowerID()] + " <br> Potenza: " + player.getPower() + " -> " + upgrade.getPowerUpgrade() + "</html>";
@@ -411,12 +429,15 @@ public class WindowInteraction extends JPanel {
                         lblText.setText(message);
                         lblImage.setIcon(lblUpgradePickaxe);
 
+                        jPanelButtons.remove(btnElementOne);
                         jPanelButtons.remove(btnElementTwo);
+                        btnElementThree.setText("Esci");
                         interationStep = 3;//interazione riservata per uscire
                     }
-                    break;
+                }
 
-                case 4: //Seleziono di fare l'upgrade della potenza
+                case 4 -> {
+                    //Seleziono di fare l'upgrade della potenza
                     //Controllo se ha abbastanza monete e faccio in caso l'upgrade
                     if (!upgrade.powerUpgrade()) {
                         message = "NON hai abbastanza monete";
@@ -436,7 +457,7 @@ public class WindowInteraction extends JPanel {
                         jPanelButtons.add(btnElementThree);
                         interactionUpgradeStation = false;
                     }
-                    break;
+                }
             }
         }
     }//end method buttonTwoHandler()
@@ -444,44 +465,50 @@ public class WindowInteraction extends JPanel {
     private void buttonThreeHandler() {
         if (interactionGasStation) {//Seleziono di uscire dalla gas station
             switch (interationStep) {
-                case 1://esco
+                case 1 -> {
+                    //esco
                     endInteraction();
                     interactionGasStation = false;
-                    break;
-                case 2://esco
+                }
+                case 2 -> {
+                    //esco
                     recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionGasStation = false;
-                    break;
+                }
             }
         }
 
         if (interactionShop) {
             switch (interationStep) {
-                case 1://esco
+                case 1 -> {
+                    //esco
                     endInteraction();
                     interactionShop = false;
-                    break;
+                }
 
-                case 2://esco
+                case 2 -> {
+                    //esco
                     jPanelButtons.remove(spinner);
                     recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionShop = false;
-                    break;
+                }
 
-                case 3://esco
+                case 3 -> {
+                    //esco
                     jPanelButtons.remove(spinner);
                     recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionShop = false;
-                    break;
+                }
             }
         }
 
         if (interactionUpgradeStation) {
             switch (interationStep) {
-                case 1://Seleziono la categoria texture
+                case 1 -> {
+                    //Seleziono la categoria texture
                     message = "Seleziona la texture dei blocchi e giocatore";
                     String[] choiches = {"Seleziona", "Esci"};
 
@@ -494,21 +521,24 @@ public class WindowInteraction extends JPanel {
                     btnElementOne.setText(choiches[0]);
                     btnElementThree.setText(choiches[1]);
                     interationStep = 5;
-                    break;
+                }
 
-                case 2://esco
+                case 2 -> {
+                    //esco
                     recoveryAddSecondButton();
                     endInteraction();
                     interactionUpgradeStation = false;
-                    break;
+                }
 
-                case 3://esco
+                case 3 -> {
+                    //esco
                     recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionUpgradeStation = false;
-                    break;
+                }
 
-                case 4://esco
+                case 4 -> {
+                    //esco
                     jPanelButtons.remove(btnElementThree);
                     jPanelButtons.remove(btnElementTwo);
                     jPanelButtons.add(btnElementOne);
@@ -516,20 +546,22 @@ public class WindowInteraction extends JPanel {
                     jPanelButtons.add(btnElementThree);
                     endInteraction();
                     interactionUpgradeStation = false;
-                    break;
+                }
 
-                case 5://esco
+                case 5 -> {
+                    //esco
                     jPanelButtons.remove(textureComboBox);
                     recoveryAddSecondButton();
                     endInteraction();
                     interactionUpgradeStation = false;
-                    break;
+                }
 
-                case 6://esco
+                case 6 -> {
+                    //esco
                     recoveryAddSecondButton();
                     endInteraction();
                     interactionUpgradeStation = false;
-                    break;
+                }
             }
         }
 
@@ -631,7 +663,7 @@ public class WindowInteraction extends JPanel {
     private void gameOverAction() {
         interactionGameOver = true;
         if (fastMode) {
-            message = "<html> Sei stato colpito dal raggio della bomba <br> Verranno sottratti" + MULTIPLIER_ELEMENTS_UPGRADE + " <br> diamanti per tornare in vita </html>";
+            message = "<html> Sei stato colpito dal raggio della bomba <br> Verranno sottratti " + MULTIPLIER_ELEMENTS_UPGRADE + " diamanti <br>per tornare in vita </html>";
         } else {
             message = "<html> Sei stato colpito dal raggio della bomba <br> Verrà sottratto 1 diamante <br>per continuare in vita</html>";
         }
