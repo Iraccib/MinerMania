@@ -287,6 +287,18 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanel.remove(jPanelButton);
         jPanel.setVisible(false);
         inOptions = false;
+        
+        //Impostazioni dimensione matrice
+        jPanelSpinner.remove(lblRowsColumns);
+        jPanelSpinner.remove(jspinnerRows);
+        jPanelSpinner.remove(jspinnerColumns);
+
+        //Impostazioni difficoltà
+        jPanelRadioButton.remove(lblDifficulty);
+        jPanelRadioButton.remove(jRadioButtonEasyDifficulty);
+        jPanelRadioButton.remove(jRadioButtonMediumDifficulty);
+        jPanelRadioButton.remove(jRadioButtonHardDifficulty);
+        
         int rows = (int) smRows.getValue();
         int columns = (int) smColumns.getValue();
         int difficultyLevel = 0;
