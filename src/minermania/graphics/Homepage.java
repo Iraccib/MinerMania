@@ -5,9 +5,6 @@ import java.awt.Font;
 import java.awt.Graphics;
 import javax.swing.JPanel;
 import java.awt.GridLayout;
-import java.awt.Insets;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
 import java.awt.event.FocusListener;
 import java.awt.event.KeyEvent;
@@ -20,14 +17,12 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.BorderFactory;
 import javax.swing.ButtonGroup;
-import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JRadioButton;
 import javax.swing.JSlider;
 import javax.swing.JSpinner;
-import javax.swing.JTextField;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeEvent;
@@ -409,7 +404,9 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelButton.remove(btnOptions);
         jPanelButton.remove(btnQuit);
         
-        
+        //Rimuovo sezioni del pulsante options non più utili
+        jPanelOptions.remove(jPanelSpinner);
+        jPanelOptions.remove(jPanelRadioButton);
 
         //Aggiungo i bottoni al jpanel adibito per i pulsanti
         jPanelButton.add(btnPlay);
