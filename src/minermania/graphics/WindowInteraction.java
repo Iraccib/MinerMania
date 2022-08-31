@@ -19,11 +19,8 @@ import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import static minermania.graphics.Homepage.fastMode;
-import minermania.placeables.elements.Diamond;
-import minermania.placeables.elements.Stone;
-import minermania.player.Inventory;
-import minermania.player.Player;
-import minermania.player.Upgrade;
+import minermania.placeables.elements.*;
+import minermania.player.*;
 import static minermania.player.Upgrade.*;
 
 public class WindowInteraction extends JPanel {
@@ -51,6 +48,7 @@ public class WindowInteraction extends JPanel {
     private static ImageIcon lblNoCoins;
     private static ImageIcon lblFuel;
     private static ImageIcon lblNoFuel;
+    private static ImageIcon lblError;
     private static ImageIcon lblCoins;
     private static ImageIcon lblStone;
     private static ImageIcon lblNoStone;
@@ -74,6 +72,7 @@ public class WindowInteraction extends JPanel {
     private boolean interactionUpgradeStation = false;
     private boolean interactionNoFuel = false;
     private boolean interactionGameOver = false;
+    private boolean error = false;
     private int interationStep = 1;
     private int quantity;
     private int selectedTextures;
@@ -91,9 +90,10 @@ public class WindowInteraction extends JPanel {
     private JSpinner spinner = new JSpinner(modelStone);
 
     private Upgrade upgrade;
-
-    String[] textureList = {"1", "2", "3", "4", "5", "6"};
-    JComboBox otherComboBox = new JComboBox(textureList);
+    
+    public static final String[] TEXTURELIST = {"1", "2", "3", "4", "5", "6"};
+    
+    JComboBox otherComboBox = new JComboBox(TEXTURELIST);
     JComboBox textureComboBox = new JComboBox(otherComboBox.getModel());
 
     public WindowInteraction(MainGUI gui) {
@@ -101,6 +101,7 @@ public class WindowInteraction extends JPanel {
             lblNoCoins = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noCoins.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
             lblFuel = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "fuelTank.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
             lblNoFuel = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noFuelTank.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
+            lblError = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "error.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
             lblCoins = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "coins.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
             lblStone = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "stone.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
             lblNoStone = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "noStone.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
@@ -112,7 +113,7 @@ public class WindowInteraction extends JPanel {
             lblTexture = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "texture.png")), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT));
             lblGameOver = new ImageIcon(resizeImage(ImageIO.read(new File(ICONSPATH + "gameOver.png")), TEXTUREHEIGHTWIDHT * 2, TEXTUREHEIGHTWIDHT));
         } catch (IOException ex) {
-            Logger.getLogger(WindowInteraction.class.getName()).log(Level.SEVERE, null, ex);
+            gameplay.error("<html>Si è verificato un errore nella lettura delle icone.<br>Si prega di contattare gli sviluppatori.</html>");
         }
 
         textureComboBox.setSelectedIndex(1);
@@ -595,6 +596,10 @@ public class WindowInteraction extends JPanel {
             //Aggiorno il topPanel con su scritto i diamanti rimanenti
             gameplay.refreshTopPanel();
         }
+        
+        if (error){
+            System.exit(0);
+        }
 
     }//end method buttonThreeHandler()
 
@@ -678,4 +683,18 @@ public class WindowInteraction extends JPanel {
         btnElementThree.setText(choiches[0]);
         interationStep = 1;
     }//end method gameOverAction()
+    
+    public void error(String errorMessage){
+        String[] choiches = {"Esci"};
+
+        error = true;
+        
+        lblText.setText(errorMessage);
+        lblImage.setIcon(lblError);
+
+        jPanelButtons.remove(btnElementOne);
+        jPanelButtons.remove(btnElementTwo);
+        btnElementThree.setText(choiches[0]);
+        interationStep = 1;
+    }
 }//end class

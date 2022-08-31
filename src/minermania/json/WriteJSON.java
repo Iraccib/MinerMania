@@ -2,9 +2,8 @@ package minermania.json;
 
 import java.io.IOException;
 import java.nio.file.*;
-import static minermania.events.PopUp.CHOICESTEXTURE;
+import static minermania.graphics.WindowInteraction.TEXTURELIST;
 import minermania.Matrix;
-import minermania.events.PopUp;
 import minermania.player.*;
 import org.json.simple.*;
 
@@ -80,7 +79,7 @@ public class WriteJSON {
         //Mi salvo le texture sbloccate dal giocatore
         JSONArray unlockedTextures = new JSONArray();
         playerJSONObject.put("unlockedTextures", unlockedTextures);
-        for (int i = 0; i < CHOICESTEXTURE.length; i++) {
+        for (int i = 0; i < TEXTURELIST.length; i++) {
             unlockedTextures.add(player.isTextureUnlocked(i));
         }
         
@@ -121,7 +120,7 @@ public class WriteJSON {
             Path path = Paths.get(PATHNAME);
             Files.writeString(path, jsonString);
         } catch (IOException e) {
-            new PopUp().showPopUpException("Si è verificato un errore nella scrittura del salvataggio.\nSi prega di contattare gli sviluppatori");
+            return false;
         }
 
         return true;

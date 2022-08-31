@@ -112,6 +112,14 @@ public class MainGUI extends JFrame {
         windowInteraction.setVisibleWindow(gameplay, nameStructure);
     }
     
+    public void errorMessage(String errorMessage) {
+        inOptions = true;
+        layeredPane.add(windowInteraction,1);
+        layeredPane.remove(drawingPanel);
+        
+        windowInteraction.error(errorMessage);
+    }
+    
     public void escapeVisibleWindowInteraction(){
         layeredPane.remove(windowInteraction);
         inOptions = false;
