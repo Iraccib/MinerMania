@@ -24,7 +24,6 @@ public class Upgrade {
     private void inizializedCost() {
         for (int i = 0; i < UPGRADECOST.length; i++) {
             UPGRADECOST[i] *= MULTIPLIER_ELEMENTS_UPGRADE;
-            System.out.println(UPGRADECOST[i]);
         }
         FUELCOST = 5 * MULTIPLIER_ELEMENTS_UPGRADE;
         TEXTURECOST = 20 * MULTIPLIER_ELEMENTS_UPGRADE;

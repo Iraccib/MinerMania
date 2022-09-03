@@ -143,7 +143,7 @@ public class WindowInteraction extends JPanel {
     }
 
     //Metodo che gestisce l'interazione con la Gas Station
-    public void gasStationAction() {
+    private void gasStationAction() {
         String[] choiches = {"Si", "No", "Esci"};
 
         message = "<html> Vuoi fare rifornimento? <br> Costo: " + FUELCOST + " monete </html>";
@@ -159,7 +159,7 @@ public class WindowInteraction extends JPanel {
     }
 
     //Metodo che gestisce l'interazione con lo shop
-    public void shopAction() {
+    private void shopAction() {
         String[] choiches = {"Pietre", "Diamanti", "Esci"};
         message = "Decidi cosa convertire in oro";
 
@@ -173,7 +173,7 @@ public class WindowInteraction extends JPanel {
     }
 
     //Metodo che gestisce l'interazione con l'Upgrade Station
-    public void upgradeStationAction() {
+    private void upgradeStationAction() {
         String[] choiches = {"Carburante", "Potenza", "Texture"};
         message = "Quale upgrade vuoi fare?";
 
@@ -196,7 +196,7 @@ public class WindowInteraction extends JPanel {
     }
 
     //Salvo gli attributi
-    public void setGameplay(Gameplay gameplay) {
+        public void setGameplay(Gameplay gameplay) {
         this.gameplay = gameplay;
         inventory = gameplay.getInventory();
         player = gameplay.getPlayer();
