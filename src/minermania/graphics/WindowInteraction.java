@@ -200,10 +200,10 @@ public class WindowInteraction extends JPanel {
     }
 
     //Metodo chiamato quando si fa un interazione con una struttura
-    public void setVisibleWindow(Gameplay gameplay, String nameStructure) {
+    public void setVisibleWindow(Gameplay gameplay, String interaction) {
         setGameplay(gameplay);
         jPanelWindow.setVisible(true);
-        action(nameStructure);
+        action(interaction);
         //repaint();
     }
 

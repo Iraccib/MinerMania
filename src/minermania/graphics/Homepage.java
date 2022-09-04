@@ -221,6 +221,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jLabel.setBorder(BorderFactory.createEmptyBorder());
     }
 
+    //Il metodo si occupa della parte grafica di options (richiamato solo quando si avvia il programma)
     private void optionsAspect() {
         String optionsTemplatePath = "./src/minermania/graphics/textures/background/optionsTemplate.png";
         JLabel optionsTemplateImage;
