@@ -1,10 +1,11 @@
 package minermania.graphics;
 
+import java.awt.Color;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.io.File;
 import java.io.IOException;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -14,18 +15,19 @@ import javax.swing.JPanel;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
+import javax.swing.border.EmptyBorder;
 import minermania.Gameplay;
 import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import static minermania.graphics.Homepage.fastMode;
+import static minermania.graphics.TopPanel.BACKGROUND_COLOR;
 import minermania.placeables.elements.*;
 import minermania.player.*;
 import static minermania.player.Upgrade.*;
 
 public class WindowInteraction extends JPanel {
 
-    private Object[] elements = {"Pietre", "Diamanti", "Esci"};
     public static final String ICONSPATH = "./src/minermania/graphics/textures/icons/";
 
     public static final String GAS_STATION = "Gas Station";
@@ -38,7 +40,7 @@ public class WindowInteraction extends JPanel {
     private Inventory inventory;
     private Player player;
 
-    private JPanel jPanelWindow = new JPanel(new GridLayout(0, 1, 0, 0));
+    private JPanel jPanelWindow = new JPanel(new GridBagLayout());
     private JPanel jPanelText = new JPanel(new GridLayout(0, 2, 10, 0));
     private JPanel jPanelButtons = new JPanel(new GridLayout(0, 3, 10, 0));
 
@@ -129,12 +131,22 @@ public class WindowInteraction extends JPanel {
         btnElementOne.addActionListener(e -> buttonOneHandler());
         btnElementTwo.addActionListener(e -> buttonTwoHandler());
         btnElementThree.addActionListener(e -> buttonThreeHandler());
+        
+        jPanelText.setBorder(new EmptyBorder(50, 50, 50, 50));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridwidth = GridBagConstraints.REMAINDER;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
         jPanelText.add(lblText);
         jPanelText.add(lblImage);
 
-        jPanelWindow.add(jPanelText);
-        jPanelWindow.add(jPanelButtons);
+        jPanelWindow.add(jPanelText, gbc);
+        jPanelWindow.add(jPanelButtons, gbc);
+        
+        jPanelText.setBackground(BACKGROUND_COLOR);
+        jPanelButtons.setBackground(BACKGROUND_COLOR);
+        setBackground(BACKGROUND_COLOR);
+        
         add(jPanelWindow);
     }//end constructor
 

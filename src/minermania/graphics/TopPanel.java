@@ -30,6 +30,7 @@ public class TopPanel extends JPanel {
     private JLabel coinsJLabel = new JLabel("0");
     private JLabel diamondsJLabel = new JLabel("0");
     private BufferedImage backgroundTopPanel;
+    public static final Color BACKGROUND_COLOR = new Color(192, 192, 192);
 
     //Metodi:
     public TopPanel() {
@@ -117,7 +118,7 @@ public class TopPanel extends JPanel {
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setColor(new Color(192, 192, 192));
+        g.setColor(BACKGROUND_COLOR);
         g.fillRect(0, 0, 1060, 44);
     }//end method paintComponent()
 
