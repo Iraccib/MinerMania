@@ -14,9 +14,9 @@ import java.io.File;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 import javax.swing.Timer;
+import minermania.Gameplay;
 import static minermania.Gameplay.inOptions;
 import minermania.Matrix;
-import minermania.events.PopUp;
 import minermania.player.Player;
 
 public class DrawingPanel extends JPanel implements ActionListener {
@@ -62,7 +62,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private Matrix matrix;
     private Player player;
 
-    private String playerTexturePath = Player.TEXTUREPATH + DEFAULTTEXTURE + Player.PLAYERSTATUSARRAY[0];
+    private String playerTexturePath = Player.TEXTUREPATH + DEFAULTTEXTURE + Player.FILE_PLAYERSTATUSARRAY[0];
 
     //Colori per lo sfondo e atributi per gestire il colore dello sfondo
     private Color skyColor;
@@ -72,8 +72,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private boolean isDay = true;
 
     //Attributi per gestire le animazioni
-    private Timer animationTimer = new Timer(1, this);
-    private static final int TOTALCICLECOUNT = 48;
+    private Timer animationTimer = new Timer(3, this);
+    private static final int TOTALCICLECOUNT = 16;
     private static final int STEP = TEXTUREHEIGHTWIDHT / TOTALCICLECOUNT;
     private int cicleCount;
     private static boolean rendering = false;
@@ -141,13 +141,13 @@ public class DrawingPanel extends JPanel implements ActionListener {
     }//end method setDay()
 
     //Metodo per impostare la texture del sole/luna
-    public void setBackgroundTexture(int textureID) {
+    private void setBackgroundTexture(int textureID) {
 
         String backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/background" + textureID + ".png";
         try { //Gestione delle texture
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture di sfondo.\nSi prega di contattare gli sviluppatori");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture di sfondo.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setBackgroundTexture()
 
@@ -160,7 +160,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         String goldTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Gold.TEXTURENAME;
         String stoneTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Stone.TEXTURENAME;
         String dirtTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Dirt.TEXTURENAME;
-        playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
+        playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.FILE_PLAYERSTATUSARRAY[Player.getPlayerDirection()];
 
         try { //Gestione delle texture
             dirtTexture = resizeImage(ImageIO.read(new File(dirtTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
@@ -171,7 +171,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             snowTexture = resizeImage(ImageIO.read(new File(snowTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture degli elementi.\nSi prega di contattare gli sviluppatori");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture degli elementi.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setTexturePack()
 
@@ -185,7 +185,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             shopTexture = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
             ugradeStationTexture = resizeImage(ImageIO.read(new File(upgradeStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
         } catch (IOException e) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture delle strutture.\nSi prega di contattare gli sviluppatori");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture delle strutture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setStructure()
 
@@ -305,10 +305,10 @@ public class DrawingPanel extends JPanel implements ActionListener {
             //Solo se cambia posizione aggiorno l'immagine del giocatore
             try {
                 player.setOldPlayerDirection(Player.getPlayerDirection());
-                playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
+                playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.FILE_PLAYERSTATUSARRAY[Player.getPlayerDirection()];
                 playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             } catch (IOException ex) {
-                new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture del giocatore.\nSi prega di contattare gli sviluppatori");
+                new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture del giocatore.<br>Si prega di contattare gli sviluppatori.</html>");
             }
         }
         return playerTexture;

@@ -1,7 +1,6 @@
 package minermania;
 
 import minermania.events.KeyboardEvents;
-import minermania.events.PopUp;
 import minermania.player.*;
 import minermania.graphics.*;
 import static minermania.graphics.DrawingPanel.ELEMENTSONSCREEN;
@@ -56,13 +55,16 @@ public class Gameplay {
         gui.setUpgradeCost(this);
     }
 
-    public void newGame(int rows, int columns, int difficultyLevel) {
+    public boolean newGame(int rows, int columns, int difficultyLevel) {
         matrix = new Matrix();
         matrix.createMatrix(rows, columns, difficultyLevel);
 
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
-        readJSON.readDefaultValue();
+        if (!readJSON.readDefaultValue()){
+            error("<html>Si è verificato un errore nella lettura dei parametri di default.<br>Si prega di contattare gli sviluppatori.</html>");
+            return false;
+        }
         player = readJSON.getPlayer();
         inventory = readJSON.getInventory();
 
@@ -76,11 +78,12 @@ public class Gameplay {
 
         //Setto i parametri ed avvio il gioco
          playGame();
+         
+         return true;
     }//end method newGame()
 
     //Si occupa di leggere il JSON del salvataggio se presente
     public boolean resumeGame() {
-        PopUp popUp = new PopUp();
         ReadJSON readJSON = new ReadJSON();
 
         if (readJSON.readFile()) {
@@ -98,11 +101,12 @@ public class Gameplay {
 
             playGame();
 
-            return true;
         } else {
-            popUp.showPopUpErrorMessage("Salvataggio non presente o corrotto", "Errore", popUp.setIconPopUp("noFind.png"));
+            error("<html>Si è verificato un errore nella lettura del salvataggio.<br>Si prega di contattare gli sviluppatori.</html>");
             return false;
         }
+        
+        return true;
     }//end method resumeGame()
 
     public void playGame() {
@@ -111,7 +115,11 @@ public class Gameplay {
 
     public boolean saveGame() {
         WriteJSON writeJSON = new WriteJSON();
-        return writeJSON.writeFile(matrix, inventory, player);
+        if (!writeJSON.writeFile(matrix, inventory, player)){
+            error("<html>Si è verificato un errore durante il salvataggio.<br>Si prega di contattare gli sviluppatori.</html>");
+            return false;
+        }
+        return true;
     }
 
     public Matrix getMatrix() {
@@ -179,7 +187,9 @@ public class Gameplay {
         ReadJSON readJSON = new ReadJSON();
 
         //Leggo i valori di default
-        readJSON.readDefaultValue();
+        if(!readJSON.readDefaultValue()){
+            error("<html>Si è verificato un errore nella lettura dei parametri di default.<br>Si prega di contattare gli sviluppatori.</html>");
+        }
         setPlayer(readJSON.getPlayer());
         setInventory(readJSON.getInventory());
 
@@ -208,6 +218,10 @@ public class Gameplay {
     
     public void setVisibileInteraction(String nameStructure){
         gui.setVisibileWindowInteraction(this, nameStructure);
+    }
+    
+    public void error(String errorMessage){
+        gui.errorMessage(errorMessage);
     }
 
 }//end class

@@ -3,7 +3,7 @@ package minermania.sounds;
 import java.io.File;
 import java.io.IOException;
 import javax.sound.sampled.*;
-import minermania.events.PopUp;
+import minermania.Gameplay;
 import static minermania.graphics.Homepage.MINIMUM_VOLUME;
 import minermania.placeables.elements.Bomb;
 
@@ -40,7 +40,7 @@ public class AudioPlayer {
             //Prendo il controllo su gain master
             gainControl = (FloatControl) audioClip.getControl(FloatControl.Type.MASTER_GAIN);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella riproduzione degli effetti audio.\nSi prega di contattare gli sviluppatori");
+            new Gameplay().error("<html>Si è verificato un errore nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end class
 
@@ -70,7 +70,7 @@ public class AudioPlayer {
                 //Chiudo lo stream
                 ais.close();
             } catch (IOException ex) {
-                new PopUp().showPopUpException("Si è verificato un errore nella riproduzione delle tracce audio.\nSi prega di contattare gli sviluppatori");
+                new Gameplay().error("<html>Si è verificato un errore nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
             }
             dispose();
         }
@@ -110,7 +110,7 @@ public class AudioPlayer {
             //Chiudo lo stream
             ais.close();
         } catch (IOException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella riproduzione delle tracce audio.\nSi prega di contattare gli sviluppatori");
+            new Gameplay().error("<html>Si è verificato un errore nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
         }
         dispose();
     }

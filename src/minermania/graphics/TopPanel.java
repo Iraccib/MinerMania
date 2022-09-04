@@ -11,8 +11,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JProgressBar;
 import javax.swing.plaf.basic.BasicProgressBarUI;
-import minermania.events.PopUp;
-import static minermania.events.PopUp.ICONSPATH;
+import minermania.Gameplay;
+import static minermania.graphics.WindowInteraction.ICONSPATH;
 
 public class TopPanel extends JPanel {
 
@@ -109,7 +109,7 @@ public class TopPanel extends JPanel {
         try {
             bImage = DrawingPanel.resizeImage(ImageIO.read(new File(path)), width, height);
         } catch (IOException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle icone.\nSi prega di contattare gli sviluppatori");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle icone.<br>Si prega di contattare gli sviluppatori.</html>");
         }
         return new ImageIcon(bImage);
     }//end method getImageIcon()

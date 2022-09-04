@@ -12,9 +12,6 @@ public class Placeable {
     private short hardness;
     private short hardnessMax;
 
-    //Espressa in percentuale
-    private short probability;
-
     private short id;
 
     private String audioName;
@@ -31,7 +28,7 @@ public class Placeable {
         this.hardnessMax = (short) hardness;
         this.id = (short) id;
         this.audioName = audioPathName;
-    }//End constructor
+    }//end constructor
 
     public void setRowColumn(int row, int column) {
         this.row = (short) row;

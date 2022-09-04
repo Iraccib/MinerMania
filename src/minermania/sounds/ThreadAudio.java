@@ -9,7 +9,7 @@ import minermania.graphics.Homepage;
 public class ThreadAudio extends Thread implements ActionListener {
 
     //Attributi:
-    public static final String AUDIOCLIPPATHNAME = "./src/minermania/sounds/clip/";
+    public static final String PATH_FOLDERCLIP = "./src/minermania/sounds/clip/";
     private String audioPathName;
     private AudioPlayer audioPlayer;
 
@@ -21,7 +21,7 @@ public class ThreadAudio extends Thread implements ActionListener {
         String timestamp = new Timestamp(System.currentTimeMillis()).toString();
         this.setName("Thread Audio " + timestamp);
         //Salvo ed inizializzo gli attributi
-        this.audioPathName = AUDIOCLIPPATHNAME + audioName;
+        this.audioPathName = PATH_FOLDERCLIP + audioName;
         timerSounds = new Timer(soundLength, this);
     }//end constructor
 
@@ -40,7 +40,7 @@ public class ThreadAudio extends Thread implements ActionListener {
         timerSounds.stop();
     }
 
-    public void setAudio() {
+    public void setAudioPlayer() {
         audioPlayer = new AudioPlayer(audioPathName);
     }
 

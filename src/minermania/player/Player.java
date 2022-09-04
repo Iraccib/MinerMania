@@ -21,7 +21,7 @@ public class Player {
 
     //Texture del giocatore
     public static final String TEXTUREPATH = "./src/minermania/graphics/textures/texturePlayer/player";
-    public static final String[] PLAYERSTATUSARRAY = {
+    public static final String[] FILE_PLAYERSTATUSARRAY = {
         "/playerStart.png",
         "/playerRight.png",
         "/playerLeft.png",
@@ -44,7 +44,6 @@ public class Player {
     public void setXY(int x, int y) {
         this.x = x;
         this.y = y;
-        //System.out.println(x + ", " + y);
     }
 
     public int getX() {

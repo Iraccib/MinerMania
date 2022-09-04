@@ -28,10 +28,9 @@ import javax.swing.SpinnerNumberModel;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import minermania.Gameplay;
-import minermania.events.PopUp;
 import static minermania.graphics.DrawingPanel.resizeImage;
 import minermania.sounds.ThreadAudio;
-import static minermania.events.PopUp.ICONSPATH;
+import static minermania.graphics.WindowInteraction.ICONSPATH;
 import minermania.placeables.elements.Dirt;
 import static minermania.Gameplay.inOptions;
 
@@ -124,7 +123,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     public Homepage(Gameplay gameplay, MainGUI gui) {
 
-        audioMusic.setAudio();
+        audioMusic.setAudioPlayer();
         audioMusic.audioLoop(volumeMusic);
 
         this.gameplay = gameplay;
@@ -200,12 +199,12 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         g.drawImage(backgroundTexture, 0, 0, null);
     }//end method paintComponent()
 
-    public void setBackgroundTexture(int sfondoID) {
+    private void setBackgroundTexture(int sfondoID) {
         String backgroundTexturePath = "./src/minermania/graphics/textures/background/background" + sfondoID + ".png";
         try { //Gestione delle img_templateTasti
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), 1060, 960);
         } catch (IOException e) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture di sfondo.\nSi prega di contattare gli sviluppatori");
+            gameplay.error("<html>Si è verificato un errore nella lettura delle texture di sfondo.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setSfondo()
 
@@ -233,7 +232,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
             optionsTemplateImage.setBorder(BorderFactory.createEmptyBorder());
 
         } catch (IOException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura delle texture delle opzioni.\nSi prega di contattare gli sviluppatori");
+            gameplay.error("<html>Si è verificato un errore nella lettura delle texture delle opzioni.<br>Si prega di contattare gli sviluppatori.</html>");
         }
        
         //Impostazioni dello slider
@@ -302,9 +301,10 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         }else if (jRadioButtonHardDifficulty.isSelected()){
             difficultyLevel = 2;
         }
-        gameplay.newGame(rows, columns, difficultyLevel);
-        //Avvio la schermata del gioco
-        gui.setVisibleDrawingPanel();
+        if (gameplay.newGame(rows, columns, difficultyLevel)){
+            //Avvio la schermata del gioco
+            gui.setVisibleDrawingPanel();
+        }
     }//end method newGameHandler()
 
     private void fastModeHandler() {
@@ -343,7 +343,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelButton.setVisible(false);
 
         //Apro il file e lo stream audio (ma non lo avvio)
-        audioEffects.setAudio();
+        audioEffects.setAudioPlayer();
 
         jPanelOptions.setVisible(true);
         btnBack.grabFocus();

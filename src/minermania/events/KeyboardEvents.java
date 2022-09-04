@@ -52,7 +52,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     private Gameplay gameplay;
     private Placeable element;
     private Bomb bomb;
-    private PopUp popUp = new PopUp();
 
     //Metodi:
     //Metodo richiamato dai timer
@@ -95,7 +94,6 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         matrix = gameplay.getMatrix();
         inventory = gameplay.getInventory();
         player = gameplay.getPlayer();
-        popUp.setGameplay(gameplay);
         gameplay.refreshGUI(matrix, player);
         elementHitTimer = new Timer(MILLIS_HIT_DELAY / REDUCTION_TIMER, this);
         startTimer(fuelTimer);

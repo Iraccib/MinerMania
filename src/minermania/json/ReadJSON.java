@@ -3,19 +3,18 @@ package minermania.json;
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
 import java.io.IOException;
-import static minermania.events.PopUp.CHOICESTEXTURE;
+import static minermania.graphics.WindowInteraction.TEXTURELIST;
 import org.json.simple.*;
 import org.json.simple.parser.JSONParser;
 import minermania.Matrix;
-import minermania.events.PopUp;
 import minermania.player.*;
 import org.json.simple.parser.ParseException;
 
 public class ReadJSON {
 
     //Attributi:
-    public final static String FILENAME = "./src/minermania/savegame/savegame.json";
-    public final static String FILENAME_DEFAULTVALUE = "./src/minermania/savegame/default_value.json";
+    public final static String PATHNAME = "./src/minermania/savegame/savegame.json";
+    public final static String PATHNAME_DEFAULTVALUE = "./src/minermania/savegame/default_value.json";
 
     private Matrix matrix = new Matrix();
     private Inventory inventory;
@@ -75,7 +74,7 @@ public class ReadJSON {
 
         //Leggo le texture sbloccate dal giocatore
         JSONArray unlockedTextures = (JSONArray) playerJSONObject.get("unlockedTextures");
-        int[] unlockedTexturesArray = new int[CHOICESTEXTURE.length];
+        int[] unlockedTexturesArray = new int[TEXTURELIST.length];
         for (int i = 0; i < unlockedTexturesArray.length; i++) {
             unlockedTexturesArray[i] = ((Long) unlockedTextures.get(i)).intValue();
         }
@@ -85,14 +84,13 @@ public class ReadJSON {
 
     //Metodo che legge il contenuto di un salvataggio
     public boolean readFile() {
-        //Prelevo il contenuto del file specificato da FILENAME sottoforma di stringa e lo salvo in content
+        //Prelevo il contenuto del file specificato da PATHNAME sottoforma di stringa e lo salvo in content
         String content;
         try {
-            Path filePath = Path.of(FILENAME);
+            Path filePath = Path.of(PATHNAME);
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura del salvataggio.\nSi prega di contattare gli sviluppatori");
             return false;
         }
 
@@ -109,15 +107,15 @@ public class ReadJSON {
     }//end method readFile()
 
     //Leggo i valori di default del giocatore ed inventario
-    public void readDefaultValue() {
-        //Prelevo il contenuto del file specificato da FILENAME_DEFAULTVALUE sottoforma di stringa e lo salvo in content
+    public boolean readDefaultValue() {
+        //Prelevo il contenuto del file specificato da PATHNAME_DEFAULTVALUE sottoforma di stringa e lo salvo in content
         String content;
         try {
-            Path filePath = Path.of(FILENAME_DEFAULTVALUE);
+            Path filePath = Path.of(PATHNAME_DEFAULTVALUE);
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {
-            new PopUp().showPopUpException("Si è verificato un errore nella lettura dei parametri di default.\nSi prega di contattare gli sviluppatori");
+            return false;
         }
 
         //Leggo lo stato dell'inventario salvato
@@ -125,6 +123,8 @@ public class ReadJSON {
 
         //Leggo lo stato del giocatore salvato
         readPlayerJSON();
+        
+        return true; //Ritorna true se non riscontra errori
     }//end method readDefaultValue()
 
     //Restituisce un oggetto Matrix
