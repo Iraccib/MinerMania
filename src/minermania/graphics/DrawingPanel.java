@@ -87,7 +87,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     //Metodi:
     public DrawingPanel() {
         setTexturesPack(1);
-        setBackgroundTexture(4);
+        setTextureDayNight(4);
         setStructure();
         setDay(true);
         nightDayTimer.start();
@@ -132,24 +132,23 @@ public class DrawingPanel extends JPanel implements ActionListener {
         if (isDay) {
             skyColor = dayColor;
             //Sole
-            setBackgroundTexture(4);
+            setTextureDayNight(4);
         } else {
             skyColor = nightColor;
             //Luna
-            setBackgroundTexture(5);
+            setTextureDayNight(5);
         }
     }//end method setDay()
 
     //Metodo per impostare la texture del sole/luna
-    private void setBackgroundTexture(int textureID) {
-
+    private void setTextureDayNight(int textureID) {
         String backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/background" + textureID + ".png";
         try { //Gestione delle texture
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
             new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture di sfondo.<br>Si prega di contattare gli sviluppatori.</html>");
         }
-    }//end method setBackgroundTexture()
+    }//end method setTextureDayNight()
 
     //Metodo per impostare la texturePack dei blocchi e giocatore
     public void setTexturesPack(int texturePackID) {
