@@ -180,13 +180,14 @@ public class WindowInteraction extends JPanel {
 
     //Metodo che gestisce l'interazione con la Gas Station
     private void gasStationAction() {
-        String[] choiches = {"Si", "No", "Esci"};
+        String[] choiches = {"Si", "No"};
 
         message = "<html> Vuoi fare rifornimento? <br> Costo: " + FUELCOST + " monete </html>";
 
+        remove(btnElementThree);
+        
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
-        btnElementThree.setText(choiches[2]);
 
         lblText.setText(message);
         lblImage.setIcon(lblFuel);
@@ -661,6 +662,7 @@ public class WindowInteraction extends JPanel {
     }//end method buttonThreeHandler()
 
     private void endInteraction() {
+        resetButtons();
         gui.escapeVisibleWindowInteraction();
         interationStep = 1;
     }
@@ -691,6 +693,15 @@ public class WindowInteraction extends JPanel {
 
     private void recoveryAddSecondButton() {
         remove(btnElementOne);
+        remove(btnElementThree);
+        add(btnElementOne, btnElementOneCell);
+        add(btnElementTwo, btnElementTwoCell);
+        add(btnElementThree, btnElementThreeCell);
+    }//end method recoveryAddSecondButton()
+    
+    private void resetButtons() {
+        remove(btnElementOne);
+        remove(btnElementTwo);
         remove(btnElementThree);
         add(btnElementOne, btnElementOneCell);
         add(btnElementTwo, btnElementTwoCell);
