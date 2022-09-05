@@ -180,19 +180,17 @@ public class WindowInteraction extends JPanel {
 
     //Metodo che gestisce l'interazione con la Gas Station
     private void gasStationAction() {
-        String[] choiches = {"Si", "No"};
+        String[] choiches = {"Si", "No", "Esci"};
 
         message = "<html> Vuoi fare rifornimento? <br> Costo: " + FUELCOST + " monete </html>";
-
-        remove(btnElementThree);
         
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
+        btnElementThree.setText(choiches[2]);
 
         lblText.setText(message);
         lblImage.setIcon(lblFuel);
         interactionGasStation = true;
-
     }
 
     //Metodo che gestisce l'interazione con lo shop
@@ -227,8 +225,8 @@ public class WindowInteraction extends JPanel {
     //Metodo chiamato quando si fa un interazione con una struttura
     public void setVisibleWindow(Gameplay gameplay, String interaction) {
         setGameplay(gameplay);
-        setVisible(true);
         action(interaction);
+        setVisible(true);
         //repaint();
     }
 
@@ -251,7 +249,8 @@ public class WindowInteraction extends JPanel {
 
                 remove(btnElementOne);
                 remove(btnElementTwo);
-                remove(btnElementThree);
+                
+                btnElementThree.setText("Esci");
                 add(btnElementThree, btnElementTwoCell);
                 interationStep++;
             } else {//Monete sufficienti
@@ -377,6 +376,7 @@ public class WindowInteraction extends JPanel {
                     } else { //La texture non è disponibile
                         message = "<html>Texture " + (selectedTextures + 1) + " NON disponibile <br> Il costo è pari a: " + TEXTURECOST + " Monete <br> Vuoi comprarla?</html>";
                         lblText.setText(message);
+                        add(btnElementOne, btnElementOneCell);//Sposto il pulsante nella prima cella
                         interationStep = 6;
 
                     }
@@ -472,6 +472,7 @@ public class WindowInteraction extends JPanel {
                         String[] choiches = {"Potenzia", "Esci"};
 
                         remove(btnElementOne);
+                        add(btnElementTwo, btnElementOneCell);//Sposto il pulsante nella prima cella
                         btnElementTwo.setText(choiches[0]);
                         btnElementThree.setText(choiches[1]);
 
