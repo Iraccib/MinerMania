@@ -243,11 +243,17 @@ public class KeyboardEvents implements KeyListener, ActionListener {
         if (giocatoreY == -1 && ((giocatoreX >= originalXStation) && (giocatoreX <= originalXStation + UNITDIMENSIONXGAS + 1))) {//+1 voglio un blocco più avanti
             //popUp.gasStationAction();
             gameplay.setVisibileInteraction(GAS_STATION);
+            //Aggiorno i dati
+            gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
+            gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
         }
         //Controllo interazione con lo Shop
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
             //popUp.shopAction();
             gameplay.setVisibileInteraction(SHOP);
+            //Aggiorno i dati
+            gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
+            gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
         }
 
         //Controllo interazione con Upgrade Station
@@ -255,10 +261,11 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             //popUp.interazioneUpgradeStation(giocatore, inventario, matrice, gui);
             //popUp.upgradeStationAction();
             gameplay.setVisibileInteraction(UPGRADE_STATION);
+            //Aggiorno i dati
+            gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
+            gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
         }
-        //Aggiorno i dati
-        gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
-        gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+        
     }//end method actionGasStationShopUpgradeStation()
 
     //--------------------------------------------------------------------------
