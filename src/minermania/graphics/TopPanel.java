@@ -13,6 +13,8 @@ import javax.swing.JProgressBar;
 import javax.swing.plaf.basic.BasicProgressBarUI;
 import minermania.Gameplay;
 import static minermania.graphics.WindowInteraction.ICONSPATH;
+import minermania.player.Inventory;
+import minermania.player.Player;
 
 public class TopPanel extends JPanel {
 
@@ -122,8 +124,11 @@ public class TopPanel extends JPanel {
         g.fillRect(0, 0, 1060, 44);
     }//end method paintComponent()
 
-    public void resetUI() {
+    public void refreshUI(Player player, Inventory inventory) {
+        updateFuel(player.getFuel(), player.getFuelMax());
+        updateInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+        updateHardness(0, 100);
         repaint();
-    }//end method resetUI()
+    }//end method refreshUI()
 
 }//end class
