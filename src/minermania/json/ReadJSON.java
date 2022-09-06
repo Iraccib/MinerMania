@@ -19,15 +19,13 @@ public class ReadJSON {
     private Matrix matrix = new Matrix();
     private Inventory inventory;
     private Player player;
-
+    
     private JSONParser parser = new JSONParser();
     private JSONObject jsonObject;
 
     //Metodi:
     //Leggo lo stato della matrice salvata nel file e ci costruisco una nuova matrice
     private void readMatrixJSON() {
-       
-        
         JSONObject matrixJSONObject = (JSONObject) jsonObject.get("matrix");
         
         int rows = ((Long) matrixJSONObject.get("rows")).intValue();
@@ -113,7 +111,7 @@ public class ReadJSON {
         try {
             Path filePath = Path.of(PATHNAME_DEFAULTVALUE);
             content = Files.readString(filePath, StandardCharsets.UTF_8);
-            jsonObject = (JSONObject) parser.parse(content);
+            jsonObject = (JSONObject) parser.parse(content);//parse -> analizza il contenuto
         } catch (IOException | ParseException ex) {
             return false;
         }

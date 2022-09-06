@@ -86,7 +86,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
                 stopTimer(elementHitTimer);
             }
         }
-    }//end actionPerformed()
+    }//end method actionPerformed()
 
     //Salvo i parametri e faccio partire il gioco
     public void setGameplay(Gameplay gameplay) {
@@ -110,18 +110,20 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             } else {
                 switch (e.getKeyCode()) {
                     case KeyEvent.VK_E:
-                        stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionGasStationShop()
-                        actionGasStationShopUpgradeStation();
-                        //startTimer(fuelTimer);
+                        stopTimer(fuelTimer);
+                        //Il timer riprende se NON interagisco con le strutture
+                        if(!actionGasStationShopUpgradeStation()){
+                            startTimer(fuelTimer);
+                        }
                         break;
                     case KeyEvent.VK_ESCAPE:
-                        stopTimer(fuelTimer);//Il gioco si blocca fino al termine del metodo actionSaveGameExit()
+                        stopTimer(fuelTimer);//Il gioco si blocca fino a quando non esco dalla schermata Options
                         gameplay.setVisibleOptions();
                         break;
                 }
             }
         }
-    }//end method keyReleased()
+    }//end method keyPressed()
 
     //Meotodi per avviare e stoppare un timer
     public void startTimer(Timer timer) {
@@ -228,13 +230,15 @@ public class KeyboardEvents implements KeyListener, ActionListener {
     }//end method keyCheck()
 
     //Gestisce l'interazione con le strutture
-    private void actionGasStationShopUpgradeStation() {
+    private boolean actionGasStationShopUpgradeStation() {
         int originalXStation = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (8 - 0.5) - 1; //(8 - 0.5) è il numero del blocco (+1) in cui deve stare
         int originalXShop = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (17 - 0.5) - 1; //(17 - 0.5) è il numero del blocco (+1) in cui deve stare
         int originalXUpgradeStation = ((matrix.getColumns() - ELEMENTSONSCREEN) / 2) + (int) (2 - 0.5) - 1; //(2 - 0.5) è il numero del blocco (+1) in cui deve stare
 
         int giocatoreX = player.getX();
         int giocatoreY = player.getY();
+        
+        boolean interaction = false;
 
         //Legenda interazione con strutture
         //Asse Y: l'interazione è possibile solo se il giocatore e la struttura sono sulla stessa coordinata
@@ -246,6 +250,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             //Aggiorno i dati
             gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
             gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+            interaction = true;
         }
         //Controllo interazione con lo Shop
         if (giocatoreY == -1 && ((giocatoreX >= originalXShop) && (giocatoreX <= originalXShop + UNITDIMENSIONXSHOP + 1))) {
@@ -254,6 +259,7 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             //Aggiorno i dati
             gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
             gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+            interaction = true;
         }
 
         //Controllo interazione con Upgrade Station
@@ -264,8 +270,9 @@ public class KeyboardEvents implements KeyListener, ActionListener {
             //Aggiorno i dati
             gameplay.refreshHardness(element.getHardness(), element.getHardnessMax());
             gameplay.refreshInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
+            interaction = true;
         }
-        
+        return interaction;
     }//end method actionGasStationShopUpgradeStation()
 
     //--------------------------------------------------------------------------

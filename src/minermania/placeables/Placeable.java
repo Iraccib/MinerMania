@@ -65,7 +65,7 @@ public class Placeable {
         }
 
         return hardness;
-    }
+    }//end method detractHardness()
 
     public int getID() {
         return id;

@@ -16,14 +16,14 @@ public class Gameplay {
     private Inventory inventory;
     private MainGUI gui;
     KeyboardEvents keyboardEvents;
-    
+
     //Attributi GameMode
     //-----------------------------------
     public static int MULTIPLIER_FUEL;
     public static int MULTIPLIER_ELEMENTS_UPGRADE;
     public static int REDUCTION_TIMER;
     //-----------------------------------
-    
+
     public static boolean inOptions = true;
 
     //Metodi:
@@ -40,9 +40,9 @@ public class Gameplay {
         this.inventory = inventory;
         this.gui = gui;
     }
-    
-    public void setGameMode(boolean fastMode){
-        //In base alla modalità di gioco selezionato cambiano i moltiplicatori in gioco
+
+    //In base alla modalità di gioco selezionato cambiano i moltiplicatori in gioco
+    public void setGameMode(boolean fastMode) {
         if (fastMode) {
             MULTIPLIER_FUEL = 3;
             MULTIPLIER_ELEMENTS_UPGRADE = 2;
@@ -53,24 +53,25 @@ public class Gameplay {
             REDUCTION_TIMER = 1;
         }
         gui.setUpgradeCost(this);
-    }
+    }//end method setGameMode()
 
+    //Metodo per avviare una nuova partita
     public boolean newGame(int rows, int columns, int difficultyLevel) {
         matrix = new Matrix();
         matrix.createMatrix(rows, columns, difficultyLevel);
 
         ReadJSON readJSON = new ReadJSON();
         //leggo i valori di default
-        if (!readJSON.readDefaultValue()){
+        if (!readJSON.readDefaultValue()) {
             error("<html>Si è verificato un errore nella lettura dei parametri di default.<br>Si prega di contattare gli sviluppatori.</html>");
             return false;
         }
         player = readJSON.getPlayer();
         inventory = readJSON.getInventory();
-        
+
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
         matrix.setXY((int) (matrix.getColumns() - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        
+
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
         player.setXY(matrix.getColumns() / 2, -1);
 
@@ -78,9 +79,9 @@ public class Gameplay {
         refreshTopPanel();
 
         //Setto i parametri ed avvio il gioco
-         playGame();
-         
-         return true;
+        playGame();
+
+        return true;
     }//end method newGame()
 
     //Si occupa di leggere il JSON del salvataggio se presente
@@ -106,22 +107,24 @@ public class Gameplay {
             error("<html>Si è verificato un errore nella lettura del salvataggio.<br>Si prega di contattare gli sviluppatori.</html>");
             return false;
         }
-        
+
         return true;
     }//end method resumeGame()
 
+    //Metodo per riprendere il gioco in pausa
     public void playGame() {
         keyboardEvents.setGameplay(this);
     }
 
+    //Metodo per salvare il gioco
     public boolean saveGame() {
         WriteJSON writeJSON = new WriteJSON();
-        if (!writeJSON.writeFile(matrix, inventory, player)){
+        if (!writeJSON.writeFile(matrix, inventory, player)) {
             error("<html>Si è verificato un errore durante il salvataggio.<br>Si prega di contattare gli sviluppatori.</html>");
             return false;
         }
         return true;
-    }
+    }//end method saveGame()
 
     public Matrix getMatrix() {
         return matrix;
@@ -171,6 +174,7 @@ public class Gameplay {
         gui.updateTopPanelInventory(stones, coins, diamonds);
     }
 
+    //Si occupa di aggiornare interamente il Top Panel
     public void refreshTopPanel() {
         gui.updateTopPanelFuel(player.getFuel(), player.getFuelMax());
         gui.updateTopPanelInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
@@ -183,12 +187,12 @@ public class Gameplay {
         player.selectTexture(id);
     }
 
-    //Metodo per resettare il gioco (solo) quando si finisce il carburante
+    //Metodo per resettare il gioco (solo) quando si finisce il carburante/si muore
     public void resetGame() {
         ReadJSON readJSON = new ReadJSON();
 
         //Leggo i valori di default
-        if(!readJSON.readDefaultValue()){
+        if (!readJSON.readDefaultValue()) {
             error("<html>Si è verificato un errore nella lettura dei parametri di default.<br>Si prega di contattare gli sviluppatori.</html>");
         }
         setPlayer(readJSON.getPlayer());
@@ -216,12 +220,12 @@ public class Gameplay {
     public void setVisibleOptions() {
         gui.setVisibleHomepage(this);
     }
-    
-    public void setVisibileInteraction(String nameStructure){
+
+    public void setVisibileInteraction(String nameStructure) {
         gui.setVisibileWindowInteraction(this, nameStructure);
     }
-    
-    public void error(String errorMessage){
+
+    public void error(String errorMessage) {
         gui.errorMessage(errorMessage);
     }
 

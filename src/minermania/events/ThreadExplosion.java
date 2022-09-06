@@ -19,7 +19,7 @@ public class ThreadExplosion extends Thread implements ActionListener {
     //Attributi:
     //Costante in ms che quantifica al durata dell'esplosione
     public static final int MILLISEXPLOSION = 2 * 1000 / REDUCTION_TIMER;
-    
+
     public static boolean isDead;
 
     private Timer explosionTimer = new Timer(MILLISEXPLOSION, this);
@@ -72,11 +72,10 @@ public class ThreadExplosion extends Thread implements ActionListener {
         explosionTimer.stop();
         //Imposto lo spegnimento della bomba
         bomb.setBombStatus(false);
-        
+
         //Controllo se è morto il player
         if (isDead) {
             gameplay.setVisibileInteraction(GAME_OVER);
         }
-    }
-
-}
+    }//end method actionPerformed()
+}//end class

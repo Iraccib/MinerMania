@@ -22,7 +22,7 @@ public class WriteJSON {
         matrixObject.put("rows", matrix.getRows());
         matrixObject.put("columns", matrix.getColumns());
         matrixObject.put("difficultyLevel", matrix.getDifficultyLevel());
-        
+
         //Creo un array basato sulle righe della matrice
         JSONArray rowsArray = new JSONArray();
 
@@ -49,9 +49,9 @@ public class WriteJSON {
         }
 
         matrixObject.put("elements", rowsArray);
-        
+
         return matrixObject;
-    }
+    }//end method createMatrixJSON()
 
     //Restituisce sotto formato JSONObject l'inventario inventory
     private JSONObject createInventoryJSON(Inventory inventory) {
@@ -64,7 +64,7 @@ public class WriteJSON {
         inventoryJSONObject.put("diamonds", inventory.getDiamonds());
 
         return inventoryJSONObject;
-    }
+    }//end method createInventoryJSON()
 
     //Restituisce sotto formato JSONObject il giocatore player
     private JSONObject createPlayerJSON(Player player) {
@@ -82,9 +82,9 @@ public class WriteJSON {
         for (int i = 0; i < TEXTURELIST.length; i++) {
             unlockedTextures.add(player.isTextureUnlocked(i));
         }
-        
+
         return playerJSONObject;
-    }
+    }//end method createPlayerJSON()
 
     //Restituisce il JSON contenente gli attributi matrice/inventario
     private JSONObject createJSON(Matrix matrix, Inventory inventory, Player player) {
@@ -99,7 +99,7 @@ public class WriteJSON {
         jsonObject.put("player", createPlayerJSON(player));
 
         return jsonObject;
-    }
+    }//end method createJSON()
 
     //Converto l'oggetto JSON in String
     private String JSONtoString(JSONObject jsonObject) {

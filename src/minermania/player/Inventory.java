@@ -39,7 +39,7 @@ public class Inventory {
     }
     //_____________________________________________
 
-    //Azzeramento inventario
+    //Azzeramento inventario, richiamato in caso di morte/esaurimento carburante
     public void reset() {
         stones = 0;
         coins = 0;
@@ -55,7 +55,7 @@ public class Inventory {
         } else {
             return false;
         }
-    }
+    }//end method detractStones()
 
     public boolean detractCoins(int coins) {
         if (coins <= this.coins) {
@@ -64,7 +64,7 @@ public class Inventory {
         } else {
             return false;
         }
-    }
+    }//end method detractCoins()
 
     public boolean detractDiamonds(int diamonds) {
         if (diamonds <= this.diamonds) {
@@ -73,7 +73,7 @@ public class Inventory {
         } else {
             return false;
         }
-    }
+    }//end method detractDiamonds()
 
     public int getStones() {
         return stones;
@@ -87,4 +87,4 @@ public class Inventory {
         return diamonds;
     }
 
-}//Fine Classe
+}//end class

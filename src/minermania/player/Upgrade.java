@@ -21,13 +21,14 @@ public class Upgrade {
         inizializedCost();
     }
 
+    //Metodo per inizializzare i costi, che variano in base alla modalità selezionata
     private void inizializedCost() {
         for (int i = 0; i < UPGRADECOST.length; i++) {
             UPGRADECOST[i] *= MULTIPLIER_ELEMENTS_UPGRADE;
         }
         FUELCOST = 5 * MULTIPLIER_ELEMENTS_UPGRADE;
         TEXTURECOST = 20 * MULTIPLIER_ELEMENTS_UPGRADE;
-    }
+    }//end method inizializedCost()
 
     //Restituisce il quantitativo di potenza del nuovo upgrade
     public int getPowerUpgrade() {
@@ -106,4 +107,4 @@ public class Upgrade {
         this.inventory = inventory;
     }
 
-}//End class
+}//end class

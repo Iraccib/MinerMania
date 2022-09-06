@@ -99,7 +99,7 @@ public class Player {
         } else {
             return false;
         }
-    }
+    }//end method detractFuel()
 
     public int getFuel() {
         return fuel;

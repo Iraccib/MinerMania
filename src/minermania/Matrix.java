@@ -103,7 +103,7 @@ public class Matrix {
                 setElement(new Empty(row, column));
                 break;
         }
-    }
+    }//end method createElement()
 
     //Dispone gli elementi nella matrice placeablesMatrix secondo le loro probabilità
     public void createMatrix(int rows, int columns, int difficultyLevel) {
@@ -128,6 +128,7 @@ public class Matrix {
         }
     } //end method createMatrix()
     
+    //Imposta la grandezza della matrice e salva la difficoltà
     public void setMatrixRowsColumns(int rows, int columns, int difficultyLevel){
         this.rows = rows;
         this.columns = columns;
@@ -166,7 +167,7 @@ public class Matrix {
                 if (tempID > 0) {
                     //Controllo la presenza di ulteriori bombe (escludendo quella appena accesa)
                     if (tempID == Bomb.ID && (temp.getRow() != row || temp.getColumn() != column)) {
-                        //Gestione più bombe vicino, metodo ricorsivo
+                        //Metodo ricorsivo per gestire più bombe nelle vicinanze
                         explosion(temp, player, inventory);
                     }
                     //Aggiungo all'inventario i blocchi rotti dall'esplosione
@@ -248,6 +249,7 @@ public class Matrix {
         return placeablesMatrix;
     }
 
+    //Imposta le coordinate della matrice
     public void setXY(int x, int y) {
         this.x = x;
         this.y = y;
@@ -255,6 +257,7 @@ public class Matrix {
         this.targetY = y;
     }
 
+    //Imposta le coordinate del target
     public void setTargetXY(int targetX, int targetY) {
         this.targetX = targetX;
         this.targetY = targetY;
@@ -303,6 +306,6 @@ public class Matrix {
                 }
             }
         }
-    }
+    }//end method setSnow()
 
 }//end class
