@@ -204,7 +204,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         try { //Gestione delle img_templateTasti
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), 1060, 960);
         } catch (IOException e) {
-            gameplay.error("<html>Si è verificato un errore nella lettura delle texture di sfondo.<br>Si prega di contattare gli sviluppatori.</html>");
+            gameplay.error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setSfondo()
 
@@ -233,7 +233,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
             optionsTemplateImage.setBorder(BorderFactory.createEmptyBorder());
 
         } catch (IOException ex) {
-            gameplay.error("<html>Si è verificato un errore nella lettura delle texture delle opzioni.<br>Si prega di contattare gli sviluppatori.</html>");
+            gameplay.error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
        
         //Impostazioni dello slider
@@ -527,6 +527,10 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
                 btnPlay.doClick();
             }
         }
+    }
+    
+    public void stopAudioMusic(){
+        audioMusic.audioEffectsStop();
     }
     
     //Metodi non usati:
