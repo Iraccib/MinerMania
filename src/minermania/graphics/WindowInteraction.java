@@ -4,7 +4,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Insets;
 import java.io.File;
 import java.io.IOException;
@@ -18,7 +17,6 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerModel;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
-import javax.swing.border.EmptyBorder;
 import minermania.Gameplay;
 import static minermania.Gameplay.MULTIPLIER_ELEMENTS_UPGRADE;
 import static minermania.graphics.DrawingPanel.TEXTUREHEIGHTWIDHT;
@@ -143,34 +141,40 @@ public class WindowInteraction extends JPanel {
         btnElementThree.setSize(new Dimension(80, 25));
         spinner.setSize(new Dimension(80, 25));
         
-        topLeftCell.anchor = GridBagConstraints.LINE_START;
-        topLeftCell.gridx = 0; topLeftCell.gridy = 0; topLeftCell.gridwidth = 3;
+        //Regole per la cella in alto a sinistra
+        topLeftCell.anchor = GridBagConstraints.LINE_START; //Inizio riga 0
+        topLeftCell.gridx = 0; topLeftCell.gridy = 0; topLeftCell.gridwidth = 3; //Posizione 0, 0; span 3 righe
         add(lblText, topLeftCell);
         
-        topLeftCell.anchor = GridBagConstraints.LINE_END;
-        topRightCell.gridx = 3; topRightCell.gridy = 0; topRightCell.gridwidth = 3;
+        //Regole per la cella in alto a destra
+        topLeftCell.anchor = GridBagConstraints.LINE_END; //Fine riga 0
+        topRightCell.gridx = 3; topRightCell.gridy = 0; topRightCell.gridwidth = 3; //Posizione 3, 0; span 3 righe
         add(lblImage, topRightCell);
         
-        btnElementOneCell.anchor = GridBagConstraints.LINE_START;
+        //Regole per la cella del bottone 1
+        btnElementOneCell.anchor = GridBagConstraints.LINE_START; //Inizio riga 1
         btnElementOneCell.fill = GridBagConstraints.HORIZONTAL;
-        btnElementOneCell.ipadx = 80; btnElementOneCell.ipady = 8;
-        btnElementOneCell.insets = new Insets(10, 0, 0, 5);
-        btnElementOneCell.gridx = 0; btnElementOneCell.gridy = 1; btnElementOneCell.gridwidth = 2;
+        btnElementOneCell.ipadx = 80; btnElementOneCell.ipady = 8; //Spaziatura interna
+        btnElementOneCell.insets = new Insets(10, 0, 0, 5); //Spaziatura esterna
+        btnElementOneCell.gridx = 0; btnElementOneCell.gridy = 1; btnElementOneCell.gridwidth = 2; //Posizione 0, 1; span 3 righe
         add(btnElementOne, btnElementOneCell);
         
-        btnElementTwoCell.fill = GridBagConstraints.HORIZONTAL;
-        btnElementTwoCell.ipadx = 80; btnElementTwoCell.ipady = 8;
-        btnElementTwoCell.insets = new Insets(10, 0, 0, 0);
-        btnElementTwoCell.gridx = 2; btnElementTwoCell.gridy = 1; btnElementTwoCell.gridwidth = 2;
+        //Regole per la cella del bottone 2
+        btnElementTwoCell.fill = GridBagConstraints.HORIZONTAL; 
+        btnElementTwoCell.ipadx = 80; btnElementTwoCell.ipady = 8; //Spaziatura interna
+        btnElementTwoCell.insets = new Insets(10, 0, 0, 0); //Spaziatura esterna
+        btnElementTwoCell.gridx = 2; btnElementTwoCell.gridy = 1; btnElementTwoCell.gridwidth = 2; //Posizione 0, 1, span 3 righe
         add(btnElementTwo, btnElementTwoCell);
         
-        btnElementThreeCell.anchor = GridBagConstraints.LINE_END;
+        //Regole per la cella del bottone 3
+        btnElementThreeCell.anchor = GridBagConstraints.LINE_END; //Fine riga 1
         btnElementThreeCell.fill = GridBagConstraints.HORIZONTAL;
-        btnElementThreeCell.ipadx = 80; btnElementThreeCell.ipady = 8;
-        btnElementThreeCell.insets = new Insets(10, 5, 0, 0);
-        btnElementThreeCell.gridx = 4; btnElementThreeCell.gridy = 1; btnElementThreeCell.gridwidth = 2;
+        btnElementThreeCell.ipadx = 80; btnElementThreeCell.ipady = 8; //Spaziatura interna
+        btnElementThreeCell.insets = new Insets(10, 5, 0, 0); //Spaziatura esterna
+        btnElementThreeCell.gridx = 4; btnElementThreeCell.gridy = 1; btnElementThreeCell.gridwidth = 2; //Posizione 4, 1, span 2 righe
         add(btnElementThree, btnElementThreeCell);
        
+        //Background dello stesso colore del TopPanel
         setBackground(BACKGROUND_COLOR);
     }//end constructor
 
@@ -306,7 +310,6 @@ public class WindowInteraction extends JPanel {
                     } else {
                         inventory.addMultipleCoins(quantity / Stone.VALUE);
                         endInteraction();
-                        recoveryFromRemovalThirdButton();
                         interactionShop = false;
                     }
                 }
@@ -339,9 +342,7 @@ public class WindowInteraction extends JPanel {
                         lblText.setText(message);
                         lblImage.setIcon(lblFuel);
                         
-                        remove(btnElementOne);
-                        remove(btnElementTwo);
-                        remove(btnElementThree);
+                        removeAllButtons();
                         add(btnElementThree, btnElementTwoCell);
                         btnElementThree.setText("Esci");
                         interationStep = 3;
@@ -363,7 +364,6 @@ public class WindowInteraction extends JPanel {
                         interationStep = 3;
                     } else {
                         endInteraction();
-                        recoveryAddSecondButton();
                         interactionUpgradeStation = false;
                     }
                 }
@@ -376,7 +376,6 @@ public class WindowInteraction extends JPanel {
                         gameplay.refreshTexturesPack(selectedTextures + 1);
                         gameplay.refreshGUI(player);
 
-                        recoveryAddSecondButton();
                         endInteraction();
                         interactionUpgradeStation = false;
                     } else { //La texture non è disponibile
@@ -394,7 +393,6 @@ public class WindowInteraction extends JPanel {
                         gameplay.refreshTexturesPack(selectedTextures + 1);
                         gameplay.refreshGUI(player);
 
-                        recoveryAddSecondButton();
                         endInteraction();
                         interactionUpgradeStation = false;
                     } else {
@@ -456,7 +454,6 @@ public class WindowInteraction extends JPanel {
                     } else {
                         inventory.addMultipleCoins(quantity * Diamond.VALUE);
                         endInteraction();
-                        recoveryFromRemovalThirdButton();
                         interactionShop = false;
                     }
                 }
@@ -489,9 +486,7 @@ public class WindowInteraction extends JPanel {
                         lblText.setText(message);
                         lblImage.setIcon(lblUpgradePickaxe);
 
-                        remove(btnElementOne);
-                        remove(btnElementTwo);
-                        remove(btnElementThree);
+                        removeAllButtons();
                         add(btnElementThree, btnElementTwoCell);
                         btnElementThree.setText("Esci");
                         interationStep = 3;//interazione riservata per uscire
@@ -514,11 +509,6 @@ public class WindowInteraction extends JPanel {
                         interationStep = 3;//interazione riservata per uscire
                     } else {
                         endInteraction();
-                        remove(btnElementTwo);
-                        remove(btnElementThree);
-                        add(btnElementOne, btnElementOneCell);
-                        add(btnElementTwo, btnElementTwoCell);
-                        add(btnElementThree, btnElementThreeCell);
                         interactionUpgradeStation = false;
                     }
                 }
@@ -536,7 +526,6 @@ public class WindowInteraction extends JPanel {
                 }
                 case 2 -> {
                     //esco
-                    recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionGasStation = false;
                 }
@@ -554,7 +543,6 @@ public class WindowInteraction extends JPanel {
                 case 2 -> {
                     //esco
                     remove(spinner);
-                    recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionShop = false;
                 }
@@ -562,7 +550,6 @@ public class WindowInteraction extends JPanel {
                 case 3 -> {
                     //esco
                     remove(spinner);
-                    recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionShop = false;
                 }
@@ -591,25 +578,18 @@ public class WindowInteraction extends JPanel {
 
                 case 2 -> {
                     //esco
-                    recoveryAddSecondButton();
                     endInteraction();
                     interactionUpgradeStation = false;
                 }
 
                 case 3 -> {
                     //esco
-                    recoveryFromRemovalThirdButton();
                     endInteraction();
                     interactionUpgradeStation = false;
                 }
 
                 case 4 -> {
                     //esco
-                    remove(btnElementThree);
-                    remove(btnElementTwo);
-                    add(btnElementOne, btnElementOneCell);
-                    add(btnElementTwo, btnElementTwoCell);
-                    add(btnElementThree, btnElementThreeCell);
                     endInteraction();
                     interactionUpgradeStation = false;
                 }
@@ -617,14 +597,12 @@ public class WindowInteraction extends JPanel {
                 case 5 -> {
                     //esco
                     remove(textureComboBox);
-                    recoveryAddSecondButton();
                     endInteraction();
                     interactionUpgradeStation = false;
                 }
 
                 case 6 -> {
                     //esco
-                    recoveryAddSecondButton();
                     endInteraction();
                     interactionUpgradeStation = false;
                 }
@@ -632,7 +610,7 @@ public class WindowInteraction extends JPanel {
         }
 
         if (interactionNoFuel) {//Non si ha più carburante
-            recoveryFromRemovalThirdButton();
+            setAllButtonsVisible();
             interactionNoFuel = false;
 
             //Detraggo i diamanti
@@ -648,7 +626,6 @@ public class WindowInteraction extends JPanel {
         }
 
         if (interactionGameOver) {
-            recoveryFromRemovalThirdButton();
             endInteraction();
             interactionGameOver = false;
 
@@ -697,30 +674,20 @@ public class WindowInteraction extends JPanel {
         }
 
     }//end method action()
-
-    private void recoveryAddSecondButton() {
-        remove(btnElementOne);
-        remove(btnElementThree);
-        add(btnElementOne, btnElementOneCell);
-        add(btnElementTwo, btnElementTwoCell);
-        add(btnElementThree, btnElementThreeCell);
-    }//end method recoveryAddSecondButton()
     
+    //Riordina i pulsanti
     private void setAllButtonsVisible() {
-        remove(btnElementOne);
-        remove(btnElementTwo);
-        remove(btnElementThree);
+        removeAllButtons();
         add(btnElementOne, btnElementOneCell);
         add(btnElementTwo, btnElementTwoCell);
         add(btnElementThree, btnElementThreeCell);
     }
-
-    private void recoveryFromRemovalThirdButton() {
+    
+    private void removeAllButtons(){
+        remove(btnElementOne);
+        remove(btnElementTwo);
         remove(btnElementThree);
-        add(btnElementOne, btnElementOneCell);
-        add(btnElementTwo, btnElementTwoCell);
-        add(btnElementThree, btnElementThreeCell);
-    }//end method recoveryFromRemovalThirdButton()
+    }
 
     //Metodo richiamato quando non si ha più il carburante
     private void noFuelAction() {
@@ -736,8 +703,8 @@ public class WindowInteraction extends JPanel {
         lblText.setText(message);
         lblImage.setIcon(lblNoFuel);
 
-        remove(btnElementOne);
-        remove(btnElementTwo);
+        removeAllButtons();
+        add(btnElementThree, btnElementThreeCell);
         btnElementThree.setText(choiches[0]);
         interationStep = 1;
     }//end method noFuelAction()
@@ -755,9 +722,7 @@ public class WindowInteraction extends JPanel {
         lblText.setText(message);
         lblImage.setIcon(lblGameOver);
 
-        remove(btnElementOne);
-        remove(btnElementTwo);
-        remove(btnElementThree);
+        removeAllButtons();
         add(btnElementThree, btnElementTwoCell);
         btnElementThree.setText(choiches[0]);
         interationStep = 1;
@@ -768,12 +733,10 @@ public class WindowInteraction extends JPanel {
 
         error = true;
         
-        lblText.setText(errorMessage);
+        lblText.setText("<html>Si è verificato un errore <br>" + errorMessage +".<br>Si prega di contattare gli sviluppatori.</html>");
         lblImage.setIcon(lblError);
 
-        remove(btnElementOne);
-        remove(btnElementTwo);
-        remove(btnElementThree);
+        removeAllButtons();
         add(btnElementThree, btnElementTwoCell);
         btnElementThree.setText(choiches[0]);
         interationStep = 1;

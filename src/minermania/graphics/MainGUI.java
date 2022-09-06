@@ -115,9 +115,10 @@ public class MainGUI extends JFrame {
     
     public void errorMessage(String errorMessage) {
         inOptions = true;
-        layeredPane.add(windowInteraction,1);
         layeredPane.remove(drawingPanel);
         layeredPane.remove(homepage);
+        layeredPane.add(windowInteraction,1);
+        homepage.stopAudioMusic();
         
         windowInteraction.error(errorMessage);
     }
