@@ -88,7 +88,7 @@ public class MainGUI extends JFrame {
         layeredPane.add(topPanel, 2);
         layeredPane.add(drawingPanel, 0);
 
-        topPanel.resetUI();
+        topPanel.refreshUI(gameplay.getPlayer(), gameplay.getInventory());
 
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
@@ -128,7 +128,7 @@ public class MainGUI extends JFrame {
         
         gameplay.playGame();
         
-        topPanel.resetUI();
+        topPanel.refreshUI(gameplay.getPlayer(), gameplay.getInventory());
         
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
