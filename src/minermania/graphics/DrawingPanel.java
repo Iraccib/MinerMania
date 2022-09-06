@@ -66,9 +66,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
     //Colori per lo sfondo e atributi per gestire il colore dello sfondo
     private Color skyColor;
-    private Color dayColor = new Color(1, 170, 255);
-    private Color nightColor = new Color(0, 51, 102);
-    private Timer nightDayTimer = new Timer(60 * 1000, this);
+    private static final Color DAY_COLOR = new Color(1, 170, 255);
+    private static final Color NIGHT_COLOR = new Color(0, 51, 102);
+    
+    //1 minuto
+    private Timer nightDayTimer = new Timer(1 * 60000, this);
     private boolean isDay = true;
 
     //Attributi per gestire le animazioni
@@ -130,11 +132,11 @@ public class DrawingPanel extends JPanel implements ActionListener {
     //Funzione per impostare il giorno o la notte
     public void setDay(boolean isDay) {
         if (isDay) {
-            skyColor = dayColor;
+            skyColor = DAY_COLOR;
             //Sole
             setBackgroundTexture(4);
         } else {
-            skyColor = nightColor;
+            skyColor = NIGHT_COLOR;
             //Luna
             setBackgroundTexture(5);
         }
@@ -147,7 +149,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         try { //Gestione delle texture
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
-            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture di sfondo.<br>Si prega di contattare gli sviluppatori.</html>");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setBackgroundTexture()
 
@@ -171,7 +173,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             snowTexture = resizeImage(ImageIO.read(new File(snowTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
         } catch (IOException e) {
-            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture degli elementi.<br>Si prega di contattare gli sviluppatori.</html>");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setTexturePack()
 
@@ -185,7 +187,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             shopTexture = resizeImage(ImageIO.read(new File(shopPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
             ugradeStationTexture = resizeImage(ImageIO.read(new File(upgradeStationPath)), TEXTUREHEIGHTWIDHT * UNITDIMENSIONXSHOP, TEXTUREHEIGHTWIDHT * UNITDIMENSIONYSHOP);
         } catch (IOException e) {
-            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture delle strutture.<br>Si prega di contattare gli sviluppatori.</html>");
+            new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
     }//end method setStructure()
 
@@ -308,7 +310,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
                 playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
                 playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             } catch (IOException ex) {
-                new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture del giocatore.<br>Si prega di contattare gli sviluppatori.</html>");
+                new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
             }
         }
         return playerTexture;

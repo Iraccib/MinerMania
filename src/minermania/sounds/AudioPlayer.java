@@ -40,7 +40,7 @@ public class AudioPlayer {
             //Prendo il controllo su gain master
             gainControl = (FloatControl) audioClip.getControl(FloatControl.Type.MASTER_GAIN);
         } catch (UnsupportedAudioFileException | IOException | LineUnavailableException ex) {
-            new Gameplay().error("<html>Si è verificato un errore nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
+            new Gameplay().error("nella riproduzione delle tracce audio");
         }
     }//end class
 
@@ -70,7 +70,8 @@ public class AudioPlayer {
                 //Chiudo lo stream
                 ais.close();
             } catch (IOException ex) {
-                new Gameplay().error("<html>Si è verificato un errore nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
+                new Gameplay().error("<html>Si è verificato un errore <br> nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
+                
             }
             dispose();
         }
@@ -110,7 +111,7 @@ public class AudioPlayer {
             //Chiudo lo stream
             ais.close();
         } catch (IOException ex) {
-            new Gameplay().error("<html>Si è verificato un errore nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
+            new Gameplay().error("<html>Si è verificato un errore <br> nella riproduzione delle tracce audio.<br>Si prega di contattare gli sviluppatori.</html>");
         }
         dispose();
     }

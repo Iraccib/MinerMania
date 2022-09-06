@@ -689,7 +689,7 @@ public class WindowInteraction extends JPanel {
 
         error = true;
         
-        lblText.setText(errorMessage);
+        lblText.setText("<html>Si è verificato un errore <br>" + errorMessage +".<br>Si prega di contattare gli sviluppatori.</html>");
         lblImage.setIcon(lblError);
 
         jPanelButtons.remove(btnElementOne);
