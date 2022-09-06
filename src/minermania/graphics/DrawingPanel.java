@@ -62,7 +62,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private Matrix matrix;
     private Player player;
 
-    private String playerTexturePath = Player.TEXTUREPATH + DEFAULTTEXTURE + Player.PLAYERSTATUSARRAY[0];
+    private String playerTexturePath = Player.TEXTUREPATH + DEFAULTTEXTURE + Player.FILE_PLAYERSTATUSARRAY[0];
 
     //Colori per lo sfondo e atributi per gestire il colore dello sfondo
     private Color skyColor;
@@ -74,8 +74,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private boolean isDay = true;
 
     //Attributi per gestire le animazioni
-    private Timer animationTimer = new Timer(10, this);
-    private static final int TOTALCICLECOUNT = 6;
+    private Timer animationTimer = new Timer(3, this);
+    private static final int TOTALCICLECOUNT = 16;
     private static final int STEP = TEXTUREHEIGHTWIDHT / TOTALCICLECOUNT;
     private int cicleCount;
     private static boolean rendering = false;
@@ -89,7 +89,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     //Metodi:
     public DrawingPanel() {
         setTexturesPack(1);
-        setBackgroundTexture(4);
+        setTextureDayNight(4);
         setStructure();
         setDay(true);
         nightDayTimer.start();
@@ -134,24 +134,23 @@ public class DrawingPanel extends JPanel implements ActionListener {
         if (isDay) {
             skyColor = DAY_COLOR;
             //Sole
-            setBackgroundTexture(4);
+            setTextureDayNight(4);
         } else {
             skyColor = NIGHT_COLOR;
             //Luna
-            setBackgroundTexture(5);
+            setTextureDayNight(5);
         }
     }//end method setDay()
 
     //Metodo per impostare la texture del sole/luna
-    public void setBackgroundTexture(int textureID) {
-
+    private void setTextureDayNight(int textureID) {
         String backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/background" + textureID + ".png";
         try { //Gestione delle texture
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
             new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
-    }//end method setBackgroundTexture()
+    }//end method setTextureDayNight()
 
     //Metodo per impostare la texturePack dei blocchi e giocatore
     public void setTexturesPack(int texturePackID) {
@@ -162,7 +161,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         String goldTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Gold.TEXTURENAME;
         String stoneTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Stone.TEXTURENAME;
         String dirtTexturePath = TEXTURESFOLDERPATH + ELEMENTSFOLDERPATH + texturePackID + "/" + Dirt.TEXTURENAME;
-        playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
+        playerTexturePath = Player.TEXTUREPATH + texturePackID + Player.FILE_PLAYERSTATUSARRAY[Player.getPlayerDirection()];
 
         try { //Gestione delle texture
             dirtTexture = resizeImage(ImageIO.read(new File(dirtTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
@@ -307,7 +306,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
             //Solo se cambia posizione aggiorno l'immagine del giocatore
             try {
                 player.setOldPlayerDirection(Player.getPlayerDirection());
-                playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.PLAYERSTATUSARRAY[Player.getPlayerDirection()];
+                playerTexturePath = Player.TEXTUREPATH + player.getTextureSelected() + Player.FILE_PLAYERSTATUSARRAY[Player.getPlayerDirection()];
                 playerTexture = resizeImage(ImageIO.read(new File(playerTexturePath)), TEXTUREHEIGHTWIDHT, TEXTUREHEIGHTWIDHT);
             } catch (IOException ex) {
                 new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");

@@ -67,14 +67,15 @@ public class Gameplay {
         }
         player = readJSON.getPlayer();
         inventory = readJSON.getInventory();
-
+        
         //Centratura iniziale della mappa (lascio tanti blocchi a destra quanti a sinistra)
         matrix.setXY((int) (matrix.getColumns() - ELEMENTSONSCREEN) / 2, -(DrawingPanel.HEIGHT / TEXTUREHEIGHTWIDHT) / 2);
-        refreshGUI(matrix, player);
-        refreshTopPanel();
-
+        
         //Centratura Giocatore (Voglio che sia un blocco sopra la matrice (-1)
         player.setXY(matrix.getColumns() / 2, -1);
+
+        refreshGUI(matrix, player);
+        refreshTopPanel();
 
         //Setto i parametri ed avvio il gioco
          playGame();

@@ -84,11 +84,11 @@ public class MainGUI extends JFrame {
 
     public void setVisibleDrawingPanel() {
         layeredPane.remove(homepage);
-
+        homepage.setVisible(false);
         layeredPane.add(topPanel, 2);
         layeredPane.add(drawingPanel, 0);
 
-        topPanel.resetUI();
+        topPanel.refreshUI(gameplay.getPlayer(), gameplay.getInventory());
 
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();
@@ -102,6 +102,7 @@ public class MainGUI extends JFrame {
 
         layeredPane.add(homepage, 0);
         homepage.setVisibleOptionsESC(gameplay);
+        homepage.setVisible(true);
     }
 
     public void setVisibileWindowInteraction(Gameplay gameplay, String nameStructure) {
@@ -128,7 +129,7 @@ public class MainGUI extends JFrame {
         
         gameplay.playGame();
         
-        topPanel.resetUI();
+        topPanel.refreshUI(gameplay.getPlayer(), gameplay.getInventory());
         
         //Porto il focus sulla schermata del gioco
         requestFocusInWindow();

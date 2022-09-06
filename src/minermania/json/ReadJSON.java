@@ -13,8 +13,8 @@ import org.json.simple.parser.ParseException;
 public class ReadJSON {
 
     //Attributi:
-    public final static String FILENAME = "./src/minermania/savegame/savegame.json";
-    public final static String FILENAME_DEFAULTVALUE = "./src/minermania/savegame/default_value.json";
+    public final static String PATHNAME = "./src/minermania/savegame/savegame.json";
+    public final static String PATHNAME_DEFAULTVALUE = "./src/minermania/savegame/default_value.json";
 
     private Matrix matrix = new Matrix();
     private Inventory inventory;
@@ -84,10 +84,10 @@ public class ReadJSON {
 
     //Metodo che legge il contenuto di un salvataggio
     public boolean readFile() {
-        //Prelevo il contenuto del file specificato da FILENAME sottoforma di stringa e lo salvo in content
+        //Prelevo il contenuto del file specificato da PATHNAME sottoforma di stringa e lo salvo in content
         String content;
         try {
-            Path filePath = Path.of(FILENAME);
+            Path filePath = Path.of(PATHNAME);
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {
@@ -108,10 +108,10 @@ public class ReadJSON {
 
     //Leggo i valori di default del giocatore ed inventario
     public boolean readDefaultValue() {
-        //Prelevo il contenuto del file specificato da FILENAME_DEFAULTVALUE sottoforma di stringa e lo salvo in content
+        //Prelevo il contenuto del file specificato da PATHNAME_DEFAULTVALUE sottoforma di stringa e lo salvo in content
         String content;
         try {
-            Path filePath = Path.of(FILENAME_DEFAULTVALUE);
+            Path filePath = Path.of(PATHNAME_DEFAULTVALUE);
             content = Files.readString(filePath, StandardCharsets.UTF_8);
             jsonObject = (JSONObject) parser.parse(content);
         } catch (IOException | ParseException ex) {

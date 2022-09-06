@@ -123,7 +123,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     public Homepage(Gameplay gameplay, MainGUI gui) {
 
-        audioMusic.setAudio();
+        audioMusic.setAudioPlayer();
         audioMusic.audioLoop(volumeMusic);
 
         this.gameplay = gameplay;
@@ -199,7 +199,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         g.drawImage(backgroundTexture, 0, 0, null);
     }//end method paintComponent()
 
-    public void setBackgroundTexture(int sfondoID) {
+    private void setBackgroundTexture(int sfondoID) {
         String backgroundTexturePath = "./src/minermania/graphics/textures/background/background" + sfondoID + ".png";
         try { //Gestione delle img_templateTasti
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), 1060, 960);
@@ -221,6 +221,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jLabel.setBorder(BorderFactory.createEmptyBorder());
     }
 
+    //Il metodo si occupa della parte grafica di options (richiamato solo quando si avvia il programma)
     private void optionsAspect() {
         String optionsTemplatePath = "./src/minermania/graphics/textures/background/optionsTemplate.png";
         JLabel optionsTemplateImage;
@@ -281,6 +282,18 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanel.remove(jPanelButton);
         jPanel.setVisible(false);
         inOptions = false;
+        
+        //Impostazioni dimensione matrice
+        jPanelSpinner.remove(lblRowsColumns);
+        jPanelSpinner.remove(jspinnerRows);
+        jPanelSpinner.remove(jspinnerColumns);
+
+        //Impostazioni difficoltà
+        jPanelRadioButton.remove(lblDifficulty);
+        jPanelRadioButton.remove(jRadioButtonEasyDifficulty);
+        jPanelRadioButton.remove(jRadioButtonMediumDifficulty);
+        jPanelRadioButton.remove(jRadioButtonHardDifficulty);
+        
         int rows = (int) smRows.getValue();
         int columns = (int) smColumns.getValue();
         int difficultyLevel = 0;
@@ -331,7 +344,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelButton.setVisible(false);
 
         //Apro il file e lo stream audio (ma non lo avvio)
-        audioEffects.setAudio();
+        audioEffects.setAudioPlayer();
 
         jPanelOptions.setVisible(true);
         btnBack.grabFocus();
