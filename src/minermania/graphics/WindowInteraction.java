@@ -180,13 +180,16 @@ public class WindowInteraction extends JPanel {
 
     //Metodo che gestisce l'interazione con la Gas Station
     private void gasStationAction() {
-        String[] choiches = {"Si", "No", "Esci"};
+        String[] choiches = {"Compra", "Esci"};
 
         message = "<html> Vuoi fare rifornimento? <br> Costo: " + FUELCOST + " monete </html>";
         
+        setAllButtonsVisible();
+        
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
-        btnElementThree.setText(choiches[2]);
+        
+        remove(btnElementThree);
 
         lblText.setText(message);
         lblImage.setIcon(lblFuel);
@@ -198,6 +201,8 @@ public class WindowInteraction extends JPanel {
         String[] choiches = {"Pietre", "Diamanti", "Esci"};
         message = "Decidi cosa convertire in oro";
 
+        setAllButtonsVisible();
+        
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
         btnElementThree.setText(choiches[2]);
@@ -211,6 +216,8 @@ public class WindowInteraction extends JPanel {
     private void upgradeStationAction() {
         String[] choiches = {"Carburante", "Potenza", "Texture"};
         message = "Quale upgrade vuoi fare?";
+        
+        setAllButtonsVisible();
 
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
@@ -249,7 +256,6 @@ public class WindowInteraction extends JPanel {
 
                 remove(btnElementOne);
                 remove(btnElementTwo);
-                
                 btnElementThree.setText("Esci");
                 add(btnElementThree, btnElementTwoCell);
                 interationStep++;
@@ -663,7 +669,7 @@ public class WindowInteraction extends JPanel {
     }//end method buttonThreeHandler()
 
     private void endInteraction() {
-        resetButtons();
+        setAllButtonsVisible();
         gui.escapeVisibleWindowInteraction();
         interationStep = 1;
     }
@@ -700,14 +706,14 @@ public class WindowInteraction extends JPanel {
         add(btnElementThree, btnElementThreeCell);
     }//end method recoveryAddSecondButton()
     
-    private void resetButtons() {
+    private void setAllButtonsVisible() {
         remove(btnElementOne);
         remove(btnElementTwo);
         remove(btnElementThree);
         add(btnElementOne, btnElementOneCell);
         add(btnElementTwo, btnElementTwoCell);
         add(btnElementThree, btnElementThreeCell);
-    }//end method recoveryAddSecondButton()
+    }
 
     private void recoveryFromRemovalThirdButton() {
         remove(btnElementThree);
@@ -767,6 +773,8 @@ public class WindowInteraction extends JPanel {
 
         remove(btnElementOne);
         remove(btnElementTwo);
+        remove(btnElementThree);
+        add(btnElementThree, btnElementTwoCell);
         btnElementThree.setText(choiches[0]);
         interationStep = 1;
     }

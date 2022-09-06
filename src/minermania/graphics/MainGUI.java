@@ -84,7 +84,7 @@ public class MainGUI extends JFrame {
 
     public void setVisibleDrawingPanel() {
         layeredPane.remove(homepage);
-
+        homepage.setVisible(false);
         layeredPane.add(topPanel, 2);
         layeredPane.add(drawingPanel, 0);
 
@@ -102,6 +102,7 @@ public class MainGUI extends JFrame {
 
         layeredPane.add(homepage, 0);
         homepage.setVisibleOptionsESC(gameplay);
+        homepage.setVisible(true);
     }
 
     public void setVisibileWindowInteraction(Gameplay gameplay, String nameStructure) {
@@ -116,6 +117,7 @@ public class MainGUI extends JFrame {
         inOptions = true;
         layeredPane.add(windowInteraction,1);
         layeredPane.remove(drawingPanel);
+        layeredPane.remove(homepage);
         
         windowInteraction.error(errorMessage);
     }
