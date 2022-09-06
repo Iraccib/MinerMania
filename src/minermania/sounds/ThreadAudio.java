@@ -28,7 +28,7 @@ public class ThreadAudio extends Thread implements ActionListener {
     @Override
     public void run() { //Metodo richiamato con il .start() del thread
         audioPlayer = new AudioPlayer(audioPathName);
-    d    audioPlayer.setVolume(Homepage.getVolumeEffetti());
+        audioPlayer.setVolume(Homepage.getVolumeEffetti());
         audioPlayer.start();
         timerSounds.start();
     }
