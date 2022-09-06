@@ -58,6 +58,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private static BufferedImage asStationTexture;
     private static BufferedImage shopTexture;
     private static BufferedImage ugradeStationTexture;
+    private static BufferedImage sunTexture;
+    private static BufferedImage moonTexture;
 
     private Matrix matrix;
     private Player player;
@@ -68,7 +70,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
     private Color skyColor;
     private static final Color DAY_COLOR = new Color(1, 170, 255);
     private static final Color NIGHT_COLOR = new Color(0, 51, 102);
-    
+
     //1 minuto
     private Timer nightDayTimer = new Timer(1 * 60000, this);
     private boolean isDay = true;
@@ -89,9 +91,8 @@ public class DrawingPanel extends JPanel implements ActionListener {
     //Metodi:
     public DrawingPanel() {
         setTexturesPack(1);
-        setTextureDayNight(4);
         setStructure();
-        setDay(true);
+        setDayNight();
         nightDayTimer.start();
     }//end constructor
 
@@ -124,28 +125,33 @@ public class DrawingPanel extends JPanel implements ActionListener {
             } else {
                 isDay = true;
             }
-            setDay(isDay);//Imposto il giorno
+            setDayNight();//Imposto il giorno/notte
             matrix.setSnow(isDay);
         }
-    }//end actionPerformed()
+    }//end method actionPerformed()
 
     //Funzione per impostare il giorno o la notte
-    public void setDay(boolean isDay) {
+    private void setDayNight() {
         if (isDay) {
             skyColor = DAY_COLOR;
             //Sole
-            setTextureDayNight(4);
+            setTextureDayNight();
         } else {
             skyColor = NIGHT_COLOR;
             //Luna
-            setTextureDayNight(5);
+            setTextureDayNight();
         }
-    }//end method setDay()
+    }//end method setDayNight()
 
     //Metodo per impostare la texture del sole/luna
-    private void setTextureDayNight(int textureID) {
-        String backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/background" + textureID + ".png";
-        try { //Gestione delle texture
+    private void setTextureDayNight() {
+        String backgroundTexturePath;
+        if (isDay) {
+            backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/sun.png";
+        } else {
+            backgroundTexturePath = TEXTURESFOLDERPATH + BACKGROUNDFOLDERPATH + "/moon.png";
+        }
+        try { //Gestione della texture
             backgroundTexture = resizeImage(ImageIO.read(new File(backgroundTexturePath)), SUNMOONHEIGHTWIDHT, SUNMOONHEIGHTWIDHT);
         } catch (IOException e) {
             new Gameplay().error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
@@ -227,7 +233,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         } else {
             repaint();
         }
-    }//end method setMatrice()
+    }//end method setMatrix()
 
     //Salvo il Player
     public void setPlayer(Player player) {
@@ -240,7 +246,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
         super.paint(g);
 
         Graphics2D g2d = (Graphics2D) g;
-        
+
         backgroundRendering(g2d);
         structureRendering(g2d);
         matrixRendering(g2d);
@@ -249,7 +255,6 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
     //Metodo per renderizzare Matrix, è NECESSARIO prima invocare il metodo setMatrix
     private void matrixRendering(Graphics2D g) {
-
         //Indice i (righe/asseY), scorre solo le righe che entrano nel DrawingPanel
         int iStart = YMatrix - 1;
         int iStop = (YMatrix + HEIGHT / TEXTUREHEIGHTWIDHT) + 1;
@@ -327,7 +332,6 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
     //Metodo per renderizzare lo sfondo e il sole/luna
     private void backgroundRendering(Graphics2D g2d) {
-
         //Controllo se la matrice non ricopre tutta la schermata
         if (matrix.getY() < 1) {
 
@@ -347,7 +351,7 @@ public class DrawingPanel extends JPanel implements ActionListener {
 
             g2d.drawImage(backgroundTexture, pixelX, pixelY, null);
         }
-    }//end method renderBackground()
+    }//end method backgroundRendering()
 
     //Metodo per renderizzare le strutture
     private void structureRendering(Graphics2D g2d) {
@@ -368,6 +372,5 @@ public class DrawingPanel extends JPanel implements ActionListener {
             pixelX = (originalXUpgradeStation - matrix.getX()) * TEXTUREHEIGHTWIDHT - (stepX * cicleCount);
             g2d.drawImage(ugradeStationTexture, pixelX, pixelY - TEXTUREHEIGHTWIDHT * 3, null);
         }
-    }//end method renderStructure()
-
+    }//end method structureRendering()
 }//end class

@@ -1,6 +1,5 @@
 package minermania.graphics;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -31,21 +30,24 @@ public class WindowInteraction extends JPanel {
 
     public static final String ICONSPATH = "./src/minermania/graphics/textures/icons/";
 
+    public static final String[] TEXTURELIST = {"1", "2", "3", "4", "5", "6"};
+
     public static final String GAS_STATION = "Gas Station";
     public static final String SHOP = "Shop";
     public static final String UPGRADE_STATION = "Upgrade Station";
     public static final String GAME_OVER = "Game Over";
     public static final String NO_FUEL = "No Fuel";
-    
-    GridBagConstraints topLeftCell = new GridBagConstraints();
-    GridBagConstraints topRightCell = new GridBagConstraints();
-    GridBagConstraints btnElementOneCell = new GridBagConstraints();
-    GridBagConstraints btnElementTwoCell = new GridBagConstraints();
-    GridBagConstraints btnElementThreeCell = new GridBagConstraints();
+
+    private GridBagConstraints topLeftCell = new GridBagConstraints();
+    private GridBagConstraints topRightCell = new GridBagConstraints();
+    private GridBagConstraints btnElementOneCell = new GridBagConstraints();
+    private GridBagConstraints btnElementTwoCell = new GridBagConstraints();
+    private GridBagConstraints btnElementThreeCell = new GridBagConstraints();
 
     private Gameplay gameplay;
     private Inventory inventory;
     private Player player;
+    private Upgrade upgrade;
 
     private JLabel lblText = new JLabel();
     private JLabel lblImage = new JLabel();
@@ -78,7 +80,7 @@ public class WindowInteraction extends JPanel {
     private boolean interactionNoFuel = false;
     private boolean interactionGameOver = false;
     private boolean error = false;
-    private int interationStep = 1;
+    private int interationStep = 1;//in base allo step si fanno interazioni differenti
     private int quantity;
     private int selectedTextures;
 
@@ -94,12 +96,8 @@ public class WindowInteraction extends JPanel {
 
     private JSpinner spinner = new JSpinner(modelStone);
 
-    private Upgrade upgrade;
-    
-    public static final String[] TEXTURELIST = {"1", "2", "3", "4", "5", "6"};
-    
-    JComboBox otherComboBox = new JComboBox(TEXTURELIST);
-    JComboBox textureComboBox = new JComboBox(otherComboBox.getModel());
+    private JComboBox otherComboBox = new JComboBox(TEXTURELIST);
+    private JComboBox textureComboBox = new JComboBox(TEXTURELIST);
 
     public WindowInteraction(MainGUI gui) {
         try {
@@ -120,7 +118,7 @@ public class WindowInteraction extends JPanel {
         } catch (IOException ex) {
             gameplay.error("<html>Si è verificato un errore nella lettura delle icone.<br>Si prega di contattare gli sviluppatori.</html>");
         }
-        
+
         setLayout(new GridBagLayout());
 
         textureComboBox.setSelectedIndex(1);
@@ -128,56 +126,70 @@ public class WindowInteraction extends JPanel {
         textureComboBox.setFocusable(false);
 
         this.gui = gui;
-        
+
         lblImage.setHorizontalAlignment(SwingConstants.CENTER);
         lblImage.setVerticalAlignment(SwingConstants.CENTER);
 
         btnElementOne.addActionListener(e -> buttonOneHandler());
         btnElementTwo.addActionListener(e -> buttonTwoHandler());
         btnElementThree.addActionListener(e -> buttonThreeHandler());
-        
+
         btnElementOne.setSize(new Dimension(80, 25));
         btnElementTwo.setSize(new Dimension(80, 25));
         btnElementThree.setSize(new Dimension(80, 25));
         spinner.setSize(new Dimension(80, 25));
-        
+
         //Regole per la cella in alto a sinistra
         topLeftCell.anchor = GridBagConstraints.LINE_START; //Inizio riga 0
-        topLeftCell.gridx = 0; topLeftCell.gridy = 0; topLeftCell.gridwidth = 3; //Posizione 0, 0; span 3 righe
+        topLeftCell.gridx = 0;
+        topLeftCell.gridy = 0;
+        topLeftCell.gridwidth = 3; //Posizione 0, 0; span 3 righe
         add(lblText, topLeftCell);
-        
+
         //Regole per la cella in alto a destra
         topLeftCell.anchor = GridBagConstraints.LINE_END; //Fine riga 0
-        topRightCell.gridx = 3; topRightCell.gridy = 0; topRightCell.gridwidth = 3; //Posizione 3, 0; span 3 righe
+        topRightCell.gridx = 3;
+        topRightCell.gridy = 0;
+        topRightCell.gridwidth = 3; //Posizione 3, 0; span 3 righe
         add(lblImage, topRightCell);
-        
+
         //Regole per la cella del bottone 1
         btnElementOneCell.anchor = GridBagConstraints.LINE_START; //Inizio riga 1
         btnElementOneCell.fill = GridBagConstraints.HORIZONTAL;
-        btnElementOneCell.ipadx = 80; btnElementOneCell.ipady = 8; //Spaziatura interna
+        btnElementOneCell.ipadx = 80;
+        btnElementOneCell.ipady = 8; //Spaziatura interna
         btnElementOneCell.insets = new Insets(10, 0, 0, 5); //Spaziatura esterna
-        btnElementOneCell.gridx = 0; btnElementOneCell.gridy = 1; btnElementOneCell.gridwidth = 2; //Posizione 0, 1; span 3 righe
+        btnElementOneCell.gridx = 0;
+        btnElementOneCell.gridy = 1;
+        btnElementOneCell.gridwidth = 2; //Posizione 0, 1; span 3 righe
         add(btnElementOne, btnElementOneCell);
-        
+
         //Regole per la cella del bottone 2
-        btnElementTwoCell.fill = GridBagConstraints.HORIZONTAL; 
-        btnElementTwoCell.ipadx = 80; btnElementTwoCell.ipady = 8; //Spaziatura interna
+        btnElementTwoCell.fill = GridBagConstraints.HORIZONTAL;
+        btnElementTwoCell.ipadx = 80;
+        btnElementTwoCell.ipady = 8; //Spaziatura interna
         btnElementTwoCell.insets = new Insets(10, 0, 0, 0); //Spaziatura esterna
-        btnElementTwoCell.gridx = 2; btnElementTwoCell.gridy = 1; btnElementTwoCell.gridwidth = 2; //Posizione 0, 1, span 3 righe
+        btnElementTwoCell.gridx = 2;
+        btnElementTwoCell.gridy = 1;
+        btnElementTwoCell.gridwidth = 2; //Posizione 0, 1, span 3 righe
         add(btnElementTwo, btnElementTwoCell);
-        
+
         //Regole per la cella del bottone 3
         btnElementThreeCell.anchor = GridBagConstraints.LINE_END; //Fine riga 1
         btnElementThreeCell.fill = GridBagConstraints.HORIZONTAL;
-        btnElementThreeCell.ipadx = 80; btnElementThreeCell.ipady = 8; //Spaziatura interna
+        btnElementThreeCell.ipadx = 80;
+        btnElementThreeCell.ipady = 8; //Spaziatura interna
         btnElementThreeCell.insets = new Insets(10, 5, 0, 0); //Spaziatura esterna
-        btnElementThreeCell.gridx = 4; btnElementThreeCell.gridy = 1; btnElementThreeCell.gridwidth = 2; //Posizione 4, 1, span 2 righe
+        btnElementThreeCell.gridx = 4;
+        btnElementThreeCell.gridy = 1;
+        btnElementThreeCell.gridwidth = 2; //Posizione 4, 1, span 2 righe
         add(btnElementThree, btnElementThreeCell);
-       
+
         //Background dello stesso colore del TopPanel
         setBackground(BACKGROUND_COLOR);
     }//end constructor
 
+    //Inizializzo Upgrade
     public void setUpgrade(Gameplay gameplay) {
         upgrade = new Upgrade(gameplay.getPlayer(), gameplay.getInventory());
     }
@@ -187,18 +199,18 @@ public class WindowInteraction extends JPanel {
         String[] choiches = {"Compra", "Esci"};
 
         message = "<html> Vuoi fare rifornimento? <br> Costo: " + FUELCOST + " monete </html>";
-        
+
         setAllButtonsVisible();
-        
+
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
-        
+
         remove(btnElementThree);
 
         lblText.setText(message);
         lblImage.setIcon(lblFuel);
         interactionGasStation = true;
-    }
+    }//end method gasStationAction()
 
     //Metodo che gestisce l'interazione con lo shop
     private void shopAction() {
@@ -206,7 +218,7 @@ public class WindowInteraction extends JPanel {
         message = "Decidi cosa convertire in oro";
 
         setAllButtonsVisible();
-        
+
         btnElementOne.setText(choiches[0]);
         btnElementTwo.setText(choiches[1]);
         btnElementThree.setText(choiches[2]);
@@ -214,13 +226,13 @@ public class WindowInteraction extends JPanel {
         lblText.setText(message);
         lblImage.setIcon(lblCoins);
         interactionShop = true;
-    }
+    }//end method shopAction()
 
     //Metodo che gestisce l'interazione con l'Upgrade Station
     private void upgradeStationAction() {
         String[] choiches = {"Carburante", "Potenza", "Texture"};
         message = "Quale upgrade vuoi fare?";
-        
+
         setAllButtonsVisible();
 
         btnElementOne.setText(choiches[0]);
@@ -231,463 +243,7 @@ public class WindowInteraction extends JPanel {
         lblImage.setIcon(lblLevelUp);
 
         interactionUpgradeStation = true;
-    }
-
-    //Metodo chiamato quando si fa un interazione con una struttura
-    public void setVisibleWindow(Gameplay gameplay, String interaction) {
-        setGameplay(gameplay);
-        action(interaction);
-        setVisible(true);
-        //repaint();
-    }
-
-    //Salvo gli attributi
-        public void setGameplay(Gameplay gameplay) {
-        this.gameplay = gameplay;
-        inventory = gameplay.getInventory();
-        player = gameplay.getPlayer();
-        upgrade.setPlayer(player);
-        upgrade.setInventory(inventory);
-    }//end method setGameplay()
-
-    private void buttonOneHandler() {
-        if (interactionGasStation) {//Seleziono di fare carburante
-            //Detraggo i coins necessari
-            if (!inventory.detractCoins(FUELCOST)) {
-                message = "Monete NON sufficienti";
-                lblText.setText(message);
-                lblImage.setIcon(lblNoCoins);
-
-                remove(btnElementOne);
-                remove(btnElementTwo);
-                btnElementThree.setText("Esci");
-                add(btnElementThree, btnElementTwoCell);
-                interationStep++;
-            } else {//Monete sufficienti
-                //Faccio rifornimento al massimo
-                player.setFuel(player.getFuelMax());
-                gameplay.refreshTopPanel();
-                endInteraction();
-                interactionGasStation = false;
-            }
-        }
-
-        if (interactionShop) {//Seleziono lo shop
-            switch (interationStep) {
-                case 1 -> {
-                    //Seleziono la pietra
-                    String[] choiches = {"Converti", "Esci"};
-                    message = "<html> Tasso di cambio " + Stone.VALUE + "  Pietre -> 1 Moneta <br> Quante pietre vuoi convertire in monete? </html>";
-                    remove(btnElementTwo);
-                    remove(btnElementOne);
-
-                    spinner.setModel(modelStone);
-                    
-                    add(spinner, btnElementOneCell);
-                    add(btnElementOne, btnElementTwoCell);
-
-                    lblText.setText(message);
-                    lblImage.setIcon(lblStone);
-
-                    btnElementOne.setText(choiches[0]);
-                    btnElementThree.setText(choiches[1]);
-                    interationStep = 2;
-                }
-
-                case 2 -> {
-                    //Decido di convertire le pietre
-                    quantity = (int) spinner.getValue();
-                    remove(spinner);
-                    if (!inventory.detractStones(quantity)) {
-                        message = "NON hai abbastanza pietre";
-                        lblText.setText(message);
-                        lblImage.setIcon(lblNoStone);
-                        
-                        remove(btnElementOne);
-                        remove(spinner);
-                        remove(btnElementThree);
-                        add(btnElementThree, btnElementTwoCell);
-                    } else {
-                        inventory.addMultipleCoins(quantity / Stone.VALUE);
-                        endInteraction();
-                        interactionShop = false;
-                    }
-                }
-
-            }
-        }
-
-        if (interactionUpgradeStation) {//Seleziono Upgrade Station
-
-            switch (interationStep) {//Seleziono di potenziare il carburante
-                case 1 -> {
-                    //Ottengo il valore del prossimo upgrade del carburante
-                    int fuelUpgrade = upgrade.getFuelUpgrade();
-                    if (fuelUpgrade != -1) { //Controllo se NON sono al livello massimo
-                        message = "<html>Upgrade, costo: " + UPGRADECOST[upgrade.getFuelID()] + " <br> Carburante: " + player.getFuelMax() + " -> " + upgrade.getFuelUpgrade() + "</html>";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblUpgradeFuel);
-
-                        String[] choiches = {"Potenzia", "Esci"};
-
-                        remove(btnElementTwo);
-                        btnElementOne.setText(choiches[0]);
-                        btnElementThree.setText(choiches[1]);
-
-                        interationStep = 2;
-                    } else {//Livello massimo già sbloccato
-                        message = "Hai già il MASSIMO livello del carbutante";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblFuel);
-                        
-                        removeAllButtons();
-                        add(btnElementThree, btnElementTwoCell);
-                        btnElementThree.setText("Esci");
-                        interationStep = 3;
-                    }
-                }
-
-                case 2 -> {
-                    //Seleziono di fare l'upgrade del carburante
-                    //Controllo se ha abbastanza monete e faccio in caso l'upgrade
-                    if (!upgrade.fuelUpgrade()) {
-                        message = "NON hai abbastanza monete";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblNoCoins);
-
-                        remove(btnElementOne);
-                        remove(btnElementThree);
-                        add(btnElementThree, btnElementTwoCell);
-                        interationStep = 3;
-                    } else {
-                        endInteraction();
-                        interactionUpgradeStation = false;
-                    }
-                }
-
-                case 5 -> {
-                    //Texture selezionata
-                    selectedTextures = textureComboBox.getSelectedIndex();
-                    remove(textureComboBox);
-                    if (upgrade.isTextureUnlocked(selectedTextures)) { //Controllo se la texture è già sbloccata
-                        gameplay.refreshTexturesPack(selectedTextures + 1);
-                        gameplay.refreshGUI(player);
-
-                        endInteraction();
-                        interactionUpgradeStation = false;
-                    } else { //La texture non è disponibile
-                        message = "<html>Texture " + (selectedTextures + 1) + " NON disponibile <br> Il costo è pari a: " + TEXTURECOST + " Monete <br> Vuoi comprarla?</html>";
-                        lblText.setText(message);
-                        add(btnElementOne, btnElementOneCell);//Sposto il pulsante nella prima cella
-                        interationStep = 6;
-
-                    }
-                }
-                case 6 -> {
-                    //Decide di comprare la texture
-                    if (upgrade.buyTexture()) {
-                        player.unlockTexture(selectedTextures);
-                        gameplay.refreshTexturesPack(selectedTextures + 1);
-                        gameplay.refreshGUI(player);
-
-                        endInteraction();
-                        interactionUpgradeStation = false;
-                    } else {
-                        message = "NON hai abbastanza monete";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblNoCoins);
-
-                        remove(btnElementOne);
-                        remove(btnElementThree);
-                        add(btnElementThree, btnElementTwoCell);
-
-                        interationStep = 3;//Interazione riservata per la rimozione
-                    }
-                }
-            }
-            //Seleziono di potenziare il carburante
-                    }
-
-    }//end method buttonOneHandler()
-
-    private void buttonTwoHandler() {
-        if (interactionGasStation) {//Seleziono di non fare carburante
-            endInteraction();
-            interactionGasStation = false;
-        }
-
-        if (interactionShop) {
-            switch (interationStep) {
-                case 1 -> {
-                    //Seleziono i diamanti
-                    String[] choiches = {"Converti", "Esci"};
-                    message = "<html> Tasso di cambio " + Stone.VALUE + "  Pietre -> 1 Moneta <br> Quante pietre vuoi convertire in monete? </html>";
-                    remove(btnElementOne);
-                    spinner.setModel(modelDiamond);
-                    add(spinner, btnElementOneCell);
-
-                    lblText.setText(message);
-                    lblImage.setIcon(lblDiamond);
-
-                    btnElementTwo.setText(choiches[0]);
-                    btnElementThree.setText(choiches[1]);
-
-                    interationStep = 3;//interazione riservata per uscire
-                }
-
-                case 3 -> {
-                    //Decido di convertire i diamanti
-                    quantity = (int) spinner.getValue();
-                    remove(spinner);
-                    if (!inventory.detractDiamonds(quantity)) {
-                        message = "NON hai abbastanza diamanti";
-                        lblText.setText(message);
-                        lblImage.setIcon(lblNoDiamond);
-                        remove(spinner);
-                        remove(btnElementTwo);
-                        remove(btnElementThree);
-                        add(btnElementThree, btnElementTwoCell);
-                    } else {
-                        inventory.addMultipleCoins(quantity * Diamond.VALUE);
-                        endInteraction();
-                        interactionShop = false;
-                    }
-                }
-
-            }
-        }
-
-        if (interactionUpgradeStation) {
-            switch (interationStep) {
-                case 1 -> {
-                    //Seleziono di potenziare la potenza
-                    int powerUpgrade = upgrade.getPowerUpgrade();
-                    if (powerUpgrade != -1) { //Controllo se NON sono al livello massimo
-                        message = "<html> Upgrade, costo: " + UPGRADECOST[upgrade.getPowerID()] + " <br> Potenza: " + player.getPower() + " -> " + upgrade.getPowerUpgrade() + "</html>";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblUpgradePickaxe);
-
-                        String[] choiches = {"Potenzia", "Esci"};
-
-                        remove(btnElementOne);
-                        add(btnElementTwo, btnElementOneCell);//Sposto il pulsante nella prima cella
-                        btnElementTwo.setText(choiches[0]);
-                        btnElementThree.setText(choiches[1]);
-
-                        interationStep = 4;
-                    } else {
-                        message = "Hai già il MASSIMO livello della potenza";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblUpgradePickaxe);
-
-                        removeAllButtons();
-                        add(btnElementThree, btnElementTwoCell);
-                        btnElementThree.setText("Esci");
-                        interationStep = 3;//interazione riservata per uscire
-                    }
-                }
-
-                case 4 -> {
-                    //Seleziono di fare l'upgrade della potenza
-                    //Controllo se ha abbastanza monete e faccio in caso l'upgrade
-                    if (!upgrade.powerUpgrade()) {
-                        message = "NON hai abbastanza monete";
-
-                        lblText.setText(message);
-                        lblImage.setIcon(lblNoCoins);
-
-                        remove(btnElementTwo);
-                        remove(btnElementThree);
-                        add(btnElementThree, btnElementTwoCell);
-
-                        interationStep = 3;//interazione riservata per uscire
-                    } else {
-                        endInteraction();
-                        interactionUpgradeStation = false;
-                    }
-                }
-            }
-        }
-    }//end method buttonTwoHandler()
-
-    private void buttonThreeHandler() {
-        if (interactionGasStation) {//Seleziono di uscire dalla gas station
-            switch (interationStep) {
-                case 1 -> {
-                    //esco
-                    endInteraction();
-                    interactionGasStation = false;
-                }
-                case 2 -> {
-                    //esco
-                    endInteraction();
-                    interactionGasStation = false;
-                }
-            }
-        }
-
-        if (interactionShop) {
-            switch (interationStep) {
-                case 1 -> {
-                    //esco
-                    endInteraction();
-                    interactionShop = false;
-                }
-
-                case 2 -> {
-                    //esco
-                    remove(spinner);
-                    endInteraction();
-                    interactionShop = false;
-                }
-
-                case 3 -> {
-                    //esco
-                    remove(spinner);
-                    endInteraction();
-                    interactionShop = false;
-                }
-            }
-        }
-
-        if (interactionUpgradeStation) {
-            switch (interationStep) {
-                case 1 -> {
-                    //Seleziono la categoria texture
-                    message = "Seleziona la texture dei blocchi e giocatore";
-                    String[] choiches = {"Seleziona", "Esci"};
-
-                    lblText.setText(message);
-                    lblImage.setIcon(lblTexture);
-
-                    remove(btnElementTwo);
-                    remove(btnElementOne);
-                    add(textureComboBox, btnElementOneCell);
-                    add(btnElementOne, btnElementTwoCell);
-
-                    btnElementOne.setText(choiches[0]);
-                    btnElementThree.setText(choiches[1]);
-                    interationStep = 5;
-                }
-
-                case 2 -> {
-                    //esco
-                    endInteraction();
-                    interactionUpgradeStation = false;
-                }
-
-                case 3 -> {
-                    //esco
-                    endInteraction();
-                    interactionUpgradeStation = false;
-                }
-
-                case 4 -> {
-                    //esco
-                    endInteraction();
-                    interactionUpgradeStation = false;
-                }
-
-                case 5 -> {
-                    //esco
-                    remove(textureComboBox);
-                    endInteraction();
-                    interactionUpgradeStation = false;
-                }
-
-                case 6 -> {
-                    //esco
-                    endInteraction();
-                    interactionUpgradeStation = false;
-                }
-            }
-        }
-
-        if (interactionNoFuel) {//Non si ha più carburante
-            setAllButtonsVisible();
-            interactionNoFuel = false;
-
-            //Detraggo i diamanti
-            if (inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
-                //Se si ha il diamante il gioco riprende a funzionare
-                player.setFuel(player.getFuelMax());
-                gameplay.playGame();
-            } else {//Diamanti non sufficienti
-                //Ripristino il gioco
-                gameplay.resetGame();
-            }
-            endInteraction();
-        }
-
-        if (interactionGameOver) {
-            endInteraction();
-            interactionGameOver = false;
-
-            //Controllo se non ha diamanti
-            if (!inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
-                //Ripristino il gioco
-                gameplay.resetGame();
-            }
-
-            //Aggiorno il topPanel con su scritto i diamanti rimanenti
-            gameplay.refreshTopPanel();
-        }
-        
-        if (error){
-            System.exit(0);
-        }
-
-    }//end method buttonThreeHandler()
-
-    private void endInteraction() {
-        setAllButtonsVisible();
-        gui.escapeVisibleWindowInteraction();
-        interationStep = 1;
-    }
-
-    //Mi permette di capire quale interazione è richiesta
-    private void action(String nameInteraction) {
-        if (nameInteraction.equals(GAS_STATION)) {
-            gasStationAction();
-        }
-
-        if (nameInteraction.equals(SHOP)) {
-            shopAction();
-        }
-
-        if (nameInteraction.equals(UPGRADE_STATION)) {
-            upgradeStationAction();
-        }
-
-        if (nameInteraction.equals(GAME_OVER)) {
-            gameOverAction();
-        }
-
-        if (nameInteraction.equals(NO_FUEL)) {
-            noFuelAction();
-        }
-
-    }//end method action()
-    
-    //Riordina i pulsanti
-    private void setAllButtonsVisible() {
-        removeAllButtons();
-        add(btnElementOne, btnElementOneCell);
-        add(btnElementTwo, btnElementTwoCell);
-        add(btnElementThree, btnElementThreeCell);
-    }
-    
-    private void removeAllButtons(){
-        remove(btnElementOne);
-        remove(btnElementTwo);
-        remove(btnElementThree);
-    }
+    }//end method upgradeStationAction()
 
     //Metodo richiamato quando non si ha più il carburante
     private void noFuelAction() {
@@ -727,18 +283,456 @@ public class WindowInteraction extends JPanel {
         btnElementThree.setText(choiches[0]);
         interationStep = 1;
     }//end method gameOverAction()
-    
-    public void error(String errorMessage){
+
+    //Mi permette di capire quale interazione è richiesta
+    private void action(String nameInteraction) {
+        if (nameInteraction.equals(GAS_STATION)) {
+            gasStationAction();
+        }
+
+        if (nameInteraction.equals(SHOP)) {
+            shopAction();
+        }
+
+        if (nameInteraction.equals(UPGRADE_STATION)) {
+            upgradeStationAction();
+        }
+
+        if (nameInteraction.equals(GAME_OVER)) {
+            gameOverAction();
+        }
+
+        if (nameInteraction.equals(NO_FUEL)) {
+            noFuelAction();
+        }
+    }//end method action()
+
+    //Metodo chiamato quando si fa un interazione con una struttura
+    public void setVisibleWindow(Gameplay gameplay, String interaction) {
+        setGameplay(gameplay);
+        action(interaction);
+        setVisible(true);
+        //repaint();
+    }//end method setVisibleWindow()
+
+    //Salvo gli attributi
+    public void setGameplay(Gameplay gameplay) {
+        this.gameplay = gameplay;
+        inventory = gameplay.getInventory();
+        player = gameplay.getPlayer();
+        upgrade.setPlayer(player);
+        upgrade.setInventory(inventory);
+    }//end method setGameplay()
+
+    private void buttonOneHandler() {
+        if (interactionGasStation) {//Seleziono di fare carburante
+            //Detraggo i coins necessari
+            if (!inventory.detractCoins(FUELCOST)) {
+                message = "Monete NON sufficienti";
+                lblText.setText(message);
+                lblImage.setIcon(lblNoCoins);
+
+                remove(btnElementOne);
+                remove(btnElementTwo);
+                btnElementThree.setText("Esci");
+                add(btnElementThree, btnElementTwoCell);
+                interationStep++;
+            } else {//Monete sufficienti
+                //Faccio rifornimento al massimo
+                player.setFuel(player.getFuelMax());
+                gameplay.refreshTopPanel();
+                endInteraction();
+                interactionGasStation = false;
+            }
+        }//fine interazione Gas Station
+
+        if (interactionShop) {//Seleziono lo shop
+            switch (interationStep) {
+                case 1 -> {
+                    //Seleziono la pietra
+                    String[] choiches = {"Converti", "Esci"};
+                    message = "<html> Tasso di cambio " + Stone.VALUE + "  Pietre -> 1 Moneta <br> Quante pietre vuoi convertire in monete? </html>";
+                    remove(btnElementTwo);
+                    remove(btnElementOne);
+
+                    spinner.setModel(modelStone);
+
+                    add(spinner, btnElementOneCell);
+                    add(btnElementOne, btnElementTwoCell);
+
+                    lblText.setText(message);
+                    lblImage.setIcon(lblStone);
+
+                    btnElementOne.setText(choiches[0]);
+                    btnElementThree.setText(choiches[1]);
+                    interationStep = 2;
+                }
+
+                case 2 -> {//Decido di convertire le pietre
+                    quantity = (int) spinner.getValue();
+                    remove(spinner);
+                    if (!inventory.detractStones(quantity)) {
+                        message = "NON hai abbastanza pietre";
+                        lblText.setText(message);
+                        lblImage.setIcon(lblNoStone);
+
+                        remove(btnElementOne);
+                        remove(spinner);
+                        remove(btnElementThree);
+                        add(btnElementThree, btnElementTwoCell);
+                    } else {
+                        inventory.addMultipleCoins(quantity / Stone.VALUE);
+                        endInteraction();
+                        interactionShop = false;
+                    }
+                }
+
+            }
+        }//fine interazione Shop
+
+        if (interactionUpgradeStation) {//Seleziono Upgrade Station
+            switch (interationStep) {
+                case 1 -> {//Seleziono di potenziare il carburante
+                    //Ottengo il valore del prossimo upgrade del carburante
+                    int fuelUpgrade = upgrade.getFuelUpgrade();
+                    if (fuelUpgrade != -1) { //Controllo se NON sono al livello massimo
+                        message = "<html>Upgrade, costo: " + UPGRADECOST[upgrade.getFuelID()] + " <br> Carburante: " + player.getFuelMax() + " -> " + upgrade.getFuelUpgrade() + "</html>";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblUpgradeFuel);
+
+                        String[] choiches = {"Potenzia", "Esci"};
+
+                        remove(btnElementTwo);
+                        btnElementOne.setText(choiches[0]);
+                        btnElementThree.setText(choiches[1]);
+
+                        interationStep = 2;
+                    } else {//Livello massimo già sbloccato
+                        message = "Hai già il MASSIMO livello del carbutante";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblFuel);
+
+                        removeAllButtons();
+                        add(btnElementThree, btnElementTwoCell);
+                        btnElementThree.setText("Esci");
+                        interationStep = 3;
+                    }
+                }
+
+                case 2 -> {//Seleziono di fare l'upgrade del carburante
+                    //Controllo se ha abbastanza monete e faccio in caso l'upgrade
+                    if (!upgrade.fuelUpgrade()) {
+                        message = "NON hai abbastanza monete";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblNoCoins);
+
+                        remove(btnElementOne);
+                        remove(btnElementThree);
+                        add(btnElementThree, btnElementTwoCell);
+                        interationStep = 3;
+                    } else {
+                        endInteraction();
+                        interactionUpgradeStation = false;
+                    }
+                }
+
+                case 5 -> {//Texture selezionata
+                    selectedTextures = textureComboBox.getSelectedIndex();
+                    remove(textureComboBox);
+                    if (upgrade.isTextureUnlocked(selectedTextures)) { //Controllo se la texture è già sbloccata
+                        gameplay.refreshTexturesPack(selectedTextures + 1);
+                        gameplay.refreshGUI(player);
+
+                        endInteraction();
+                        interactionUpgradeStation = false;
+                    } else { //La texture non è disponibile
+                        message = "<html>Texture " + (selectedTextures + 1) + " NON disponibile <br> Il costo è pari a: " + TEXTURECOST + " Monete <br> Vuoi comprarla?</html>";
+                        lblText.setText(message);
+                        add(btnElementOne, btnElementOneCell);//Sposto il pulsante nella prima cella
+                        interationStep = 6;
+
+                    }
+                }
+                case 6 -> {//Decide di comprare la texture
+                    if (upgrade.buyTexture()) {
+                        player.unlockTexture(selectedTextures);
+                        gameplay.refreshTexturesPack(selectedTextures + 1);
+                        gameplay.refreshGUI(player);
+
+                        endInteraction();
+                        interactionUpgradeStation = false;
+                    } else {
+                        message = "NON hai abbastanza monete";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblNoCoins);
+
+                        remove(btnElementOne);
+                        remove(btnElementThree);
+                        add(btnElementThree, btnElementTwoCell);
+
+                        interationStep = 3;//Interazione riservata per la rimozione
+                    }
+                }
+            }
+        }//fine interazione Upgrade Station
+
+    }//end method buttonOneHandler()
+
+    private void buttonTwoHandler() {
+        if (interactionGasStation) {//Seleziono di non fare carburante
+            endInteraction();
+            interactionGasStation = false;
+        }
+
+        if (interactionShop) {//Seleziono lo Shop
+            switch (interationStep) {
+                case 1 -> {//Seleziono i diamanti
+                    String[] choiches = {"Converti", "Esci"};
+                    message = "<html> Tasso di cambio " + Stone.VALUE + "  Pietre -> 1 Moneta <br> Quante pietre vuoi convertire in monete? </html>";
+                    remove(btnElementOne);
+                    spinner.setModel(modelDiamond);
+                    add(spinner, btnElementOneCell);
+
+                    lblText.setText(message);
+                    lblImage.setIcon(lblDiamond);
+
+                    btnElementTwo.setText(choiches[0]);
+                    btnElementThree.setText(choiches[1]);
+
+                    interationStep = 3;//interazione riservata per uscire
+                }
+
+                case 3 -> {//Decido di convertire i diamanti
+                    quantity = (int) spinner.getValue();
+                    remove(spinner);
+                    if (!inventory.detractDiamonds(quantity)) {
+                        message = "NON hai abbastanza diamanti";
+                        lblText.setText(message);
+                        lblImage.setIcon(lblNoDiamond);
+                        remove(spinner);
+                        remove(btnElementTwo);
+                        remove(btnElementThree);
+                        add(btnElementThree, btnElementTwoCell);
+                    } else {
+                        inventory.addMultipleCoins(quantity * Diamond.VALUE);
+                        endInteraction();
+                        interactionShop = false;
+                    }
+                }
+            }
+        }//fine interazione Shop
+
+        if (interactionUpgradeStation) {//Seleziono Upgrade Station
+            switch (interationStep) {
+                case 1 -> {//Seleziono di potenziare la potenza
+                    int powerUpgrade = upgrade.getPowerUpgrade();
+                    if (powerUpgrade != -1) { //Controllo se NON sono al livello massimo
+                        message = "<html> Upgrade, costo: " + UPGRADECOST[upgrade.getPowerID()] + " <br> Potenza: " + player.getPower() + " -> " + upgrade.getPowerUpgrade() + "</html>";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblUpgradePickaxe);
+
+                        String[] choiches = {"Potenzia", "Esci"};
+
+                        remove(btnElementOne);
+                        add(btnElementTwo, btnElementOneCell);//Sposto il pulsante nella prima cella
+                        btnElementTwo.setText(choiches[0]);
+                        btnElementThree.setText(choiches[1]);
+
+                        interationStep = 4;
+                    } else {
+                        message = "Hai già il MASSIMO livello della potenza";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblUpgradePickaxe);
+
+                        removeAllButtons();
+                        add(btnElementThree, btnElementTwoCell);
+                        btnElementThree.setText("Esci");
+                        interationStep = 3;//interazione riservata per uscire
+                    }
+                }
+
+                case 4 -> {//Seleziono di fare l'upgrade della potenza
+                    //Controllo se ha abbastanza monete e faccio in caso l'upgrade
+                    if (!upgrade.powerUpgrade()) {
+                        message = "NON hai abbastanza monete";
+
+                        lblText.setText(message);
+                        lblImage.setIcon(lblNoCoins);
+
+                        remove(btnElementTwo);
+                        remove(btnElementThree);
+                        add(btnElementThree, btnElementTwoCell);
+
+                        interationStep = 3;//interazione riservata per uscire
+                    } else {
+                        endInteraction();
+                        interactionUpgradeStation = false;
+                    }
+                }
+            }
+        }//fine interazione Upgrade Station
+    }//end method buttonTwoHandler()
+
+    private void buttonThreeHandler() {
+        if (interactionGasStation) {//Seleziono Gas station
+            switch (interationStep) {
+                case 1 -> {//esco
+                    endInteraction();
+                    interactionGasStation = false;
+                }
+
+                case 2 -> {//esco
+                    endInteraction();
+                    interactionGasStation = false;
+                }
+            }
+        }
+
+        if (interactionShop) {//Seleziono Shop
+            switch (interationStep) {
+                case 1 -> {//esco
+                    endInteraction();
+                    interactionShop = false;
+                }
+
+                case 2 -> {//esco
+                    remove(spinner);
+                    endInteraction();
+                    interactionShop = false;
+                }
+
+                case 3 -> {//esco
+                    remove(spinner);
+                    endInteraction();
+                    interactionShop = false;
+                }
+            }
+        }//fine interazione Shop
+
+        if (interactionUpgradeStation) {//Seleziono Upgrade Station
+            switch (interationStep) {
+                case 1 -> {//Seleziono la categoria texture
+                    message = "Seleziona la texture dei blocchi e giocatore";
+                    String[] choiches = {"Seleziona", "Esci"};
+
+                    lblText.setText(message);
+                    lblImage.setIcon(lblTexture);
+
+                    remove(btnElementTwo);
+                    remove(btnElementOne);
+                    add(textureComboBox, btnElementOneCell);
+                    add(btnElementOne, btnElementTwoCell);
+
+                    btnElementOne.setText(choiches[0]);
+                    btnElementThree.setText(choiches[1]);
+                    interationStep = 5;
+                }
+
+                case 2 -> {//esco
+                    endInteraction();
+                    interactionUpgradeStation = false;
+                }
+
+                case 3 -> {//esco
+                    endInteraction();
+                    interactionUpgradeStation = false;
+                }
+
+                case 4 -> {//esco
+                    endInteraction();
+                    interactionUpgradeStation = false;
+                }
+
+                case 5 -> {//esco
+                    remove(textureComboBox);
+                    endInteraction();
+                    interactionUpgradeStation = false;
+                }
+
+                case 6 -> {//esco
+                    endInteraction();
+                    interactionUpgradeStation = false;
+                }
+            }
+        }//fine interazione Upgrade Station
+
+        if (interactionNoFuel) {//Non si ha più carburante
+            setAllButtonsVisible();
+            interactionNoFuel = false;
+
+            //Detraggo i diamanti
+            if (inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
+                //Se si ha il diamante il gioco riprende a funzionare
+                player.setFuel(player.getFuelMax());
+                gameplay.playGame();
+            } else {//Diamanti non sufficienti
+                //Ripristino il gioco
+                gameplay.resetGame();
+            }
+            endInteraction();
+        }//fine interazione 0 carburante
+
+        if (interactionGameOver) {//Si muore
+            endInteraction();
+            interactionGameOver = false;
+
+            //Controllo se non ha diamanti
+            if (!inventory.detractDiamonds(MULTIPLIER_ELEMENTS_UPGRADE)) {
+                //Ripristino il gioco
+                gameplay.resetGame();
+            }
+
+            //Aggiorno il topPanel con su scritto i diamanti rimanenti
+            gameplay.refreshTopPanel();
+        }//fine interazione morte
+
+        if (error) {//Errore
+            //Chiudo l'applicazione
+            System.exit(0);
+        }//fine interazione errore
+
+    }//end method buttonThreeHandler()
+
+    //Metodo richiamato alla fine di un interazione
+    private void endInteraction() {
+        setAllButtonsVisible();
+        gui.escapeVisibleWindowInteraction();
+        interationStep = 1;
+    }//end method endInteraction()
+
+    //Riordina i pulsanti
+    private void setAllButtonsVisible() {
+        removeAllButtons();
+        add(btnElementOne, btnElementOneCell);
+        add(btnElementTwo, btnElementTwoCell);
+        add(btnElementThree, btnElementThreeCell);
+    }
+
+    //Rimuovo tutti i pulsanti
+    private void removeAllButtons() {
+        remove(btnElementOne);
+        remove(btnElementTwo);
+        remove(btnElementThree);
+    }
+
+    //Metodo richiamato se si riscontra un errore
+    public void error(String errorMessage) {
         String[] choiches = {"Esci"};
 
         error = true;
-        
-        lblText.setText("<html>Si è verificato un errore <br>" + errorMessage +".<br>Si prega di contattare gli sviluppatori.</html>");
+
+        lblText.setText("<html>Si è verificato un errore <br>" + errorMessage + ".<br>Si prega di contattare gli sviluppatori.</html>");
         lblImage.setIcon(lblError);
 
         removeAllButtons();
         add(btnElementThree, btnElementTwoCell);
         btnElementThree.setText(choiches[0]);
         interationStep = 1;
-    }
+    }//end method error()
 }//end class

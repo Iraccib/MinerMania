@@ -117,18 +117,19 @@ public class TopPanel extends JPanel {
         return new ImageIcon(bImage);
     }//end method getImageIcon()
 
+    //Come sfondo di TopPanel disegna un rettangolo di colore BACKGROUND_COLOR
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.setColor(BACKGROUND_COLOR);
-        g.fillRect(0, 0, 1060, 44);
+        g.fillRect(0, 0, getWidth(), getHeight());
     }//end method paintComponent()
 
+    //Metodo per aggiornare l'intera UI di TopPanel
     public void refreshUI(Player player, Inventory inventory) {
         updateFuel(player.getFuel(), player.getFuelMax());
         updateInventory(inventory.getStones(), inventory.getCoins(), inventory.getDiamonds());
         updateHardness(0, 100);
         repaint();
     }//end method refreshUI()
-
 }//end class

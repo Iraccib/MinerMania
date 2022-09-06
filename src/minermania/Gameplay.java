@@ -41,7 +41,7 @@ public class Gameplay {
         this.gui = gui;
     }
 
-    //In base alla modalità di gioco selezionato cambiano i moltiplicatori in gioco
+    //In base alla modalità di gioco selezionata cambiano i moltiplicatori in gioco
     public void setGameMode(boolean fastMode) {
         if (fastMode) {
             MULTIPLIER_FUEL = 3;

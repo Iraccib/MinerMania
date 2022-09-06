@@ -75,6 +75,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     private JButton btnPlay = new JButton(btnPlayIconNoFocus);
 
     private Gameplay gameplay;
+    private MainGUI gui;
 
     private static BufferedImage backgroundTexture;
 
@@ -95,20 +96,20 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     private JPanel jPanelRadioButton = new JPanel(new GridLayout(0, 4, 0, 1));
     private JPanel jPanelVolume = new JPanel(new GridLayout(0, 2, 1, 1));
     private JPanel jPanelBack = new JPanel(new GridLayout(0, 2, 1, 1));
-    
+
     private JLabel lblRowsColumns = new JLabel("Dimensione matrice sottosuolo (righe x colonne):");
-    
+
     private SpinnerModel smRows = new SpinnerNumberModel(
-            50,     //Default value
-            0,      //Min value
-            32000,  //Max value
-            1       //Step
-    );     
+            50, //Default value
+            0, //Min value
+            32000, //Max value
+            1 //Step
+    );
     private SpinnerModel smColumns = new SpinnerNumberModel(
-            100,    //Default value
-            0,      //Min value
-            32000,  //Max value
-            1       //Step
+            100, //Default value
+            0, //Min value
+            32000, //Max value
+            1 //Step
     );
     private JSpinner jspinnerRows = new JSpinner(smRows);
     private JSpinner jspinnerColumns = new JSpinner(smColumns);
@@ -117,9 +118,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     private JRadioButton jRadioButtonMediumDifficulty = new JRadioButton("Medio");
     private JRadioButton jRadioButtonHardDifficulty = new JRadioButton("Difficile");
     //Necessario per raggruppare i JRadioButton
-    private ButtonGroup difficultyJRadioButtons = new ButtonGroup();    
-
-    MainGUI gui;
+    private ButtonGroup difficultyJRadioButtons = new ButtonGroup();
 
     public Homepage(Gameplay gameplay, MainGUI gui) {
 
@@ -128,12 +127,13 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
         this.gameplay = gameplay;
         this.gui = gui;
-        
+
+        //raggruppo i JRadioButton
         difficultyJRadioButtons.add(jRadioButtonEasyDifficulty);
         difficultyJRadioButtons.add(jRadioButtonMediumDifficulty);
         difficultyJRadioButtons.add(jRadioButtonHardDifficulty);
-        
-        setBackgroundTexture(6);
+
+        setBackgroundTexture(1);
 
         buttonSettings(btnNewGame);
         buttonSettings(btnFastMode);
@@ -142,8 +142,8 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         buttonSettings(btnBack);
         buttonSettings(btnQuit);
         buttonSettings(btnQuitOptions);
-        //back.setBorderPainted(false);
 
+        //Associo un metodo alla pressione del pulsante (Lambda Expression)
         btnNewGame.addActionListener(e -> newGameHandler());
         btnFastMode.addActionListener(e -> fastModeHandler());
         btnResumeGame.addActionListener(e -> resumeGameHandler());
@@ -153,7 +153,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         btnQuitOptions.addActionListener(e -> quitHandler());
         btnPlay.addActionListener(e -> playHandler());
         btnSaveGame.addActionListener(e -> saveHandler());
-        
+
         btnBack.addKeyListener(this);
         btnPlay.addKeyListener(this);
 
@@ -172,11 +172,11 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelSettings(jPanel);
         jPanelSettings(jPanelButton);
         jPanelOptions.setBorder(BorderFactory.createEmptyBorder(
-                                10, //top
-                                10, //left
-                                0, //bottom
-                                10) //right
-                                );
+                10, //top
+                10, //left
+                0, //bottom
+                10) //right
+        );
     }//end constructor
 
     //Rimuove tutte le parti decorative del pulsante
@@ -193,12 +193,25 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jpanel.setOpaque(false);
     }
 
+    private void jSliderSettings(JSlider slider) {
+        slider.addChangeListener(this);
+        slider.setPaintLabels(true);
+        slider.setPaintTicks(true);
+        slider.setBorder(BorderFactory.createEmptyBorder());
+    }//end method jSliderSettings()
+
+    private void jLabelSettings(JLabel jLabel) {
+        jLabel.setFont(new Font("Serif", Font.BOLD, 20));
+        jLabel.setBorder(BorderFactory.createEmptyBorder());
+    }//end method jLabelSettings()
+
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.drawImage(backgroundTexture, 0, 0, null);
     }//end method paintComponent()
 
+    //Imposta lo sfondo di homepage
     private void setBackgroundTexture(int sfondoID) {
         String backgroundTexturePath = "./src/minermania/graphics/textures/background/background" + sfondoID + ".png";
         try { //Gestione delle img_templateTasti
@@ -206,20 +219,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         } catch (IOException e) {
             gameplay.error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
-    }//end method setSfondo()
-
-    //Rimuove tutte le parti decorative del pulsante
-    private void jSliderSettings(JSlider slider) {
-        slider.addChangeListener(this);
-        slider.setPaintLabels(true);
-        slider.setPaintTicks(true);
-        slider.setBorder(BorderFactory.createEmptyBorder());
-    }//end method settingsPulsante()
-    
-    private void jLabelSettings(JLabel jLabel){
-        jLabel.setFont(new Font("Serif", Font.BOLD, 20));
-        jLabel.setBorder(BorderFactory.createEmptyBorder());
-    }
+    }//end method setBackgroundTexture()
 
     //Il metodo si occupa della parte grafica di options (richiamato solo quando si avvia il programma)
     private void optionsAspect() {
@@ -235,7 +235,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         } catch (IOException ex) {
             gameplay.error("<html>Si è verificato un errore nella lettura delle texture.<br>Si prega di contattare gli sviluppatori.</html>");
         }
-       
+
         //Impostazioni dello slider
         jSliderSettings(sliderVolumeMusic);
         jSliderSettings(sliderVolumeEffects);
@@ -243,7 +243,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         //Selezione font-text
         jLabelSettings(lblVolumeMusic);
         jLabelSettings(lblVolumeEffects);
-        
+
         //Impostazioni dimensione matrice
         jLabelSettings(lblRowsColumns);
         jPanelSpinner.add(lblRowsColumns);
@@ -275,14 +275,14 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanel.add(jPanelOptions);
 
         jPanelOptions.setVisible(false);
-    }//end method settingsImpostazioni()
+    }//end method optionsAspect()
 
     private void newGameHandler() {
         gameplay.setGameMode(fastMode);
         jPanel.remove(jPanelButton);
         jPanel.setVisible(false);
         inOptions = false;
-        
+
         //Impostazioni dimensione matrice
         jPanelSpinner.remove(lblRowsColumns);
         jPanelSpinner.remove(jspinnerRows);
@@ -293,16 +293,16 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelRadioButton.remove(jRadioButtonEasyDifficulty);
         jPanelRadioButton.remove(jRadioButtonMediumDifficulty);
         jPanelRadioButton.remove(jRadioButtonHardDifficulty);
-        
+
         int rows = (int) smRows.getValue();
         int columns = (int) smColumns.getValue();
         int difficultyLevel = 0;
-        if (jRadioButtonMediumDifficulty.isSelected()){
+        if (jRadioButtonMediumDifficulty.isSelected()) {
             difficultyLevel = 1;
-        }else if (jRadioButtonHardDifficulty.isSelected()){
+        } else if (jRadioButtonHardDifficulty.isSelected()) {
             difficultyLevel = 2;
         }
-        if (gameplay.newGame(rows, columns, difficultyLevel)){
+        if (gameplay.newGame(rows, columns, difficultyLevel)) {
             //Avvio la schermata del gioco
             gui.setVisibleDrawingPanel();
         }
@@ -310,10 +310,9 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
     private void fastModeHandler() {
         fastMode = !fastMode;
-
         if (fastMode) {
             //disegno immagine Fast Mode: ON
-
+            //Controllo se ha il focus
             if (btnFastMode.isFocusOwner()) {
                 btnFastMode.setIcon(btnFastModeOnIconFocus);
             } else {
@@ -327,7 +326,6 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
                 btnFastMode.setIcon(btnFastModeOffIconNoFocus);
             }
         }
-
     }//end method fastModeHandler()
 
     private void resumeGameHandler() {
@@ -338,7 +336,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
             inOptions = false;
             gui.setVisibleDrawingPanel();
         }
-    }
+    }//end methdo resumeGameHandler()
 
     private void optionsHandler() {
         jPanelButton.setVisible(false);
@@ -348,7 +346,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
         jPanelOptions.setVisible(true);
         btnBack.grabFocus();
-    }//end method impostazioniHandler()
+    }//end method optionsHandler()
 
     private void backHandler() {
         jPanelOptions.setVisible(false);
@@ -377,22 +375,23 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         }
     }//end method stateChanged()
 
-    public static float getVolumeMusica() {
+    public static float getVolumeMusic() {
         return (float) volumeMusic;
-    }//end method getVolumeMusica()
+    }//end method getVolumeMusic()
 
-    public static float getVolumeEffetti() {
+    public static float getVolumeEffects() {
         return (float) volumeEffects;
-    }//end method getVolumeEffetti()
+    }//end method getVolumeEffects()
 
     //--------------------------------------------------------------------------
-    // Sezione Homepage di quando si preme esc in game
+    // Sezione Homepage di quando si preme ESC in game
     public void setVisibleOptionsESC(Gameplay gameplay) {
         jPanel.setVisible(true);
         setOptionESC();
         repaint();
-    }
+    }//end method setVisibleOptionsESC()
 
+    //Imposta la schermata
     private void setOptionESC() {
         buttonSettings(btnSaveGame);
         buttonSettings(btnPlay);
@@ -404,7 +403,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         jPanelButton.remove(btnResumeGame);
         jPanelButton.remove(btnOptions);
         jPanelButton.remove(btnQuit);
-        
+
         //Rimuovo sezioni del pulsante options non più utili
         jPanelOptions.remove(jPanelSpinner);
         jPanelOptions.remove(jPanelRadioButton);
@@ -421,7 +420,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
         inOptions = true;
         btnPlay.grabFocus();
-    }
+    }//end method setOptionESC()
 
     private void playHandler() {
         gameplay.playGame();
@@ -432,10 +431,9 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
 
         //Avvio la schermata del gioco
         gui.setVisibleDrawingPanel();
-    }
+    }//end method playHandler()
 
     private void saveHandler() {
-
         if (gameplay.saveGame()) {
             //Salvataggio eseguito con successo
             jPanel.remove(jPanelButton);
@@ -446,9 +444,8 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
             //Avvio la schermata del gioco
             gui.setVisibleDrawingPanel();
         } else {
-            //Salvataggio non eseguito
+            gameplay.error("<html>Si è verificato un errore nel salvataggio della partita.<br>Si prega di contattare gli sviluppatori.</html>");
         }
-
     }//end method saveHandler()
     //--------------------------------------------------------------------------
 
@@ -518,21 +515,22 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
         }
     }//end method changeButtonIconToNoFocus()
     //--------------------------------------------------------------------------
+
     @Override
     public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_ESCAPE){
-            if (e.getSource() == btnBack){
+        if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+            if (e.getSource() == btnBack) {
                 btnBack.doClick();
-            }else if (e.getSource() == btnPlay){
+            } else if (e.getSource() == btnPlay) {
                 btnPlay.doClick();
             }
         }
-    }
-    
-    public void stopAudioMusic(){
+    }//end method keyPressed()
+
+    public void stopAudioMusic() {
         audioMusic.audioEffectsStop();
     }
-    
+
     //Metodi non usati:
     @Override
     public void keyReleased(KeyEvent e) {
@@ -541,7 +539,7 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     @Override
     public void keyTyped(KeyEvent e) {
     }
-    
+
     @Override
     public void mouseClicked(MouseEvent e) {
     }
@@ -553,5 +551,5 @@ public class Homepage extends JPanel implements ChangeListener, FocusListener, M
     @Override
     public void mouseReleased(MouseEvent e) {
     }
-    
+
 }//end class
